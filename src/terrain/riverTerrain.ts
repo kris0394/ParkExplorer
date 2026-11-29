@@ -4,6 +4,7 @@
  */
 
 import { fbm, sstep, clamp } from '../utils/noise.ts';
+import { WORLD_SETTINGS } from '../types/nature.ts';
 import { getActivePark } from '../data/parks.ts';
 import { rollingHills } from './realRelief.ts';
 import { applyRoads } from './roadTerrain.ts';
@@ -141,7 +142,11 @@ export function getCoastLimitX(z: number): number {
   return c ? coastWiggleX(z) - 20 : Infinity;
 }
 
-export function heightAt(x: number, z: number): number {
+/**
+ * Task 38: the exact ground height formula (hills, relief, roads, river). This is what the terrain is BUILT from.
+ * Use it only where the decision must not change (for example slopeAt); everything that stands on the ground uses heightAt.
+ */
+export function heightAtExact(x: number, z: number): number {
   const park = getActivePark();
   // Steps 1 to 3: natural ground. Then roads (Task 19) level the ground under them.
   let baseH = applyRoads(x, z, proceduralBaseHeight(x, z));
@@ -197,15 +202,66 @@ export function heightAt(x: number, z: number): number {
   return baseH;
 }
 
+// Task 38: the ground you see is a mesh with one point every 2.5 m (see NatureWorld: PlaneGeometry with terrainSegments).
+// Between those points the exact formula can bend more than the mesh does (terraces, gullies, cliffs), so a plant, rock or foot placed at the
+// exact height floated above, or sank into, the drawn ground. heightAt now returns the height of the drawn triangle surface itself.
+const GRID_N = WORLD_SETTINGS.terrainSegments;
+const GRID_SIZE = WORLD_SETTINGS.worldSize;
+const GRID_STEP = GRID_SIZE / GRID_N;
+const GRID_HALF = GRID_SIZE / 2;
+let gridPark: unknown = null;
+let grid: Float32Array = new Float32Array(0);
+
+/** Forgets the cached ground points (needed only by test tools that change park data in place). */
+export function resetHeightGrid(): void {
+  gridPark = null;
+}
+
+function gridNode(ix: number, iz: number): number {
+  const k = iz * (GRID_N + 1) + ix;
+  let h = grid[k];
+  if (h !== h) { // NaN = not worked out yet
+    h = heightAtExact(-GRID_HALF + ix * GRID_STEP, -GRID_HALF + iz * GRID_STEP);
+    grid[k] = h;
+  }
+  return h;
+}
+
+/**
+ * Ground height as DRAWN: the same triangles the terrain mesh uses (each square is split along the line from its
+ * (x0, z1) corner to its (x1, z0) corner, as THREE.PlaneGeometry does). Outside the mesh it falls back to the exact formula.
+ */
+export function heightAt(x: number, z: number): number {
+  const park = getActivePark();
+  if (park !== gridPark) {
+    gridPark = park;
+    grid = new Float32Array((GRID_N + 1) * (GRID_N + 1)).fill(NaN);
+  }
+  const fx = (x + GRID_HALF) / GRID_STEP;
+  const fz = (z + GRID_HALF) / GRID_STEP;
+  if (!(fx >= 0 && fz >= 0 && fx < GRID_N && fz < GRID_N)) return heightAtExact(x, z);
+  const ix = Math.floor(fx);
+  const iz = Math.floor(fz);
+  const u = fx - ix;
+  const v = fz - iz;
+  const ha = gridNode(ix, iz);
+  const hb = gridNode(ix, iz + 1);
+  const hc = gridNode(ix + 1, iz + 1);
+  const hd = gridNode(ix + 1, iz);
+  if (u + v <= 1) return ha + u * (hd - ha) + v * (hb - ha);
+  return hc + (1 - u) * (hb - hc) + (1 - v) * (hd - hc);
+}
+
 /**
  * Calculates surface slope steepness at (x, z).
+ * (Uses the exact formula so that tree, rock and plant placement decisions stay as they were; only heights changed in Task 38.)
  */
 export function slopeAt(x: number, z: number): number {
   const d = 1.0;
-  const hL = heightAt(x - d, z);
-  const hR = heightAt(x + d, z);
-  const hD = heightAt(x, z - d);
-  const hU = heightAt(x, z + d);
+  const hL = heightAtExact(x - d, z);
+  const hR = heightAtExact(x + d, z);
+  const hD = heightAtExact(x, z - d);
+  const hU = heightAtExact(x, z + d);
   const gx = (hR - hL) / (2 * d);
   const gz = (hU - hD) / (2 * d);
   return Math.hypot(gx, gz);

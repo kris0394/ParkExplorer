@@ -45,7 +45,7 @@ export interface Landmark {
 
 export const WORLD_SETTINGS = {
   worldSize: 600,
-  terrainSegments: 240,
+  terrainSegments: 360,
   fogDensity: 0.0105,
   eyeHeight: 1.7,
   walkSpeed: 4.2,

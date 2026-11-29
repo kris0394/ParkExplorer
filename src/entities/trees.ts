@@ -8,6 +8,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { mulberry32, sstep, fbm, hash2 } from '../utils/noise.ts';
 import {
   heightAt,
+  heightAtExact,
   slopeAt,
   getRiverDistance,
   isPointOnBridge,
@@ -464,11 +465,12 @@ export function createForestSystem(scene: THREE.Scene, worldSize = 600): void {
       if (glades > 0 && fbm(x * 0.011 + 200, z * 0.011 - 90, 3) > gladeCut) continue;
     }
 
-    const h = heightAt(x, z);
+    const h = heightAt(x, z); // the drawn ground: where the trunk stands (Task 38)
+    const hDecide = heightAtExact(x, z); // decisions keep the exact formula so every park's forest layout stays the same
     // Bare granite summits above the tree line, and no trees on the beach or under water (Task 19/20)
-    if (look?.treeLine !== undefined && h > look.treeLine && rand() < 0.9) continue;
-    if (coastSeaY !== undefined && h < coastSeaY + 1.2) continue;
-    const zone = fbm(x * 0.008 + 55, z * 0.008 - 33, 2) + h * 0.02 + (rand() - 0.5) * 0.5;
+    if (look?.treeLine !== undefined && hDecide > look.treeLine && rand() < 0.9) continue;
+    if (coastSeaY !== undefined && hDecide < coastSeaY + 1.2) continue;
+    const zone = fbm(x * 0.008 + 55, z * 0.008 - 33, 2) + hDecide * 0.02 + (rand() - 0.5) * 0.5;
     const grove = fbm(x * 0.03 + 9, z * 0.03 - 4, 2);
     const kind = chooseKind(zone, grove, rand());
     const sp = SPECIES[kind];
@@ -573,7 +575,7 @@ export function createForestSystem(scene: THREE.Scene, worldSize = 600): void {
 
     const s = 0.7 + rand() * 1.1;
     const shrubH = heightAt(x, z);
-    if (coastSeaY !== undefined && shrubH < coastSeaY + 0.9) continue;
+    if (coastSeaY !== undefined && heightAtExact(x, z) < coastSeaY + 0.9) continue;
     dummy.position.set(x, shrubH - 0.05, z);
     dummy.rotation.set(0, rand() * Math.PI * 2, 0);
     dummy.scale.set(s, s * (0.8 + rand() * 0.5), s);
@@ -617,7 +619,7 @@ export function createForestSystem(scene: THREE.Scene, worldSize = 600): void {
       if (isBareBadlands(x, z)) return false; // bare banded rock (Task 25)
       if (isPointOnBridge(x, z) || isPointOnSummitDeck(x, z)) return false;
       if (slopeAt(x, z) > 0.8) return false;
-      const gh = heightAt(x, z);
+      const gh = heightAtExact(x, z);
       if (coastSeaY !== undefined && gh < coastSeaY + 0.9) return false;
       return true;
     };
