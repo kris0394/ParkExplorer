@@ -289,7 +289,8 @@ export class DeerEntity {
     const eyeMat = new THREE.MeshStandardMaterial({ color: 0x060504, roughness: 0.15 });
 
     const scale = isCoyote ? 0.5 : isCat ? 0.8 : isMule ? (this.isBuck ? 1.16 : 1.0) : isFox ? 0.3 : isHare ? 0.3 : isHorse ? (this.isBuck ? 1.0 : 0.94) : isPronghorn ? (this.isBuck ? 0.96 : 0.9) : isSheep ? (this.isBuck ? 1.0 : 0.84) : isPD ? (isMarmot ? 0.4 : isPika ? 0.13 : 0.19) : isBison ? (this.isBuck ? 1.7 : 1.45) : isBear ? 1.0 : isElk ? (this.isBuck ? 1.75 : 1.55) : this.isFawn ? 0.65 : this.isBuck ? 1.08 : 0.94;
-    this.bodyBaseY = stocky ? 0.66 : 1.15;
+    const isDog = this.isPrairieDog; // Task 41: the prairie dog gets a chubby, short-legged build (it looked like a poodle on stilts)
+    this.bodyBaseY = isDog ? 0.38 : stocky ? 0.66 : 1.15;
     // Elk: darker neck and mane, cream rump patch, short tail
     const maneMat = new THREE.MeshLambertMaterial({ color: 0x4a3524 });
     const neckFurMat = isElk ? maneMat : furMat;
@@ -297,9 +298,32 @@ export class DeerEntity {
     root.scale.set(scale, scale, scale);
 
     // 1. Torso / Body (barrel with white underbelly)
-    const bodyGeo = stocky ? new THREE.CylinderGeometry(0.38, 0.43, 1.15, 8) : new THREE.CylinderGeometry(0.30, 0.33, 1.20, 8);
+    const paintedBody = isPronghorn || isSheep; // Task 41: white rump/flank painted into the body (smooth blend) instead of flat white boxes
+    const bodyGeo = paintedBody
+      ? new THREE.CylinderGeometry(0.30, 0.33, 1.20, 14, 8)
+      : stocky ? new THREE.CylinderGeometry(0.38, 0.43, 1.15, 8) : new THREE.CylinderGeometry(0.30, 0.33, 1.20, 8);
     bodyGeo.rotateX(Math.PI / 2);
-    this.bodyMesh = new THREE.Mesh(bodyGeo, furMat);
+    if (isDog) bodyGeo.scale(1.2, 1.1, 0.82); // rounder and shorter
+    let bodyMat: THREE.Material = furMat;
+    if (paintedBody) {
+      const pos = bodyGeo.attributes.position;
+      const colors = new Float32Array(pos.count * 3);
+      const fur = new THREE.Color(furColor);
+      const white = new THREE.Color(isPronghorn ? 0xf6f0e6 : 0xf2ece0);
+      const tmp = new THREE.Color();
+      const smooth = (e0: number, e1: number, x: number) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+      for (let i = 0; i < pos.count; i++) {
+        const y = pos.getY(i); // up
+        const z = pos.getZ(i); // forward (the tail end is z = -0.6)
+        let t = 0.95 * smooth(-0.28, -0.56, z); // the white rump patch, blended in over the rear third
+        if (isPronghorn) t = Math.max(t, 0.9 * smooth(-0.02, -0.17, y) * smooth(-0.45, -0.25, -Math.abs(z))); // the white band low on each side (not on the back)
+        tmp.copy(fur).lerp(white, Math.min(1, t));
+        colors[i * 3] = tmp.r; colors[i * 3 + 1] = tmp.g; colors[i * 3 + 2] = tmp.b;
+      }
+      bodyGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      bodyMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+    }
+    this.bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
     this.bodyMesh.position.set(0, this.bodyBaseY, 0);
     this.bodyMesh.castShadow = true;
     this.bodyMesh.receiveShadow = true;
@@ -326,24 +350,13 @@ export class DeerEntity {
     }
 
     if (isPronghorn) {
-      // TODO (fix later, reported 15 Nov 2026): these white boxes show as obvious white squares/rectangles on the sides and rump.
       // Pronghorn: a large white rump patch (white patches on rump, side, belly and throat)
-      const rumpMat = new THREE.MeshLambertMaterial({ color: 0xf6f0e6 });
-      const rump = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.42, 0.10), rumpMat);
-      rump.position.set(0, 0.06, -0.60);
-      this.bodyMesh.add(rump);
-      const flank = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.50), rumpMat); // white band low on the side
-      flank.position.set(0, -0.10, 0.0);
-      this.bodyMesh.add(flank);
+      // Task 41: the white rump and flank band are painted into the body colours above (no boxes)
     }
 
     if (isSheep) {
-      // TODO (fix later, reported 15 Nov 2026): this white box shows as an obvious white square on the rump.
       // Bighorn: a big white rump patch, pale muzzle, and horns (massive curls on rams, short thin horns on ewes)
-      const rumpMat = new THREE.MeshLambertMaterial({ color: 0xf2ece0 });
-      const rump = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.46, 0.10), rumpMat);
-      rump.position.set(0, 0.04, -0.58);
-      this.bodyMesh.add(rump);
+      // Task 41: the white rump is painted into the body colours above (no box)
     }
 
     if (isElk) {
@@ -359,7 +372,7 @@ export class DeerEntity {
     this.neckPivot.position.set(0, 0.16, 0.48);
 
     // Neck cylinder extending forward-upward
-    const neckLen = stocky ? 0.30 : 0.62;
+    const neckLen = isDog ? 0.14 : stocky ? 0.30 : 0.62;
     const neckGeo = stocky ? new THREE.CylinderGeometry(0.20, 0.29, neckLen, 8) : new THREE.CylinderGeometry(0.14, 0.21, neckLen, 8);
     neckGeo.translate(0, neckLen / 2, 0);
     const neckMesh = new THREE.Mesh(neckGeo, neckFurMat);
@@ -377,7 +390,7 @@ export class DeerEntity {
     this.headPivot.position.set(0, neckLen, 0);
 
     // Skull
-    const headGeo = stocky ? new THREE.BoxGeometry(0.27, 0.25, 0.26) : new THREE.BoxGeometry(0.20, 0.20, 0.28);
+    const headGeo = isDog ? new THREE.BoxGeometry(0.24, 0.22, 0.22) : stocky ? new THREE.BoxGeometry(0.27, 0.25, 0.26) : new THREE.BoxGeometry(0.20, 0.20, 0.28);
     headGeo.translate(0, 0.02, 0.08);
     const headMesh = new THREE.Mesh(headGeo, furMat);
     headMesh.castShadow = true;
@@ -602,7 +615,7 @@ export class DeerEntity {
 
     // 4. Tail (flags high when running)
     this.tailPivot = new THREE.Group();
-    this.tailPivot.position.set(0, 0.12, -0.60);
+    this.tailPivot.position.set(0, 0.12, isDog ? -0.50 : -0.60);
     this.tailPivot.rotation.x = -1.2;
     if (isElk) this.tailPivot.scale.set(0.5, 0.5, 0.5);
     if (isBear) this.tailPivot.scale.set(0.4, 0.35, 0.4);
@@ -629,18 +642,18 @@ export class DeerEntity {
     // 5. Four articulated legs
     const createLeg = (isFront: boolean, isLeft: boolean): THREE.Group => {
       const hipGroup = new THREE.Group();
-      const zOffset = isFront ? 0.40 : -0.44;
+      const zOffset = isDog ? (isFront ? 0.32 : -0.36) : isFront ? 0.40 : -0.44;
       const xOffset = (isLeft ? -1 : 1) * (stocky ? 0.27 : 0.21);
       hipGroup.position.set(xOffset, this.bodyBaseY, zOffset);
 
-      const upperH = stocky ? 0.30 : 0.58;
+      const upperH = isDog ? 0.16 : stocky ? 0.30 : 0.58;
       const upperGeo = stocky ? new THREE.CylinderGeometry(0.115, 0.085, upperH, 6) : new THREE.CylinderGeometry(0.065, 0.048, upperH, 6);
       upperGeo.translate(0, -upperH / 2, 0);
       const upperMesh = new THREE.Mesh(upperGeo, furMat);
       upperMesh.castShadow = true;
       hipGroup.add(upperMesh);
 
-      const lowerH = stocky ? 0.28 : 0.58;
+      const lowerH = isDog ? 0.14 : stocky ? 0.28 : 0.58;
       const lowerGeo = stocky ? new THREE.CylinderGeometry(0.075, 0.062, lowerH, 6) : new THREE.CylinderGeometry(0.042, 0.032, lowerH, 6);
       lowerGeo.translate(0, -lowerH / 2, 0);
       const lowerMesh = new THREE.Mesh(lowerGeo, furMat);

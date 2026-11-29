@@ -173,14 +173,31 @@ export function createRocksSystem(): THREE.Group {
       // River rocks protrude through water
       const y = isRiver ? Math.max(groundY - 0.2, waterY - scale * 0.3) : groundY - scale * 0.25;
 
+      // (the random numbers are drawn in the same order as before so no layout changes)
+      const rockScaleX = scale * (0.8 + rand() * 0.4);
+      let rockScaleY = scale * (0.7 + rand() * 0.5);
+      const rockScaleZ = scale * (0.8 + rand() * 0.4);
+      let rockY = y;
+      // Task 41: a river rock set at the water level used to hover over the river bed under the water. Keep its top where it was
+      // (so what shows above the water is unchanged) and stretch it down until it rests on the bed.
+      if (isRiver) {
+        const halfH = 0.8; // about half the height of the unit rock model
+        const top = y + halfH * rockScaleY;
+        const bottom = groundY - 0.1;
+        if (bottom < y - halfH * rockScaleY - 0.05) {
+          rockScaleY = (top - bottom) / (2 * halfH);
+          rockY = (top + bottom) / 2;
+        }
+      }
+
       rockList.push({
         x,
-        y,
+        y: rockY,
         z: rz,
         radius: rockRadius,
-        scaleX: scale * (0.8 + rand() * 0.4),
-        scaleY: scale * (0.7 + rand() * 0.5),
-        scaleZ: scale * (0.8 + rand() * 0.4),
+        scaleX: rockScaleX,
+        scaleY: rockScaleY,
+        scaleZ: rockScaleZ,
         rotX: rand() * Math.PI,
         rotY: rand() * Math.PI * 2,
         rotZ: rand() * Math.PI,
