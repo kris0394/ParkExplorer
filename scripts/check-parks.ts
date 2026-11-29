@@ -37,6 +37,7 @@ for (const park of AVAILABLE_PARKS) {
     const polish = [park.terrain.groundLook ? 'ground look' : null, park.vegetation.look?.grassland ? 'grassland look' : null].filter(Boolean);
     console.log(`  ground and grass polish (Task 24): ${polish.length > 0 ? polish.join(' + ') : 'not yet adopted (plain lawn look)'}`);
   }
+  console.log(`  cliff-edge warning (Task 37): ${park.rules.cliffEdge ? `yes (${park.rules.cliffEdge.sourceLabel}${park.rules.cliffEdge.offTrailOnly ? ', off-trail only' : ', also on trails'})` : 'not set'}`);
   console.log(`  ${paths.length} trail path(s): ${paths.map(p => p.id + (p.closed ? ' (loop)' : '')).join(', ')}; ${getBridges(park).length} bridge(s); water: ${waterMode}`);
 
   // Task 22: every trail path must be walkable: out of the channel (except on a bridge) and not too steep

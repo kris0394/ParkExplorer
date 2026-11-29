@@ -153,6 +153,13 @@ export function validateParkData(park: ParkDefinition, allParks: ParkDefinition[
     if (!z.reason?.trim()) say(`zone "${z.id}" needs a reason (mistakes teach)`);
     if (z.kind !== 'closed' && z.kind !== 'sensitive') say(`zone "${z.id}" kind must be "closed" or "sensitive"`);
   }
+  const ce = park.rules?.cliffEdge;
+  if (ce) {
+    if (!(ce.reach > 0) || !(ce.minDrop > 0)) say('rules.cliffEdge needs reach and minDrop above 0');
+    if (!ce.title?.trim() || !ce.text?.trim()) say('rules.cliffEdge needs a title and text');
+    if (!/^https:\/\/(www\.|home\.)?nps\.gov\//.test(ce.sourceUrl ?? '')) say('rules.cliffEdge needs an nps.gov https sourceUrl (the warning must come from the park\'s NPS pages)');
+    if (!ce.sourceLabel?.trim()) say('rules.cliffEdge needs a sourceLabel');
+  }
   const litter = park.rules?.litter ?? [];
   const litterIds = litter.map(l => l.id);
   if (new Set(litterIds).size !== litterIds.length) say('litter ids must be unique');
