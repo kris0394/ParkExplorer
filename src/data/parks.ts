@@ -4338,7 +4338,7 @@ export const CANYONLANDS: ParkDefinition = {
   region: 'Colorado Plateau',
   description: 'In southeast Utah, the Island in the Sky mesa rests on sheer sandstone cliffs more than 1,000 feet above the land around it. Walk to Mesa Arch at the cliff edge, look over the southern tip from Grand View Point, peer into the mysterious crater of Upheaval Dome, and follow the Shafer Trail down to the White Rim Road below the mesa.',
   elevationRange: { min: 1797, max: 1859 },
-  spawn: { x: 4.0, y: 0.4, z: -6.0, yaw: Math.PI / 2 }, // at the Mesa Arch trailhead, facing east toward the cliff edge
+  spawn: { x: 4.0, y: 0.4, z: -6.0, yaw: -Math.PI / 2 }, // at the Mesa Arch trailhead, facing east toward the cliff edge
   terrain: {
     baseScale: 0.004,
     heightScale: 0.4, // the mesa top is nearly flat
@@ -4613,21 +4613,21 @@ export const CANYONLANDS: ParkDefinition = {
       name: 'Mesa Arch Trailhead',
       shortName: 'Trailhead',
       description: 'The start of the Mesa Arch Trail on the Island in the Sky mesa top. A short loop hike leads from here to a cliff-edge arch. Dogs are not allowed on this trail.',
-      x: 4, y: 0.4, z: -6, yaw: Math.PI / 2,
+      x: 4, y: 0.4, z: -6, yaw: -Math.PI / 2,
     },
     {
       id: 'mesa-arch',
       name: 'Mesa Arch',
       shortName: 'Mesa Arch',
       description: 'Perched at the edge of the mesa top, the real arch is 27 feet (8.3 m) long and frames the canyon far below and the La Sal Mountains in the distance. It is a classic sunrise spot.',
-      x: 52, y: 2.3, z: -10, yaw: Math.PI / 2,
+      x: 52, y: 2.3, z: -10, yaw: -Math.PI / 2,
     },
     {
       id: 'cliff-edge',
       name: 'Cliff Edge Beyond the Arch',
       shortName: 'Cliff Edge',
       description: 'Just past the arch the mesa ends. The real Island in the Sky mesa rests on sheer sandstone cliffs more than 1,000 feet (300 m) above the land around it. Stay on the trail.',
-      x: 59, y: 2.4, z: -6, yaw: Math.PI / 2,
+      x: 59, y: 2.4, z: -6, yaw: -Math.PI / 2,
     },
     {
       id: 'upheaval-first',
@@ -4655,7 +4655,7 @@ export const CANYONLANDS: ParkDefinition = {
       name: 'Grand View Point',
       shortName: 'Grand View',
       description: 'Grand View Point lies at the southernmost end of the Island in the Sky scenic drive. Canyons, rivers and the White Rim Road wind around the mesa far below.',
-      x: 50, y: 1.0, z: 230, yaw: Math.PI / 2,
+      x: 50, y: 1.0, z: 230, yaw: -Math.PI / 2,
     },
     {
       id: 'shafer-trail',
@@ -4669,7 +4669,7 @@ export const CANYONLANDS: ParkDefinition = {
       name: 'White Rim Road',
       shortName: 'White Rim',
       description: 'The 100-mile White Rim Road loops around and below the Island in the Sky mesa top. Here you can walk a stretch of it along the bench below the cliff.',
-      x: 82, y: -30, z: -25, yaw: Math.PI / 2,
+      x: 82, y: -30, z: -25, yaw: -Math.PI / 2,
     },
   ],
   wildlife: {
@@ -4802,6 +4802,16 @@ export const CANYONLANDS: ParkDefinition = {
     distantRidges: true,
   },
   rules: {
+    // Task 39: cliff-edge warning, wording from the NPS Canyonlands pages (hiking page: Mesa Arch is a cliff-edge arch, Whale Rock has steep drop-offs; For Kids page: unfenced overlooks throughout the park; Island in the Sky page: cliffs over 1,000 ft; safety page: stay on marked trails)
+    cliffEdge: {
+      reach: 6,
+      minDrop: 5,
+      offTrailOnly: false, // the Mesa Arch and Whale Rock trails run right beside the edge, so the warning also shows on trails
+      title: 'Unfenced cliff edges',
+      text: 'The NPS says there are unfenced overlooks throughout Canyonlands, so be careful near edges, especially with children. Mesa Arch is a cliff-edge arch, the Island in the Sky mesa rests on sheer sandstone cliffs more than 1,000 feet (304 m) high, and the Whale Rock trail has steep drop-offs. Stay on the designated trails.',
+      sourceUrl: 'https://www.nps.gov/cany/planyourvisit/hiking.htm',
+      sourceLabel: 'nps.gov: Canyonlands hiking and For Kids pages',
+    },
     zones: [
       {
         id: 'crust-1',
@@ -5426,7 +5436,7 @@ export const CAPITOL_REEF: ParkDefinition = {
   region: 'Colorado Plateau',
   description: 'In south-central Utah, the pioneer orchards of Fruita lie along the Fremont River below the red cliffs of the Waterpocket Fold. Walk to Hickman Bridge, climb to the Rim Overlook, look into Sulphur Creek from Goosenecks and Sunset Point, and watch for mule deer in the orchards and desert bighorn sheep on the cliffs.',
   elevationRange: { min: 1676, max: 2015 },
-  spawn: { x: -26.0, y: -58.8, z: -30.0, yaw: Math.PI / 2 }, // at the Hickman Bridge trailhead, facing east toward the cliffs
+  spawn: { x: -26.0, y: -58.8, z: -30.0, yaw: -Math.PI / 2 }, // at the Hickman Bridge trailhead, facing east toward the cliffs
   terrain: {
     baseScale: 0.004,
     heightScale: 0.6,
@@ -5691,7 +5701,7 @@ export const CAPITOL_REEF: ParkDefinition = {
       name: 'Hickman Bridge Trailhead',
       shortName: 'Trailhead',
       description: 'The Hickman Bridge, Rim Overlook and Navajo Knobs trails all start from this trailhead near Fruita. Parking fills by 9 am, so hike early or late in the day.',
-      x: -26, y: -58.8, z: -30, yaw: Math.PI / 2,
+      x: -26, y: -58.8, z: -30, yaw: -Math.PI / 2,
     },
     {
       id: 'gifford-house',
@@ -5705,7 +5715,7 @@ export const CAPITOL_REEF: ParkDefinition = {
       name: 'Fremont Petroglyph Panel',
       shortName: 'Petroglyphs',
       description: 'The Fremont people lived in Utah for about 1,000 years. Their petroglyphs along Utah 24 show human-like figures and bighorn sheep. The panels are protected: look, but do not touch, and do not climb the slope.',
-      x: -14, y: -58.5, z: -100, yaw: Math.PI / 2,
+      x: -14, y: -58.5, z: -100, yaw: -Math.PI / 2,
     },
     {
       id: 'hickman-bridge',
@@ -5726,7 +5736,7 @@ export const CAPITOL_REEF: ParkDefinition = {
       name: 'Grand Wash',
       shortName: 'Grand Wash',
       description: 'Grand Wash is an easy walk through a deep canyon with narrows. Flash floods are a hazard in washes, and it is dangerous to park in them.',
-      x: 60, y: -52.5, z: -188, yaw: Math.PI / 2,
+      x: 60, y: -52.5, z: -188, yaw: -Math.PI / 2,
     },
     {
       id: 'capitol-gorge',
@@ -5835,6 +5845,16 @@ export const CAPITOL_REEF: ParkDefinition = {
     distantRidges: true,
   },
   rules: {
+    // Task 39: cliff-edge warning, wording from the NPS Capitol Reef Your Safety page (falls from cliffs on trails, slippery sand on stone, snow hiding edges; advice: stay on the trail) and the Fruita Area Map and Guide (steep drop-offs among the natural hazards)
+    cliffEdge: {
+      reach: 6,
+      minDrop: 5,
+      offTrailOnly: false,
+      title: 'Steep cliffs and drop-offs',
+      text: 'The NPS says falls from cliffs on trails can cause serious injury or death, loose sand or pebbles on stone are very slippery, and winter snow can hide the edges of steep drop-offs. Its advice: stay on the trail.',
+      sourceUrl: 'https://www.nps.gov/care/planyourvisit/safety.htm',
+      sourceLabel: 'nps.gov: Capitol Reef, Your Safety',
+    },
     zones: [
       { id: 'locked-orchard-1', kind: 'closed', name: 'Locked Orchard', x: -68, z: -88, radius: 9, reason: 'Some orchards are locked to prevent premature harvest of ripening fruit and damage by wildlife. Only pick ripe fruit in orchards with "U-Pick Fruit" signs.' },
       { id: 'locked-orchard-2', kind: 'closed', name: 'Locked Orchard', x: -60, z: -112, radius: 6, reason: 'Some orchards are locked to protect sensitive natural and cultural resources. Only pick ripe fruit in orchards with "U-Pick Fruit" signs.' },
