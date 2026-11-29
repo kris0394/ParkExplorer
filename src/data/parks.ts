@@ -6001,7 +6001,7 @@ export const BRYCE_CANYON: ParkDefinition = {
   region: 'Colorado Plateau',
   description: 'On the eastern edge of the Paunsaugunt Plateau in southern Utah, wind, water and frost have carved a huge natural amphitheater full of rock spires called hoodoos. Stand at Sunset and Sunrise Points on the rim, then descend the Queen\'s Garden and Navajo Loop trails among the hoodoos and climb back out.',
   elevationRange: { min: 2282, max: 2529 },
-  spawn: { x: 44.0, y: 0.4, z: 12.0, yaw: Math.PI / 2 }, // at Sunset Point on the Rim Trail, facing east into the amphitheater
+  spawn: { x: 44.0, y: 0.4, z: 12.0, yaw: -Math.PI / 2 }, // at Sunset Point on the Rim Trail, facing east into the amphitheater (yaw -PI/2 = east: forward is (-sin yaw, -cos yaw))
   terrain: {
     baseScale: 0.004,
     heightScale: 0.4, // the plateau top is nearly flat
@@ -6011,7 +6011,7 @@ export const BRYCE_CANYON: ParkDefinition = {
     mountain: {
       x: 42.0,
       z: 150.0,
-      height: 3.0,
+      height: -0.5, // the deck must sit on the ground: the relief leaves the ground there at about -0.35 m, and a higher value made Bryce Point float
       radius: 18.0,
       plateauRadius: 6.0,
       name: 'Bryce Point',
@@ -6198,28 +6198,28 @@ export const BRYCE_CANYON: ParkDefinition = {
       name: 'Sunset Point',
       shortName: 'Sunset Pt',
       description: 'Sunset Point (8,000 feet / 2,438 m) is one of the four main viewpoints of the Bryce Amphitheater. The Navajo Loop Trail starts beside it, and a flat half-mile section of the Rim Trail leads from here to Sunrise Point.',
-      x: 44, y: 0.35, z: 12, yaw: Math.PI / 2,
+      x: 44, y: 0.35, z: 12, yaw: -Math.PI / 2,
     },
     {
       id: 'sunrise-point',
       name: 'Sunrise Point',
       shortName: 'Sunrise Pt',
       description: 'Right at the edge of the rim, Sunrise Point (8,017 feet / 2,444 m) is the start of the Queen\'s Garden Trail into the canyon. It is one of the two most popular viewpoints for sunrise.',
-      x: 50, y: 0.4, z: -62, yaw: Math.PI / 2,
+      x: 50, y: 0.4, z: -62, yaw: -Math.PI / 2,
     },
     {
       id: 'queens-garden',
       name: 'Queen\'s Garden',
       shortName: 'Queen\'s',
       description: 'The Queen\'s Garden Trail is the least difficult way down into the amphitheater. It follows a long ridgeline past fins and hoodoos.',
-      x: 78, y: -12.99, z: -60, yaw: Math.PI / 2,
+      x: 78, y: -12.99, z: -60, yaw: -Math.PI / 2,
     },
     {
       id: 'amphitheater-floor',
       name: 'Amphitheater Floor',
       shortName: 'Floor',
       description: 'The bottom of the amphitheater, where the Queen\'s Garden and Navajo Loop trails meet. From here the Navajo Loop climbs back to Sunset Point.',
-      x: 104, y: -38, z: -14, yaw: Math.PI / 2,
+      x: 104, y: -38, z: -14, yaw: -Math.PI / 2,
     },
     {
       id: 'wall-street',
@@ -6240,7 +6240,7 @@ export const BRYCE_CANYON: ParkDefinition = {
       name: 'Inspiration Point',
       shortName: 'Inspiration',
       description: 'Inspiration Point is a viewpoint along the Rim Trail, between Sunset Point and Bryce Point. The NPS recommends it (or Paria View) for sunset views.',
-      x: 42, y: -2.19, z: 80, yaw: Math.PI / 2,
+      x: 42, y: 0.01, z: 80, yaw: -Math.PI / 2,
     },
     {
       id: 'prairie-dogs',
@@ -6254,7 +6254,7 @@ export const BRYCE_CANYON: ParkDefinition = {
       name: 'Bryce Point',
       shortName: 'Bryce Point',
       description: 'Bryce Point (8,296 feet / 2,529 m) has an overlook and a shuttle stop. It is the highest of the four main viewpoints and one of the two most popular for sunrise.',
-      x: 42, y: 1.14, z: 150, yaw: Math.PI / 2,
+      x: 42, y: -0.45, z: 150, yaw: -Math.PI / 2,
     },
   ],
   wildlife: {
@@ -6264,9 +6264,9 @@ export const BRYCE_CANYON: ParkDefinition = {
       { species: 'mule-deer', isBuck: true, isFawn: false, x: 24.0, z: -26.0, roamRadius: 5.0 },
       { species: 'mule-deer', isBuck: false, isFawn: false, x: 22.0, z: -18.0, roamRadius: 4.0 },
       { species: 'mule-deer', isBuck: false, isFawn: true, x: 22.0, z: -30.0, roamRadius: 4.0 },
-      { species: 'pronghorn', isBuck: true, isFawn: false, x: -26.0, z: -90.0, roamRadius: 7.0 },
-      { species: 'pronghorn', isBuck: false, isFawn: false, x: -32.0, z: -84.0, roamRadius: 7.0 },
-      { species: 'pronghorn', isBuck: false, isFawn: false, x: -24.0, z: -80.0, roamRadius: 7.0 },
+      { species: 'pronghorn', isBuck: true, isFawn: false, x: -40.0, z: -62.0, roamRadius: 6.0 },
+      { species: 'pronghorn', isBuck: false, isFawn: false, x: -46.0, z: -56.0, roamRadius: 6.0 },
+      { species: 'pronghorn', isBuck: false, isFawn: false, x: -38.0, z: -52.0, roamRadius: 6.0 },
       { species: 'coyote', isBuck: false, isFawn: false, x: -34.0, z: 124.0, roamRadius: 7.0 },
     ],
     safeDistanceOverrides: { 'mule-deer': 23.0, pronghorn: 23.0, coyote: 23.0, 'prairie-dog': 23.0 },

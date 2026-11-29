@@ -41,18 +41,17 @@ export const HandheldCompassUI: React.FC<HandheldCompassUIProps> = ({
   const playerDotY = toMapY(playerPos.z);
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 pointer-events-auto select-none font-sans animate-fade-in">
-      <div className="bg-stone-900/95 backdrop-blur-xl border-2 border-amber-600/60 rounded-3xl p-4 shadow-2xl w-80 text-stone-100 flex flex-col gap-3">
+    <div className="fixed bottom-4 right-4 z-40 pointer-events-auto select-none font-sans animate-fade-in">
+      <div className="bg-stone-900/95 backdrop-blur-xl border-2 border-amber-600/60 rounded-2xl p-2.5 shadow-2xl w-52 text-stone-100 flex flex-col gap-1.5">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-stone-800 pb-2">
+        <div className="flex items-center justify-between border-b border-stone-800 pb-1">
           <div className="flex items-center gap-2">
-            <Compass className="text-amber-400 animate-pulse" size={18} />
+            <Compass className="text-amber-400" size={14} />
             <div>
-              <div className="text-xs font-bold text-amber-100 font-serif tracking-wider uppercase">
+              <div className="text-[11px] font-bold text-amber-100 font-serif tracking-wider uppercase">
                 Orienteering Compass
               </div>
-              <div className="text-[10px] text-stone-400 font-mono">USGS Field Spec • Liquid Damped</div>
-            </div>
+                          </div>
           </div>
           <button
             onClick={onClose}
@@ -64,8 +63,8 @@ export const HandheldCompassUI: React.FC<HandheldCompassUIProps> = ({
         </div>
 
         {/* Compass Dial Housing */}
-        <div className="flex items-center justify-center py-1">
-          <div className="relative w-44 h-44 rounded-full border-4 border-amber-500/50 bg-stone-950 shadow-[0_0_35px_rgba(0,0,0,0.85)_inset] flex items-center justify-center">
+        <div className="flex items-center justify-center">
+          <div className="relative w-32 h-32 rounded-full border-4 border-amber-500/50 bg-stone-950 shadow-[0_0_35px_rgba(0,0,0,0.85)_inset] flex items-center justify-center">
             {/* Degree Tick Ring (Bezel rotates opposite to player yaw) */}
             <div
               className="absolute inset-2 rounded-full border border-stone-700/60 transition-transform duration-75"
@@ -98,35 +97,35 @@ export const HandheldCompassUI: React.FC<HandheldCompassUIProps> = ({
 
             {/* Floating Magnetic Needle (points towards Magnetic North) */}
             <div
-              className="relative w-2 h-32 flex flex-col items-center justify-between transition-transform duration-75"
+              className="relative w-2 h-24 flex flex-col items-center justify-between transition-transform duration-75"
               style={{ transform: `rotate(${-compassDeg}deg)` }}
             >
               {/* North Pointer (Red) */}
-              <div className="w-0 h-0 border-x-4 border-x-transparent border-b-[44px] border-b-rose-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.7)]" />
+              <div className="w-0 h-0 border-x-4 border-x-transparent border-b-[32px] border-b-rose-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.7)]" />
               {/* Center Pivot Jewel */}
-              <div className="w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-stone-900 z-10 shadow" />
+              <div className="w-3 h-3 rounded-full bg-amber-400 border-2 border-stone-900 z-10 shadow" />
               {/* South Pointer (White / Silver) */}
-              <div className="w-0 h-0 border-x-4 border-x-transparent border-t-[44px] border-t-stone-300" />
+              <div className="w-0 h-0 border-x-4 border-x-transparent border-t-[32px] border-t-stone-300" />
             </div>
           </div>
         </div>
 
         {/* Numeric Readouts */}
-        <div className="grid grid-cols-2 gap-2 text-center bg-stone-950/70 p-2.5 rounded-2xl border border-stone-800">
+        <div className="grid grid-cols-2 gap-1 text-center bg-stone-950/70 p-1.5 rounded-xl border border-stone-800">
           <div>
             <div className="text-[10px] text-stone-400 uppercase font-mono">Bearing</div>
-            <div className="font-mono text-base font-bold text-amber-300">
+            <div className="font-mono text-sm font-bold text-amber-300">
               {Math.round(compassDeg)}° {cardinal}
             </div>
           </div>
           <div>
             <div className="text-[10px] text-stone-400 uppercase font-mono">Elevation</div>
-            <div className="font-mono text-base font-bold text-emerald-300">{altitude.toFixed(1)} m</div>
+            <div className="font-mono text-sm font-bold text-emerald-300">{altitude.toFixed(1)} m</div>
           </div>
         </div>
 
         {/* Topo Map Mini-Overview */}
-        <div className="relative w-full h-28 rounded-2xl bg-stone-950 border border-stone-800 overflow-hidden p-1.5 flex flex-col justify-between">
+        <div className="relative w-full h-20 rounded-xl bg-stone-950 border border-stone-800 overflow-hidden p-1.5 flex flex-col justify-between">
           <div className="text-[10px] font-mono text-stone-400 flex items-center justify-between px-1">
             <span className="flex items-center gap-1 text-emerald-400">
               <Mountain size={11} /> Topo Grid
@@ -194,8 +193,8 @@ export const HandheldCompassUI: React.FC<HandheldCompassUIProps> = ({
             </div>
           </div>
 
-          <div className="text-[9px] text-stone-500 font-mono text-center mt-1">
-            Press <strong>[K]</strong> to stow or draw compass
+          <div className="text-[9px] text-stone-500 font-mono text-center">
+            [K] stow / draw
           </div>
         </div>
       </div>
