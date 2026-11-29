@@ -878,7 +878,7 @@ export const GREAT_SMOKY_MOUNTAINS: ParkDefinition = {
     elevationLabel: 'Elev. 2,025m (6,643 ft)',
     deckRadius: 5.2,
     hasBench: true,
-    hasTelescope: true,
+    hasTelescope: false, // Task 40: no telescope on the nps.gov pages checked for this park's summit viewpoint
     signHeading: 'KUWOHI',
     signSubheading: 'FORMERLY CLINGMANS DOME',
   },
@@ -1265,7 +1265,7 @@ export const SHENANDOAH: ParkDefinition = {
     elevationLabel: 'Elev. 1,235m (4,051 ft)',
     deckRadius: 5.2,
     hasBench: true,
-    hasTelescope: true,
+    hasTelescope: false, // Task 40: no telescope on the nps.gov pages checked for this park's summit viewpoint
     signHeading: 'HAWKSBILL',
     signSubheading: 'HIGHEST POINT IN SHENANDOAH',
   },
@@ -1734,7 +1734,7 @@ export const ACADIA: ParkDefinition = {
     elevationLabel: 'Elev. 466m (1,530 ft)',
     deckRadius: 5.2,
     hasBench: true,
-    hasTelescope: true,
+    hasTelescope: false, // Task 40: no telescope on the nps.gov pages checked for this park's summit viewpoint
     signHeading: 'CADILLAC MOUNTAIN',
     signSubheading: 'TALLEST MOUNTAIN ON THE EAST COAST',
   },
@@ -2200,7 +2200,7 @@ export const CHIRICAHUA: ParkDefinition = {
     elevationLabel: 'Elev. 2,228m (7,310 ft)',
     deckRadius: 5.2,
     hasBench: true,
-    hasTelescope: true,
+    hasTelescope: false, // Task 40: no telescope on the nps.gov pages checked for this park's summit viewpoint
     signHeading: 'SUGARLOAF MOUNTAIN',
     signSubheading: 'HIGHEST POINT IN THE PARK',
   },
@@ -2628,7 +2628,7 @@ export const WIND_CAVE: ParkDefinition = {
     elevationLabel: 'Elev. 1,528m (5,013 ft)',
     deckRadius: 5.2,
     hasBench: true,
-    hasTelescope: true,
+    hasTelescope: false, // Task 40: no telescope on the nps.gov pages checked for this park's summit viewpoint
     signHeading: 'RANKIN RIDGE',
     signSubheading: 'HIGHEST POINT IN THE PARK',
   },
@@ -5133,7 +5133,7 @@ export const ROCKY_MOUNTAIN: ParkDefinition = {
     elevationLabel: 'Toll Memorial',
     deckRadius: 4.2,
     hasBench: true,
-    hasTelescope: true,
+    hasTelescope: false, // Task 40: no telescope on the nps.gov pages checked for this park's summit viewpoint
     signHeading: 'TOLL MEMORIAL',
     signSubheading: 'END OF THE TUNDRA COMMUNITIES TRAIL',
   },
@@ -5215,7 +5215,7 @@ export const ROCKY_MOUNTAIN: ParkDefinition = {
       id: 'summit',
       name: 'Toll Memorial',
       shortName: 'Toll Memorial',
-      description: 'The end of the Tundra Communities Trail, at 12,310 feet (3,752 m). Look through the telescope across the tundra, with Trail Ridge Road and Forest Canyon below.',
+      description: 'The end of the Tundra Communities Trail, at 12,310 feet (3,752 m). Look out across the tundra, with Trail Ridge Road and Forest Canyon below.',
       x: 150, y: 6, z: -78, yaw: Math.PI * 1.5,
     },
   ],
@@ -5333,7 +5333,7 @@ export const ROCKY_MOUNTAIN: ParkDefinition = {
   },
   about: {
     designNote:
-      'A game-scale map of the alpine tundra stretch of Trail Ridge Road, with real features packed close together; in reality they are miles apart along the road (the NPS puts Forest Canyon Overlook at 11,716 ft, Rock Cut at 12,050 ft, the Alpine Visitor Center and the Alpine Ridge summit at 12,005 ft and Toll Memorial at 12,310 ft). All positions, the order along the road and the trail lengths are game placements; the NPS numbers (Tundra Communities Trail 0.5 mi one way, 230 ft gain; Alpine Ridge Trail 0.3 mi one way, 209 ft gain; Forest Canyon Overlook a five-minute paved walk) are given in the journal. Forest Canyon lies south of the road (NPS: the tundra closure at the overlook is on the south side) and is a game-scale drop of about 85 m. Toll Memorial is the summit with a real telescope, bench and railing; the memorial itself is not modelled. The Alpine Ridge is a rounded game-scale ridge. The ground has no trees because the road runs above treeline (about 11,500 ft). Elk, bighorn sheep, mule deer, coyotes, yellow-bellied marmots, pikas and black bears are real Rocky Mountain animals; their numbers and spots here are game placements, and the NPS gives no number for how often a mountain lion or bear is seen on Trail Ridge, so one of each is placed far from the trails. Not modelled: moose (they live in willow thickets on the west side of the park), ptarmigans and other birds, lakes and streams (the engine has no lakes), snow, the Alpine Visitor Center building, Lava Cliffs, the road closure season (mid-October to Memorial Day), and the Continental Divide. The elevation range is a game value: the top is the NPS figure for Toll Memorial; the bottom is the game canyon floor. There is no drinking water on the map because no NPS water source was verified for these stops.',
+      'A game-scale map of the alpine tundra stretch of Trail Ridge Road, with real features packed close together; in reality they are miles apart along the road (the NPS puts Forest Canyon Overlook at 11,716 ft, Rock Cut at 12,050 ft, the Alpine Visitor Center and the Alpine Ridge summit at 12,005 ft and Toll Memorial at 12,310 ft). All positions, the order along the road and the trail lengths are game placements; the NPS numbers (Tundra Communities Trail 0.5 mi one way, 230 ft gain; Alpine Ridge Trail 0.3 mi one way, 209 ft gain; Forest Canyon Overlook a five-minute paved walk) are given in the journal. Forest Canyon lies south of the road (NPS: the tundra closure at the overlook is on the south side) and is a game-scale drop of about 85 m. Toll Memorial is the summit; the bench and railing are game additions, no telescope was found on the NPS pages checked so none is modelled, and the memorial itself is not modelled. The Alpine Ridge is a rounded game-scale ridge. The ground has no trees because the road runs above treeline (about 11,500 ft). Elk, bighorn sheep, mule deer, coyotes, yellow-bellied marmots, pikas and black bears are real Rocky Mountain animals; their numbers and spots here are game placements, and the NPS gives no number for how often a mountain lion or bear is seen on Trail Ridge, so one of each is placed far from the trails. Not modelled: moose (they live in willow thickets on the west side of the park), ptarmigans and other birds, lakes and streams (the engine has no lakes), snow, the Alpine Visitor Center building, Lava Cliffs, the road closure season (mid-October to Memorial Day), and the Continental Divide. The elevation range is a game value: the top is the NPS figure for Toll Memorial; the bottom is the game canyon floor. There is no drinking water on the map because no NPS water source was verified for these stops.',
     wildlifeGuidance: {
       text: 'Rocky Mountain asks you to stay at least 75 feet (23 m), about two bus lengths, from all wildlife. For black bears, moose and mountain lions it recommends at least 120 feet (36 m), about three bus lengths. If an animal reacts to you, you are too close.',
       caveat: 'The game uses 23 m for elk, bighorn sheep, mule deer, coyotes, marmots and pikas, and 36 m for the bear and the lion. Always check the park\'s current page and signs.',
