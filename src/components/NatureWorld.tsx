@@ -111,7 +111,12 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
   // Journal, Shop, Compass modals
   const [showJournal, setShowJournal] = useState(false);
   const [journalInitialTab, setJournalInitialTab] = useState<'overview' | 'wildlife' | 'places' | 'shop' | 'activity'>('overview');
-  const [isCompassDrawn, setIsCompassDrawn] = useState(false);
+  const [isCompassDrawn, setIsCompassDrawnState] = useState(false);
+  const isCompassDrawnRef = useRef(false); // the K key handler is created once, so it must read the latest value from a ref
+  const setIsCompassDrawn = (v: boolean) => {
+    isCompassDrawnRef.current = v;
+    setIsCompassDrawnState(v);
+  };
 
   // Audio, PhotoMode, Lighting
   const [isMuted, setIsMuted] = useState(false);
@@ -327,7 +332,7 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
       showToast('Orienteering Compass can be purchased in the Ranger Shop');
       return;
     }
-    const next = !isCompassDrawn;
+    const next = !isCompassDrawnRef.current;
     setIsCompassDrawn(next);
     showToast(next ? 'Holding Orienteering Compass' : 'Stowed Compass');
   };
