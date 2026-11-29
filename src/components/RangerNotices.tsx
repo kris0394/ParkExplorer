@@ -61,7 +61,7 @@ export const RangerNotices: React.FC<Props> = ({ notice }) => {
             </div>
             <div>{edge.text}</div>
             <div className="mt-1 text-[10px] opacity-70">
-              Based on {edge.sourceLabel} ({edge.sourceUrl.replace(/^https:\/\//, '')}). Game warning, not an official NPS sign. There is no barrier here.
+              Based on {edge.sourceLabel} ({edge.sourceUrl.replace(/^https:\/\//, '')}). Game warning, not an official NPS sign. The game adds no barrier at natural edges.
             </div>
           </div>
         )}
