@@ -17,7 +17,7 @@ import {
   getRiverDistance,
 } from '../terrain/riverTerrain.ts';
 import { createWaterShaderMaterial, createRiverWaterMesh } from '../shaders/waterShader.ts';
-import { createTrailMeshGroup } from '../entities/trailMesh.ts';
+import { createTrailMeshGroup, getDistanceToTrail } from '../entities/trailMesh.ts';
 import { getWaterMode } from '../data/parkStructure.ts';
 import { badlandsBelt, strataBand, craterBelt, domeBelt } from '../terrain/badlandsRelief.ts';
 import { climbEffort, steepWalkDrain } from '../utils/exertion.ts';
@@ -40,6 +40,7 @@ import { CameraViewfinder, PhotoResultCard, PhotoGalleryModal } from './PhotoUI.
 import { JournalModal, ProgressBadge, ActivityToastFeed } from './JournalUI.tsx';
 import { HandheldCompassUI } from './HandheldCompassUI.tsx';
 import { getSeasonDef } from '../data/seasons.ts';
+import { measureCliffEdge } from '../entities/cliffEdge.ts';
 import { RangerNotices, RangerNoticeState, EMPTY_RANGER_NOTICE } from './RangerNotices.tsx';
 import {
   RangerZone,
@@ -122,6 +123,7 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
   const [rangerNotice, setRangerNotice] = useState<RangerNoticeState>(EMPTY_RANGER_NOTICE);
   const zoneNoticeRef = useRef<RangerNoticeState['zone']>(null);
   const nearLitterRef = useRef<LitterSpot | null>(null);
+  const edgeNoticeRef = useRef<RangerNoticeState['edge']>(null); // Task 37
 
   // Refs for animation loop
   const timeOfDayRef = useRef<'day' | 'sunset' | 'dawn' | 'twilight'>('day');
@@ -772,6 +774,7 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
     );
     scene.add(litterGroup);
     let sensitiveTimer = 0;
+    let edgeTimer = 0;
     let sensitiveCooldownUntil = 0;
     let lastStartleTotal = 0;
     let lastBearRetreats = 0;
@@ -1341,6 +1344,21 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
         }
         zoneNoticeRef.current = zoneNotice;
 
+        // Task 37: cliff-edge warning (only parks whose NPS pages give one)
+        if (park.rules.cliffEdge) {
+          edgeTimer += dt;
+          if (edgeTimer > 0.2) {
+            edgeTimer = 0;
+            const ce = park.rules.cliffEdge;
+            // offTrailOnly parks (Bryce): the marked trails are safe ledges, so no warning while you are on one
+            const onTrail = ce.offTrailOnly === true && getDistanceToTrail(p.pos.x, p.pos.z) < 2.4;
+            const reading = onTrail ? null : measureCliffEdge(p.pos.x, p.pos.z, ce);
+            edgeNoticeRef.current = reading
+              ? { title: ce.title, text: ce.text, sourceUrl: ce.sourceUrl, sourceLabel: ce.sourceLabel, dist: reading.dist }
+              : null;
+          }
+        }
+
         let nearSpot: LitterSpot | null = null;
         let bestD = 2.6;
         for (const s of litterSpots) {
@@ -1598,6 +1616,7 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
           zone: zoneNoticeRef.current,
           litter: lit ? { label: lit.label, tip: lit.tip } : null,
           bear: bearComing ? { dist: bearComing.dist } : null,
+          edge: edgeNoticeRef.current,
         };
         const zn = next.zone;
         const key = [
@@ -1605,6 +1624,7 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
           zn ? `${zn.name}${zn.kind}${zn.inside}` : '-',
           next.litter ? next.litter.label : '-',
           next.bear ? `bear${Math.round(next.bear.dist / 3)}` : '-',
+          next.edge ? `edge${Math.round(next.edge.dist / 2)}` : '-',
         ].join('|');
         if (key !== rangerKey) {
           rangerKey = key;

@@ -22,6 +22,25 @@ export interface ParkZone {
   seasons?: Season[];
 }
 
+/**
+ * Task 37: a cliff-edge warning (opt-in per park). When the ground falls away by at least `minDrop` metres within `reach` metres
+ * of the player, a notice appears. The wording must come from the park's own nps.gov pages (title, text, sourceUrl, sourceLabel).
+ * Parks without this block never show it. It is only a warning: the game has no barrier at natural cliff edges.
+ */
+export interface CliffEdgeWarning {
+  /** How far around the player (m) the game looks for a drop. */
+  reach: number;
+  /** How far the ground must fall (m) within `reach` for the warning to show. */
+  minDrop: number;
+  /** true = no warning while you are on a marked trail (use where trails are safe ledges and only wandering off is risky). Default false: also warns on trails. */
+  offTrailOnly?: boolean;
+  title: string;
+  /** NPS wording, paraphrased. */
+  text: string;
+  sourceUrl: string;
+  sourceLabel: string;
+}
+
 /** One piece of litter, placed beside a trail. Positions are fixed so rewards cannot be farmed. */
 export interface ParkLitter {
   id: string;
@@ -479,6 +498,8 @@ export interface ParkDefinition {
   rules: {
     zones: ParkZone[];
     litter: ParkLitter[];
+    /** Task 37: cliff-edge warning, only where the NPS pages for this park give one (opt-in). */
+    cliffEdge?: CliffEdgeWarning;
   };
   waterStations: ParkWaterStation[];
 }
@@ -5967,6 +5988,498 @@ export const CAPITOL_REEF: ParkDefinition = {
 };
 
 /** Real parks first. Practice (fictional) parks come last. */
+
+// BRYCE-BEGIN
+export const BRYCE_CANYON: ParkDefinition = {
+  id: 'bryce-canyon',
+  npsParkCode: 'brca',
+  layoutSeed: 71,
+  name: 'Bryce Canyon',
+  subtitle: 'Bryce Amphitheater',
+  parkServiceUnit: 'National Park',
+  state: 'Utah',
+  region: 'Colorado Plateau',
+  description: 'On the eastern edge of the Paunsaugunt Plateau in southern Utah, wind, water and frost have carved a huge natural amphitheater full of rock spires called hoodoos. Stand at Sunset and Sunrise Points on the rim, then descend the Queen\'s Garden and Navajo Loop trails among the hoodoos and climb back out.',
+  elevationRange: { min: 2282, max: 2529 },
+  spawn: { x: 44.0, y: 0.4, z: 12.0, yaw: Math.PI / 2 }, // at Sunset Point on the Rim Trail, facing east into the amphitheater
+  terrain: {
+    baseScale: 0.004,
+    heightScale: 0.4, // the plateau top is nearly flat
+    noiseX: 55,
+    noiseZ: -30,
+    // Bryce Point is the park's \"summit\": the highest of the four main viewpoints, at the south end of the amphitheater
+    mountain: {
+      x: 42.0,
+      z: 150.0,
+      height: 3.0,
+      radius: 18.0,
+      plateauRadius: 6.0,
+      name: 'Bryce Point',
+    },
+    badlands: {
+      facing: 'east', // the plateau top lies to the west; the land falls away east into the amphitheater
+      // written in the turned frame: x = minus world z (along the rim), z = world x (how far east the rim is).
+      // The rim bows back in the middle so the bowl is enclosed by horns to the north and south.
+      wall: [
+        { x: -200, z: 62 }, { x: -100, z: 48 }, { x: 0, z: 40 }, { x: 100, z: 46 }, { x: 200, z: 64 },
+      ],
+      crestHeight: 0.7,
+      faceWidth: 6.0,
+      topWidth: 3.0,
+      backWidth: 60.0, // a long, steep, terraced slope, not a sheer cliff (the NPS says the limestone does not form sheer cliff faces)
+      basinDrop: 40.0, // game scale (the real amphitheater floor is far lower than the rim)
+      gaps: [],
+      ruggedness: 0.7,
+      terraceStep: 4.0,
+      bankSlope: 0.9,
+      bankReach: 14,
+      bare: true,
+      strata: {
+        // pink, orange and cream limestone layers
+        colors: [0xd98a52, 0xe0a070, 0xc8693f, 0xe8b88a, 0xd9794a, 0xeccaa8],
+        bandHeight: 2.6,
+        strength: 0.95,
+      },
+    },
+    // two long rounded rock fins on the amphitheater floor (the real park has fins that weather into hoodoos)
+    domes: [
+      { x: 88, z: -84, halfLength: 28, halfWidth: 6, height: 7, axis: 0, strata: { colors: [0xe0a070, 0xd98a52, 0xeccaa8, 0xc8693f], bandHeight: 2.0, strength: 0.9 } },
+      { x: 106, z: 66, halfLength: 26, halfWidth: 6, height: 6, axis: 3.14159, strata: { colors: [0xe0a070, 0xd98a52, 0xeccaa8, 0xc8693f], bandHeight: 2.0, strength: 0.9 } },
+    ],
+    groundLook: {
+      patchScale: 0.02,
+      strength: 0.8,
+      patches: [0xb98863, 0xc99a70, 0x9a8a58, 0xa88a5a, 0x6f7a4c, 0xcfa882],
+      speckle: 0.25,
+      soil: { color: 0xc47a50, amount: 0.35 },
+      mulch: 0.4,
+    },
+    colors: {
+      valley: 0xc99a70,
+      meadow: 0xa8985c,
+      dryGrass: 0xc9b078,
+      steepSlope: 0xd98a52,
+      summitRock: 0xe0a070,
+      riverbed: 0xb89870,
+      riverbank: 0xa88a64,
+    },
+  },
+  water: {
+    hasRiver: false,
+    mode: 'none',
+    name: 'No stream here',
+    surfaceY: -1.0,
+    halfWidth: 3.0,
+    bankWidth: 5.0,
+    valleyWidth: 30.0,
+    gradient: 0.003,
+    deepColor: 0x3a4a48,
+    shallowColor: 0x6a7f74,
+    skyReflectColor: 0xa8c6d8,
+  },
+  trail: {
+    name: 'Bryce Amphitheater Trails',
+    width: 2.0,
+    surface: { center: 0xd9a47a, mid: 0xc48a60, edge: 0xa87050 },
+    paths: [
+      {
+        // NPS: the Rim Trail follows the edge of the amphitheater; the flat 0.5 mile (0.8 km) section between Sunset and Sunrise Points is paved
+        id: 'rim-trail',
+        name: 'Rim Trail (Sunrise to Sunset Point)',
+        steps: 14,
+        nodes: [
+          { x: 50, z: -62 },
+          { x: 48, z: -42 },
+          { x: 46, z: -20 },
+          { x: 45, z: -4 },
+          { x: 44, z: 12 },
+        ],
+      },
+      {
+        // NPS: the Rim Trail continues south along the rim to Inspiration Point and Bryce Point
+        id: 'rim-trail-south',
+        name: 'Rim Trail (Sunset to Bryce Point)',
+        steps: 14,
+        nodes: [
+          { x: 44, z: 12 },
+          { x: 44, z: 40 },
+          { x: 48, z: 80 },
+          { x: 46, z: 115 },
+          { x: 42, z: 144 },
+        ],
+      },
+      {
+        // NPS: the Queen's Garden Trail is the least difficult trail descending from the rim (from Sunrise Point). Switchbacks are game-scale.
+        id: 'queens-garden',
+        name: 'Queen\'s Garden Trail',
+        steps: 8,
+        nodes: [
+          { x: 50, z: -62, y: 0.4 },
+          { x: 58, z: -60, y: -0.86 },
+          { x: 58, z: -34, y: -4.85 },
+          { x: 66, z: -34, y: -6.07 },
+          { x: 66, z: -60, y: -10.06 },
+          { x: 74, z: -60, y: -11.28 },
+          { x: 74, z: -34, y: -15.27 },
+          { x: 82, z: -34, y: -16.49 },
+          { x: 82, z: -60, y: -20.47 },
+          { x: 90, z: -60, y: -21.7 },
+          { x: 90, z: -34, y: -25.68 },
+          { x: 98, z: -34, y: -26.91 },
+          { x: 98, z: -60, y: -30.89 },
+          { x: 104, z: -14, y: -38.0 },
+        ],
+      },
+      {
+        // NPS: the Navajo Loop descends from Sunset Point (Wall Street side). It meets the Queen's Garden Trail on the amphitheater floor.
+        id: 'navajo-loop',
+        name: 'Navajo Loop Trail',
+        steps: 8,
+        nodes: [
+          { x: 44, z: 12, y: 0.4 },
+          { x: 58, z: 28, y: -2.74 },
+          { x: 58, z: 2, y: -6.59 },
+          { x: 66, z: 2, y: -7.77 },
+          { x: 66, z: 28, y: -11.62 },
+          { x: 74, z: 28, y: -12.8 },
+          { x: 74, z: 2, y: -16.64 },
+          { x: 82, z: 2, y: -17.83 },
+          { x: 82, z: 28, y: -21.67 },
+          { x: 90, z: 28, y: -22.85 },
+          { x: 90, z: 2, y: -26.7 },
+          { x: 98, z: 2, y: -27.88 },
+          { x: 98, z: 28, y: -31.73 },
+          { x: 104, z: -14, y: -38.0 },
+        ],
+      },
+    ],
+  },
+  overlook: {
+    name: 'Bryce Point',
+    elevationLabel: 'Bryce Point Overlook',
+    deckRadius: 4.0,
+    hasBench: false,
+    hasTelescope: false,
+    signHeading: 'BRYCE POINT',
+    signSubheading: 'SOUTH END OF THE AMPHITHEATER',
+  },
+  vegetation: {
+    treeCount: 150,
+    shrubCount: 420,
+    speciesWeights: { conifer: 2.2, pine: 3.2, broadleaf: 0.0, oak: 0.0, birch: 0.0, poplar: 0.0, snag: 0.6 },
+    look: {
+      treeScale: 0.95,
+      glades: 0.7,
+      palettes: { conifer: [0x4f6b46, 0x5c7852, 0x466040], pine: [0x5f7a48, 0x52703f, 0x6a8350] },
+      groundCover: {
+        clumps: 160,
+        flowerPatches: 20,
+        clumpPalette: [0x8a8a58, 0x7a8a50, 0xa09a68, 0x6e7a48],
+        flowerPalette: [0xe8c83a, 0xc0412e, 0xb06ac0],
+      },
+      shrubPalette: [0x7a8050, 0x6b7448, 0x8c8a5c, 0x5e6a40],
+    },
+  },
+  atmosphere: {
+    fogColor: 0xeedfc8,
+    fogDensity: 0.0020,
+    hemiSky: 0xdbe6f0,
+    hemiGround: 0xc09468,
+    sunColor: 0xfff0d0,
+    sunIntensity: 3.3,
+    skyHorizon: 0xf0e2cc,
+    skyMid: 0x8dbbe2,
+    skyZenith: 0x2f72c0,
+    skySun: 0xffe2b0,
+  },
+  landmarks: [
+    {
+      id: 'spawn',
+      name: 'Sunset Point',
+      shortName: 'Sunset Pt',
+      description: 'Sunset Point (8,000 feet / 2,438 m) is one of the four main viewpoints of the Bryce Amphitheater. The Navajo Loop Trail starts beside it, and a flat half-mile section of the Rim Trail leads from here to Sunrise Point.',
+      x: 44, y: 0.35, z: 12, yaw: Math.PI / 2,
+    },
+    {
+      id: 'sunrise-point',
+      name: 'Sunrise Point',
+      shortName: 'Sunrise Pt',
+      description: 'Right at the edge of the rim, Sunrise Point (8,017 feet / 2,444 m) is the start of the Queen\'s Garden Trail into the canyon. It is one of the two most popular viewpoints for sunrise.',
+      x: 50, y: 0.4, z: -62, yaw: Math.PI / 2,
+    },
+    {
+      id: 'queens-garden',
+      name: 'Queen\'s Garden',
+      shortName: 'Queen\'s',
+      description: 'The Queen\'s Garden Trail is the least difficult way down into the amphitheater. It follows a long ridgeline past fins and hoodoos.',
+      x: 78, y: -12.99, z: -60, yaw: Math.PI / 2,
+    },
+    {
+      id: 'amphitheater-floor',
+      name: 'Amphitheater Floor',
+      shortName: 'Floor',
+      description: 'The bottom of the amphitheater, where the Queen\'s Garden and Navajo Loop trails meet. From here the Navajo Loop climbs back to Sunset Point.',
+      x: 104, y: -38, z: -14, yaw: Math.PI / 2,
+    },
+    {
+      id: 'wall-street',
+      name: 'Wall Street',
+      shortName: 'Wall Street',
+      description: 'The NPS describes Wall Street as a photogenic, vertical-walled canyon on the Navajo Loop. It is closed in winter, when freezing and thawing cause frequent rockfalls. Here it is a steep switchback climb among the hoodoos.',
+      x: 78, y: -14.51, z: 28, yaw: Math.PI,
+    },
+    {
+      id: 'thors-hammer',
+      name: 'Thor\'s Hammer',
+      shortName: 'Thor\'s Hammer',
+      description: 'Thor\'s Hammer can be seen from the Rim Trail near Sunset Point, so you do not need to hike the Navajo Loop to see it. The game\'s hoodoo is a stand-in; the real one has a heavy cap on a slender stem.',
+      x: 66, y: -13.04, z: 44, yaw: Math.PI,
+    },
+    {
+      id: 'inspiration-point',
+      name: 'Inspiration Point',
+      shortName: 'Inspiration',
+      description: 'Inspiration Point is a viewpoint along the Rim Trail, between Sunset Point and Bryce Point. The NPS recommends it (or Paria View) for sunset views.',
+      x: 42, y: -2.19, z: 80, yaw: Math.PI / 2,
+    },
+    {
+      id: 'prairie-dogs',
+      name: 'Utah Prairie Dog Colony',
+      shortName: 'Prairie Dogs',
+      description: 'Utah prairie dogs live in the park\'s meadows. They are a threatened species, and Bryce Canyon is the only National Park Service unit where they are found. Watch from a distance.',
+      x: -26, y: 0.07, z: 100, yaw: Math.PI,
+    },
+    {
+      id: 'summit',
+      name: 'Bryce Point',
+      shortName: 'Bryce Point',
+      description: 'Bryce Point (8,296 feet / 2,529 m) has an overlook and a shuttle stop. It is the highest of the four main viewpoints and one of the two most popular for sunrise.',
+      x: 42, y: 1.14, z: 150, yaw: Math.PI / 2,
+    },
+  ],
+  wildlife: {
+    // NPS: mule deer are seen year-round, often at roadsides early and late in the day; pronghorn leave in fall and return after the snow melts;
+    // Utah prairie dogs live in the park's meadows. Animals sit 28 to 45 m from trails and lots so they can be found.
+    spawns: [
+      { species: 'mule-deer', isBuck: true, isFawn: false, x: 24.0, z: -26.0, roamRadius: 5.0 },
+      { species: 'mule-deer', isBuck: false, isFawn: false, x: 22.0, z: -18.0, roamRadius: 4.0 },
+      { species: 'mule-deer', isBuck: false, isFawn: true, x: 22.0, z: -30.0, roamRadius: 4.0 },
+      { species: 'pronghorn', isBuck: true, isFawn: false, x: -26.0, z: -90.0, roamRadius: 7.0 },
+      { species: 'pronghorn', isBuck: false, isFawn: false, x: -32.0, z: -84.0, roamRadius: 7.0 },
+      { species: 'pronghorn', isBuck: false, isFawn: false, x: -24.0, z: -80.0, roamRadius: 7.0 },
+      { species: 'coyote', isBuck: false, isFawn: false, x: -34.0, z: 124.0, roamRadius: 7.0 },
+    ],
+    safeDistanceOverrides: { 'mule-deer': 23.0, pronghorn: 23.0, coyote: 23.0, 'prairie-dog': 23.0 },
+  },
+  features: {
+    roads: [
+      {
+        // the park road runs north to south along the plateau; the viewpoints branch off it
+        id: 'park-road',
+        name: 'Bryce Canyon Scenic Drive',
+        kind: 'road',
+        width: 7.0,
+        nodes: [
+          { x: -2, z: -270 },
+          { x: 2, z: -120 },
+          { x: 0, z: 0 },
+          { x: 4, z: 110 },
+          { x: 0, z: 260 },
+        ],
+      },
+      {
+        id: 'sunset-lot',
+        name: 'Sunset Point Parking Area',
+        kind: 'lot',
+        levelFrom: 'park-road',
+        width: 13.0,
+        nodes: [
+          { x: 6, z: 16 },
+          { x: 28, z: 16 },
+        ],
+      },
+      {
+        id: 'sunrise-lot',
+        name: 'Sunrise Point Parking Area',
+        kind: 'lot',
+        levelFrom: 'park-road',
+        width: 13.0,
+        nodes: [
+          { x: 6, z: -66 },
+          { x: 28, z: -66 },
+        ],
+      },
+      {
+        id: 'bryce-point-lot',
+        name: 'Bryce Point Parking Area',
+        kind: 'lot',
+        levelFrom: 'park-road',
+        width: 13.0,
+        nodes: [
+          { x: 6, z: 150 },
+          { x: 28, z: 150 },
+        ],
+      },
+    ],
+    cars: [
+      { x: 14.0, z: 12.0, yaw: Math.PI / 2, color: 0x2f4a6b },
+      { x: 22.0, z: 20.0, yaw: -Math.PI / 2, color: 0xd9d6cc },
+      { x: 14.0, z: -62.0, yaw: Math.PI / 2, color: 0x9a2a2a },
+      { x: 20.0, z: 146.0, yaw: Math.PI / 2, color: 0x3a6b4a },
+    ],
+    // Hoodoos (NPS: rock spires left standing by erosion along the plateau's eastern edge). Game scale; random pillars, not surveyed positions.
+    pinnacles: [
+      { x: 80, z: -46, radius: 20, innerRadius: 6, count: 14, minHeight: 3, maxHeight: 9, colors: [0xd98a52, 0xe0a070, 0xc8693f, 0xe8b88a, 0xd9794a] }, // Queen's Garden hoodoos
+      { x: 92, z: 14, radius: 22, innerRadius: 8, count: 16, minHeight: 4, maxHeight: 11, colors: [0xd98a52, 0xe0a070, 0xc8693f, 0xeccaa8, 0xd9794a] }, // around the Navajo Loop
+      { x: 130, z: -10, radius: 30, innerRadius: 10, count: 26, minHeight: 4, maxHeight: 12, colors: [0xe0a070, 0xd98a52, 0xeccaa8, 0xc8693f, 0xe8b88a] }, // Silent City area
+      { x: 130, z: -78, radius: 26, innerRadius: 6, count: 14, minHeight: 4, maxHeight: 10, colors: [0xd98a52, 0xe0a070, 0xc8693f, 0xe8b88a] },
+      { x: 130, z: 62, radius: 26, innerRadius: 6, count: 14, minHeight: 4, maxHeight: 10, colors: [0xd98a52, 0xe0a070, 0xc8693f, 0xe8b88a] },
+      { x: 66, z: 44, radius: 1.5, count: 1, minHeight: 12, maxHeight: 12, colors: [0xd98a52, 0xc8693f] }, // the Thor's Hammer stand-in
+    ],
+    // NPS: Utah prairie dogs live in the park's meadows (the colony here is a game placement beside the park road)
+    prairieDogTown: { x: -26, z: 100, radius: 9, mounds: 12, dogs: 5 },
+    distantRidges: true,
+  },
+  rules: {
+    zones: [],
+    litter: STANDARD_LITTER.map(l => ({
+      ...l,
+      trail: ({ 'can-1': 'rim-trail', 'bottle-1': 'queens-garden', 'wrapper-1': 'navajo-loop', 'peel-1': 'rim-trail-south', 'bag-1': 'queens-garden' } as Record<string, string>)[l.id] ?? 'rim-trail',
+    })),
+    // Task 37: the NPS Bryce Canyon safety page says to stay on designated trails and away from cliff edges
+    cliffEdge: {
+      reach: 6,
+      minDrop: 3,
+      offTrailOnly: true,
+      title: 'Stay back from the rim',
+      text: 'The NPS asks Bryce Canyon visitors to stay on designated trails and away from cliff edges, where footing can be tricky. Even on gentle-looking slopes it can be impossible to keep your footing. The park\'s limestone does not make sheer cliff faces, but steep drop-offs are common, so watch children closely.',
+      sourceUrl: 'https://www.nps.gov/brca/planyourvisit/safety.htm',
+      sourceLabel: 'nps.gov: Bryce Canyon, Your Safety',
+    },
+  },
+  about: {
+    designNote:
+      'A game-scale map of the Bryce Amphitheater, with the real features packed close together. The rim viewpoints, the Queen\'s Garden and Navajo Loop trails, and the hoodoos follow the NPS descriptions, but all positions, trail lengths, switchbacks and hoodoo shapes are game placements. Wall Street is a steep switchback climb here, not a narrow vertical-walled slot, and Thor\'s Hammer is a stand-in hoodoo. The Two Bridges side of the Navajo Loop, the Peekaboo Loop and the Wall of Windows are not modelled. The elevation range uses NPS viewpoint heights and the NPS 515 ft (157 m) Navajo Loop elevation change. No fences were added at the rim, because the NPS pages used do not describe them.',
+    wildlifeGuidance: {
+      text: 'Bryce Canyon asks visitors not to feed wildlife (it is against federal law), and the park says to watch Utah prairie dogs from a safe distance because their fleas can spread disease. National parks generally ask you to stay at least 75 feet (23 m) from most animals.',
+      caveat: 'The game uses 23 m (75 ft) for all Bryce animals. No Bryce-specific distance was found on the NPS pages used. Always check the park\'s current page and signs.',
+      sourceUrl: 'https://www.nps.gov/brca/learn/nature/upd.htm',
+      sourceLabel: 'nps.gov: Utah Prairie Dog',
+    },
+    facts: [
+      {
+        id: 'hoodoos',
+        title: 'What hoodoos are',
+        text: 'Hoodoos are rock spires left standing by erosion along the eastern edge of the Paunsaugunt Plateau. Freezing nights and warm afternoons crack the rock, and rain and snow slowly carve the spires.',
+        sourceUrl: 'https://www.nps.gov/subjects/geology/hoodoos.htm',
+        sourceLabel: 'nps.gov: Hoodoos',
+      },
+      {
+        id: 'protect-hoodoos',
+        title: 'Protect the hoodoos',
+        text: 'Hoodoos will not last forever; erosion will one day wear the amphitheater down to a V-shaped canyon. People can help the existing hoodoos last by keeping to the park\'s trail system.',
+        sourceUrl: 'https://www.nps.gov/brca/learn/nature/protect-the-hoodoos.htm',
+        sourceLabel: 'nps.gov: Protect the Hoodoos',
+      },
+      {
+        id: 'combo-loop',
+        title: 'The Queen\'s/Navajo Combination Loop',
+        text: 'The most popular trail is 2.9 miles (4.6 km), 2 to 3 hours, with about 625 ft (191 m) of elevation change. Hike it clockwise: down the Queen\'s Garden Trail from Sunrise Point, up the Navajo Loop to Sunset Point, then back along the flat Rim Trail.',
+        sourceUrl: 'https://www.nps.gov/brca/planyourvisit/qgnavajocombo.htm',
+        sourceLabel: 'nps.gov: Queen\'s/Navajo Combination Loop',
+      },
+      {
+        id: 'navajo-loop',
+        title: 'The Navajo Loop',
+        text: 'The Navajo Loop is short but steep: 1.3 miles (2.2 km) with about 515 ft (157 m) of elevation change. You see Thor\'s Hammer, Two Bridges and the bottom of Wall Street. It is not a loop in winter.',
+        sourceUrl: 'https://www.nps.gov/brca/planyourvisit/day-hikes.htm',
+        sourceLabel: 'nps.gov: Day hikes',
+      },
+      {
+        id: 'rockfall',
+        title: 'Why Wall Street closes in winter',
+        text: 'Rockfalls are part of the natural process that shapes the hoodoos. Water seeps into cracks by day and freezes at night (frost wedging), so the Wall Street side of the Navajo Loop is closed in winter; the Two Bridges side stays open.',
+        sourceUrl: 'https://www.nps.gov/brca/learn/news/rockfall2010.htm',
+        sourceLabel: 'nps.gov: Wall Street Closed',
+      },
+      {
+        id: 'rim-trail',
+        title: 'The Rim Trail',
+        text: 'The Rim Trail follows the edge of the amphitheater and links the main viewpoints. Only the half-mile (0.8 km) section between Sunset and Sunrise Points is wheelchair accessible, and the paved portion allows pets.',
+        sourceUrl: 'https://www.nps.gov/brca/planyourvisit/day-hikes.htm',
+        sourceLabel: 'nps.gov: Day hikes',
+      },
+      {
+        id: 'viewpoints',
+        title: 'The four main viewpoints',
+        text: 'Bryce, Inspiration, Sunset and Sunrise Points are the four main viewpoints of the amphitheater. Sunrise Point is 8,017 ft (2,444 m), Sunset Point 8,000 ft (2,438 m) and Bryce Point 8,296 ft (2,529 m).',
+        sourceUrl: 'https://www.nps.gov/brca/planyourvisit/faqs.htm',
+        sourceLabel: 'nps.gov: Frequently asked questions',
+      },
+      {
+        id: 'edges',
+        title: 'Cliff edges',
+        text: 'Bryce Canyon\'s limestone does not form sheer cliff faces, and the average day-hike trail is about 64 inches (1.6 m) wide, so most trails do not run along edges. Even so, stay on designated trails and away from cliff edges, where footing can be tricky.',
+        sourceUrl: 'https://www.nps.gov/brca/planyourvisit/faqs.htm',
+        sourceLabel: 'nps.gov: Frequently asked questions',
+      },
+      {
+        id: 'footwear',
+        title: 'The number one cause of rescues',
+        text: 'Wearing shoes or boots that are not designed for hiking is the number one cause of rescues and injuries needing hospital visits at Bryce Canyon.',
+        sourceUrl: 'https://www.nps.gov/tripideas/4-hour-hikes.htm',
+        sourceLabel: 'nps.gov: 4 hour hikes',
+      },
+      {
+        id: 'social-trails',
+        title: 'Stay on trail',
+        text: 'Unofficial "social" trails contribute to plant death, aggressive erosion and confrontations between visitors and wildlife, including rattlesnakes. Step off the trail only to yield.',
+        sourceUrl: 'https://www.nps.gov/brca/planyourvisit/day-hikes.htm',
+        sourceLabel: 'nps.gov: Day hikes',
+      },
+      {
+        id: 'utah-prairie-dog',
+        title: 'The Utah prairie dog',
+        text: 'Bryce Canyon reintroduced the Utah prairie dog from 1974 and is the only National Park Service unit where it lives. About 200 live in several colonies. It is a threatened species, and prairie dogs make food for most predators in the park.',
+        sourceUrl: 'https://home.nps.gov/im/ncpn/bpd-brca.htm',
+        sourceLabel: 'nps.gov: Biophysical description of Bryce Canyon',
+      },
+      {
+        id: 'prairie-dog-fleas',
+        title: 'Watch prairie dogs from a distance',
+        text: 'Prairie dogs often stand on their hind legs as lookouts. Their fleas can spread diseases such as sylvatic plague, so watch them from a safe distance.',
+        sourceUrl: 'https://home.nps.gov/brca/learn/nature/upd.htm',
+        sourceLabel: 'nps.gov: Utah Prairie Dog',
+      },
+      {
+        id: 'mule-deer',
+        title: 'Mule deer',
+        text: 'Mule deer can be seen year-round, often foraging along roadsides early in the morning and late in the afternoon. Fawns appear with their mothers in July and August. Mule deer run with the tail down, unlike white-tailed deer.',
+        sourceUrl: 'https://www.nps.gov/brca/learn/nature/mule-deer.htm',
+        sourceLabel: 'nps.gov: Mule Deer',
+      },
+      {
+        id: 'pronghorn',
+        title: 'Pronghorn come and go',
+        text: 'Pronghorn typically leave in fall and are not seen again until the snow begins to melt in spring. Wildlife is most often seen in the meadows near the park road, around Mile 4 of the 18 mile road.',
+        sourceUrl: 'https://www.nps.gov/thingstodo/view-wildlife.htm',
+        sourceLabel: 'nps.gov: View Wildlife',
+      },
+      {
+        id: 'do-not-feed',
+        title: 'Do not feed wildlife',
+        text: 'It is a violation of federal law to feed any wildlife in the park and surrounding areas.',
+        sourceUrl: 'https://www.nps.gov/brca/learn/nature/mammals.htm',
+        sourceLabel: 'nps.gov: Mammals',
+      },
+    ],
+    checkedOn: '2026-11-29',
+  },
+  // No water source was found on the NPS pages used
+  waterStations: [],
+};
+// BRYCE-END
+
 export const AVAILABLE_PARKS: ParkDefinition[] = [
   GREAT_SMOKY_MOUNTAINS,
   SHENANDOAH,
@@ -5979,6 +6492,7 @@ export const AVAILABLE_PARKS: ParkDefinition[] = [
   CANYONLANDS,
   ROCKY_MOUNTAIN,
   CAPITOL_REEF,
+  BRYCE_CANYON,
   PROTOTYPE_PARK,
 ];
 

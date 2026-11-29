@@ -12,6 +12,8 @@ export interface RangerNoticeState {
   litter: { label: string; tip: string } | null;
   /** Task 16: a curious bear is walking toward you. */
   bear: { dist: number } | null;
+  /** Task 37: a cliff edge is close (only in parks whose NPS pages give a cliff-edge warning). */
+  edge: { title: string; text: string; sourceUrl: string; sourceLabel: string; dist: number } | null;
 }
 
 export const EMPTY_RANGER_NOTICE: RangerNoticeState = {
@@ -19,6 +21,7 @@ export const EMPTY_RANGER_NOTICE: RangerNoticeState = {
   zone: null,
   litter: null,
   bear: null,
+  edge: null,
 };
 
 interface Props {
@@ -30,8 +33,8 @@ interface Props {
  * fragile areas, litter). Mistakes teach; nothing here ends the game.
  */
 export const RangerNotices: React.FC<Props> = ({ notice }) => {
-  const { wildlife, zone, litter, bear } = notice;
-  if (!wildlife && !zone && !litter && !bear) return null;
+  const { wildlife, zone, litter, bear, edge } = notice;
+  if (!wildlife && !zone && !litter && !bear && !edge) return null;
 
   return (
     <>
@@ -47,6 +50,19 @@ export const RangerNotices: React.FC<Props> = ({ notice }) => {
               do not turn your back. The bear is not attacking, it is just curious or passing by.
             </div>
             <div className="mt-1 text-[10px] opacity-70">Based on the park&apos;s bear guidance. Game example.</div>
+          </div>
+        )}
+
+        {edge && (
+          <div className="w-full backdrop-blur-md px-4 py-2.5 rounded-xl border shadow-2xl text-xs leading-relaxed bg-orange-950/90 border-orange-400/70 text-orange-50">
+            <div className="flex items-center gap-2 font-bold mb-0.5">
+              <AlertTriangle size={14} className="text-orange-300" />
+              {edge.title} (about {Math.round(edge.dist)} m)
+            </div>
+            <div>{edge.text}</div>
+            <div className="mt-1 text-[10px] opacity-70">
+              Based on {edge.sourceLabel} ({edge.sourceUrl.replace(/^https:\/\//, '')}). Game warning, not an official NPS sign. There is no barrier here.
+            </div>
           </div>
         )}
 
