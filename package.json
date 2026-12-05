@@ -11,6 +11,7 @@
     "lint": "tsc --noEmit",
     "check:parks": "tsx scripts/check-parks.ts",
     "check:grounding": "tsx scripts/check-grounding.ts",
+    "check:placement": "tsx scripts/check-placement.ts",
     "fetch:nps": "tsx scripts/fetch-nps.ts",
     "fetch:terrain": "tsx scripts/fetch-terrain.ts"
   },

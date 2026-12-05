@@ -147,6 +147,39 @@ export function getCoastLimitX(z: number): number {
  * Use it only where the decision must not change (for example slopeAt); everything that stands on the ground uses heightAt.
  */
 export function heightAtExact(x: number, z: number): number {
+  return applySampledBridgePads(x, z, heightAtExactCore(x, z));
+}
+
+/**
+ * Task 42 (M1): approach pads for bridges with placement 'sampled'. The pad is a level patch at the bridge's end height, blended into the
+ * surrounding ground over 3 m, so it flattens only the ground the bridge needs and never fills the canyon or hides the river.
+ * Parks without a sampled bridge return `h` untouched (every older park).
+ */
+function applySampledBridgePads(x: number, z: number, h: number): number {
+  const park = getActivePark();
+  const list = getBridges(park);
+  let any = false;
+  for (const b of list) if (b.placement === 'sampled') { any = true; break; }
+  if (!any || getWaterMode(park) !== 'river') return h;
+  for (const b of list) {
+    if (b.placement !== 'sampled') continue;
+    const waterY = getRiverWaterY(b.centerZ);
+    for (const side of ['west', 'east'] as const) {
+      const lo = side === 'west' ? b.westX - 5.0 : b.eastX - 4.5;
+      const hi = side === 'west' ? b.westX + 4.5 : b.eastX + 5.0;
+      const dx = Math.max(0, lo - x, x - hi);
+      const dz = Math.max(0, Math.abs(z - b.centerZ) - 3.4);
+      const dist = Math.hypot(dx, dz);
+      if (dist >= 3.0) continue;
+      const padY = side === 'west' ? (b.westY ?? waterY + 1.8) : (b.eastY ?? waterY + 1.85);
+      const w = 1.0 - sstep(0, 3.0, dist);
+      h = h * (1.0 - w) + padY * w;
+    }
+  }
+  return h;
+}
+
+function heightAtExactCore(x: number, z: number): number {
   const park = getActivePark();
   // Steps 1 to 3: natural ground. Then roads (Task 19) level the ground under them.
   let baseH = applyRoads(x, z, proceduralBaseHeight(x, z));
@@ -161,6 +194,7 @@ export function heightAtExact(x: number, z: number): number {
 
     // Bridge approach causeways: ensure solid dry land connects seamlessly to each bridge
     for (const b of getBridges(park)) {
+      if (b.placement === 'sampled') continue; // Task 42: handled by applySampledBridgePads (no hard-coded 0.92 / 1.05 floor)
       const isBridgeApproachWest = (x >= b.westX - 5.0 && x <= b.westX + 4.5) && Math.abs(z - b.centerZ) < 3.4;
       const isBridgeApproachEast = (x >= b.eastX - 4.5 && x <= b.eastX + 5.0) && Math.abs(z - b.centerZ) < 3.4;
       if (isBridgeApproachWest) return Math.max(0.92, waterY + 1.8);

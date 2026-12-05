@@ -44,6 +44,16 @@ export interface TrailBridge {
   centerZ: number;
   deckY: number;
   width: number;
+  /**
+   * Task 42 (M1): 'legacy' (default) keeps the original behaviour exactly: approach ground at max(0.92 / 1.05, water + 1.8 / 1.85) and ramp
+   * heights 0.95 / 1.05 (right for the brook at Whispering Valley, wrong for a river far below the rim).
+   * 'sampled' works the bridge out from the real ground and water level: approach pads at westY / eastY (default: water + 1.8 / 1.85),
+   * abutments that reach the ground under them, and piers whose heights come from the bed under each column.
+   */
+  placement?: 'legacy' | 'sampled';
+  /** Only with placement 'sampled': height of the west / east deck end and its approach pad (default: water level at the bridge + 1.8 / 1.85). */
+  westY?: number;
+  eastY?: number;
 }
 
 export type WaterMode = 'river' | 'dry-wash' | 'none';

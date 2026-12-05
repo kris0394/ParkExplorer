@@ -11,6 +11,7 @@ import { clamp } from '../utils/noise.ts';
 
 import type { TrailBridge } from '../data/parkStructure.ts';
 import { getBridges } from '../data/parkStructure.ts';
+import { planBridge, isSampledBridge, LEGACY_RAMP_Y } from '../terrain/placement.ts';
 
 /**
  * Builds every footbridge of the active park (Task 22: a park can have none, one or several).
@@ -62,14 +63,19 @@ function buildBridge(b: TrailBridge): THREE.Group {
   const plankDepth = plankStep * 0.88;
   const rampLen = 4.5;
 
+  // Task 42 (M1): a bridge with placement 'sampled' is planned from the real ground (see placement.ts); every other bridge keeps the old constants
+  const plan = isSampledBridge(b) ? planBridge(b) : null;
+  const westRampY = plan ? plan.ends.west.rampY : LEGACY_RAMP_Y.west;
+  const eastRampY = plan ? plan.ends.east.rampY : LEGACY_RAMP_Y.east;
+
   const getDeckYAt = (px: number) => {
     if (px < b.westX + rampLen) {
       const t = clamp((px - b.westX) / rampLen, 0, 1);
-      return 0.95 * (1.0 - t) + b.deckY * t;
+      return westRampY * (1.0 - t) + b.deckY * t;
     }
     if (px > b.eastX - rampLen) {
       const t = clamp((b.eastX - px) / rampLen, 0, 1);
-      return 1.05 * (1.0 - t) + b.deckY * t;
+      return eastRampY * (1.0 - t) + b.deckY * t;
     }
     return b.deckY;
   };
@@ -104,6 +110,23 @@ function buildBridge(b: TrailBridge): THREE.Group {
   // 3. Timber Pile Columns & Cross-beams in the river channel
   const pileGeos: THREE.BufferGeometry[] = [];
   // Three piers spaced evenly around the middle (24, 29, 34 for the original 25 m bridge)
+  if (plan) {
+    // sampled bridge: every column stands on the real bed under it; a column the ground already carries is left out
+    const pierXs2 = [...new Set(plan.piers.filter(p => !p.skipped).map(p => p.x))]; // a cross-beam only where at least one column is built
+    for (const pier of plan.piers) {
+      if (pier.skipped) continue;
+      const colGeo = isStone
+        ? new THREE.BoxGeometry(0.9, pier.height, 0.9)
+        : new THREE.CylinderGeometry(0.14, 0.18, pier.height, 7);
+      colGeo.translate(pier.x, pier.bottomY + pier.height / 2, pier.z);
+      pileGeos.push(colGeo);
+    }
+    for (const pierX of pierXs2) {
+      const crossBeam = new THREE.BoxGeometry(0.24, 0.22, b.width - 0.2);
+      crossBeam.translate(pierX, b.deckY - plankThickness - 0.24, b.centerZ);
+      pileGeos.push(crossBeam);
+    }
+  } else {
   const pierGap = clamp(length * 0.2, 2.5, 5.0);
   const pierXs = [centerX - pierGap, centerX, centerX + pierGap];
 
@@ -124,14 +147,16 @@ function buildBridge(b: TrailBridge): THREE.Group {
     pileGeos.push(crossBeam);
   }
 
+  }
+
   // 4. Stone Abutments embedded in dry ground
   const abutmentWidth = b.width + 0.9;
   const abutmentHeight = 1.2;
-  const abutmentWest = new THREE.BoxGeometry(2.0, abutmentHeight, abutmentWidth);
-  abutmentWest.translate(b.westX - 0.6, 0.95 - abutmentHeight / 2, b.centerZ);
+  const abutmentWest = new THREE.BoxGeometry(2.0, plan ? plan.abutments[0].height : abutmentHeight, abutmentWidth);
+  abutmentWest.translate(b.westX - 0.6, plan ? plan.abutments[0].bottomY + plan.abutments[0].height / 2 : westRampY - abutmentHeight / 2, b.centerZ);
 
-  const abutmentEast = new THREE.BoxGeometry(2.0, abutmentHeight, abutmentWidth);
-  abutmentEast.translate(b.eastX + 0.6, 1.05 - abutmentHeight / 2, b.centerZ);
+  const abutmentEast = new THREE.BoxGeometry(2.0, plan ? plan.abutments[1].height : abutmentHeight, abutmentWidth);
+  abutmentEast.translate(b.eastX + 0.6, plan ? plan.abutments[1].bottomY + plan.abutments[1].height / 2 : eastRampY - abutmentHeight / 2, b.centerZ);
 
   const abutmentsMerged = mergeGeometries([abutmentWest, abutmentEast], false);
   if (abutmentsMerged) {
@@ -201,7 +226,7 @@ function buildBridge(b: TrailBridge): THREE.Group {
 
   // 6. Trail Sign at the West Entrance (on dry land)
   const signGroup = createBridgeTrailSign(b.name, isStone);
-  signGroup.position.set(b.westX - 1.2, 0.95, b.centerZ + halfW + 0.7);
+  signGroup.position.set(b.westX - 1.2, plan ? heightAt(b.westX - 1.2, b.centerZ + halfW + 0.7) : 0.95, b.centerZ + halfW + 0.7);
   group.add(signGroup);
 
   return group;
