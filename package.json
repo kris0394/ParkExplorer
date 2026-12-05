@@ -10,6 +10,7 @@
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "check:parks": "tsx scripts/check-parks.ts",
+    "check:grounding": "tsx scripts/check-grounding.ts",
     "fetch:nps": "tsx scripts/fetch-nps.ts",
     "fetch:terrain": "tsx scripts/fetch-terrain.ts"
   },
