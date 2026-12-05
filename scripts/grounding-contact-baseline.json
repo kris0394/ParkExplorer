@@ -1,0 +1,1937 @@
+{
+ "great-smoky-mountains/car/car0-wheel0": [
+  0,
+  1.69,
+  8.49
+ ],
+ "great-smoky-mountains/car/car0-wheel1": [
+  0,
+  1.69,
+  8.49
+ ],
+ "great-smoky-mountains/car/car0-wheel2": [
+  0,
+  1.1,
+  8.49
+ ],
+ "great-smoky-mountains/car/car0-wheel3": [
+  0,
+  1.1,
+  8.49
+ ],
+ "great-smoky-mountains/car/car1-wheel0": [
+  0,
+  1.69,
+  8.49
+ ],
+ "great-smoky-mountains/car/car1-wheel1": [
+  0,
+  1.69,
+  8.49
+ ],
+ "great-smoky-mountains/car/car1-wheel2": [
+  0,
+  1.1,
+  8.49
+ ],
+ "great-smoky-mountains/car/car1-wheel3": [
+  0,
+  1.1,
+  8.49
+ ],
+ "great-smoky-mountains/car/car2-wheel0": [
+  0,
+  1.69,
+  8.49
+ ],
+ "great-smoky-mountains/car/car2-wheel1": [
+  0,
+  1.69,
+  8.49
+ ],
+ "great-smoky-mountains/car/car2-wheel2": [
+  0,
+  1.1,
+  8.49
+ ],
+ "great-smoky-mountains/car/car2-wheel3": [
+  0,
+  1.1,
+  8.49
+ ],
+ "great-smoky-mountains/car/car3-wheel0": [
+  0,
+  1.69,
+  8.49
+ ],
+ "great-smoky-mountains/car/car3-wheel1": [
+  0,
+  1.69,
+  8.49
+ ],
+ "great-smoky-mountains/car/car3-wheel2": [
+  0,
+  1.1,
+  8.49
+ ],
+ "great-smoky-mountains/car/car3-wheel3": [
+  0,
+  1.1,
+  8.49
+ ],
+ "great-smoky-mountains/summitDeck/ring0": [
+  0,
+  1.21,
+  33
+ ],
+ "great-smoky-mountains/summitDeck/ring1": [
+  0,
+  1.21,
+  33
+ ],
+ "great-smoky-mountains/summitDeck/ring2": [
+  0,
+  1.21,
+  33
+ ],
+ "great-smoky-mountains/summitDeck/ring3": [
+  0,
+  1.21,
+  33
+ ],
+ "great-smoky-mountains/summitDeck/ring4": [
+  0,
+  1.21,
+  33
+ ],
+ "great-smoky-mountains/summitDeck/ring5": [
+  0,
+  1.21,
+  33
+ ],
+ "great-smoky-mountains/summitDeck/ring6": [
+  0,
+  1.21,
+  33
+ ],
+ "great-smoky-mountains/summitDeck/ring7": [
+  0,
+  1.21,
+  33
+ ],
+ "great-smoky-mountains/spawn/spawn": [
+  -0.39,
+  null,
+  8.49
+ ],
+ "great-smoky-mountains/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  33
+ ],
+ "shenandoah/car/car0-wheel0": [
+  0,
+  1.69,
+  1.31
+ ],
+ "shenandoah/car/car0-wheel1": [
+  0,
+  1.69,
+  1.31
+ ],
+ "shenandoah/car/car0-wheel2": [
+  0,
+  1.09,
+  1.31
+ ],
+ "shenandoah/car/car0-wheel3": [
+  0,
+  1.09,
+  1.31
+ ],
+ "shenandoah/car/car1-wheel0": [
+  0,
+  1.69,
+  1.31
+ ],
+ "shenandoah/car/car1-wheel1": [
+  0,
+  1.69,
+  1.31
+ ],
+ "shenandoah/car/car1-wheel2": [
+  0,
+  1.1,
+  1.31
+ ],
+ "shenandoah/car/car1-wheel3": [
+  0,
+  1.1,
+  1.31
+ ],
+ "shenandoah/car/car2-wheel0": [
+  0,
+  1.69,
+  1.31
+ ],
+ "shenandoah/car/car2-wheel1": [
+  0,
+  1.69,
+  1.31
+ ],
+ "shenandoah/car/car2-wheel2": [
+  0,
+  1.09,
+  1.31
+ ],
+ "shenandoah/car/car2-wheel3": [
+  0,
+  1.1,
+  1.31
+ ],
+ "shenandoah/summitDeck/ring0": [
+  0,
+  1.21,
+  30
+ ],
+ "shenandoah/summitDeck/ring1": [
+  0,
+  1.21,
+  30
+ ],
+ "shenandoah/summitDeck/ring2": [
+  0,
+  1.21,
+  30
+ ],
+ "shenandoah/summitDeck/ring3": [
+  0,
+  1.21,
+  30
+ ],
+ "shenandoah/summitDeck/ring4": [
+  0,
+  1.21,
+  30
+ ],
+ "shenandoah/summitDeck/ring5": [
+  0,
+  1.21,
+  30
+ ],
+ "shenandoah/summitDeck/ring6": [
+  0,
+  1.21,
+  30
+ ],
+ "shenandoah/summitDeck/ring7": [
+  0,
+  1.21,
+  30
+ ],
+ "shenandoah/spawn/spawn": [
+  1.09,
+  null,
+  1.31
+ ],
+ "shenandoah/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  30
+ ],
+ "acadia/car/car0-wheel0": [
+  0,
+  1.69,
+  15.64
+ ],
+ "acadia/car/car0-wheel1": [
+  0,
+  1.69,
+  15.64
+ ],
+ "acadia/car/car0-wheel2": [
+  0,
+  1.09,
+  15.64
+ ],
+ "acadia/car/car0-wheel3": [
+  0,
+  1.09,
+  15.64
+ ],
+ "acadia/car/car1-wheel0": [
+  0,
+  1.69,
+  15.64
+ ],
+ "acadia/car/car1-wheel1": [
+  0,
+  1.69,
+  15.64
+ ],
+ "acadia/car/car1-wheel2": [
+  0,
+  1.09,
+  15.64
+ ],
+ "acadia/car/car1-wheel3": [
+  0,
+  1.09,
+  15.64
+ ],
+ "acadia/car/car2-wheel0": [
+  -0.01,
+  1.68,
+  6.17
+ ],
+ "acadia/car/car2-wheel1": [
+  -0.01,
+  1.68,
+  6.16
+ ],
+ "acadia/car/car2-wheel2": [
+  0.01,
+  1.11,
+  6.15
+ ],
+ "acadia/car/car2-wheel3": [
+  0.02,
+  1.11,
+  6.14
+ ],
+ "acadia/car/car3-wheel0": [
+  0,
+  1.69,
+  6.1
+ ],
+ "acadia/car/car3-wheel1": [
+  -0.02,
+  1.67,
+  6.12
+ ],
+ "acadia/car/car3-wheel2": [
+  0.01,
+  1.11,
+  6.09
+ ],
+ "acadia/car/car3-wheel3": [
+  0,
+  1.1,
+  6.11
+ ],
+ "acadia/car/car4-wheel0": [
+  0.01,
+  1.7,
+  6.14
+ ],
+ "acadia/car/car4-wheel1": [
+  0.02,
+  1.71,
+  6.13
+ ],
+ "acadia/car/car4-wheel2": [
+  -0.01,
+  1.08,
+  6.17
+ ],
+ "acadia/car/car4-wheel3": [
+  -0.01,
+  1.09,
+  6.16
+ ],
+ "acadia/summitDeck/ring0": [
+  0,
+  1.21,
+  34
+ ],
+ "acadia/summitDeck/ring1": [
+  0,
+  1.21,
+  34
+ ],
+ "acadia/summitDeck/ring2": [
+  0,
+  1.21,
+  34
+ ],
+ "acadia/summitDeck/ring3": [
+  0,
+  1.21,
+  34
+ ],
+ "acadia/summitDeck/ring4": [
+  0,
+  1.21,
+  34
+ ],
+ "acadia/summitDeck/ring5": [
+  0,
+  1.21,
+  34
+ ],
+ "acadia/summitDeck/ring6": [
+  0,
+  1.21,
+  34
+ ],
+ "acadia/summitDeck/ring7": [
+  0,
+  1.21,
+  34
+ ],
+ "acadia/spawn/spawn": [
+  -0.17,
+  null,
+  5.37
+ ],
+ "acadia/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  34
+ ],
+ "chiricahua/car/car0-wheel0": [
+  0,
+  1.69,
+  1.16
+ ],
+ "chiricahua/car/car0-wheel1": [
+  0,
+  1.69,
+  1.16
+ ],
+ "chiricahua/car/car0-wheel2": [
+  0,
+  1.1,
+  1.16
+ ],
+ "chiricahua/car/car0-wheel3": [
+  0,
+  1.1,
+  1.16
+ ],
+ "chiricahua/car/car1-wheel0": [
+  -0.01,
+  1.68,
+  1.22
+ ],
+ "chiricahua/car/car1-wheel1": [
+  0,
+  1.69,
+  1.22
+ ],
+ "chiricahua/car/car1-wheel2": [
+  0,
+  1.09,
+  1.22
+ ],
+ "chiricahua/car/car1-wheel3": [
+  0.01,
+  1.11,
+  1.2
+ ],
+ "chiricahua/summitDeck/ring0": [
+  0,
+  1.21,
+  30
+ ],
+ "chiricahua/summitDeck/ring1": [
+  0,
+  1.21,
+  30
+ ],
+ "chiricahua/summitDeck/ring2": [
+  0,
+  1.21,
+  30
+ ],
+ "chiricahua/summitDeck/ring3": [
+  0,
+  1.21,
+  30
+ ],
+ "chiricahua/summitDeck/ring4": [
+  0,
+  1.21,
+  30
+ ],
+ "chiricahua/summitDeck/ring5": [
+  0,
+  1.21,
+  30
+ ],
+ "chiricahua/summitDeck/ring6": [
+  0,
+  1.21,
+  30
+ ],
+ "chiricahua/summitDeck/ring7": [
+  0,
+  1.21,
+  30
+ ],
+ "chiricahua/spawn/spawn": [
+  0.42,
+  null,
+  2.08
+ ],
+ "chiricahua/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  30
+ ],
+ "wind-cave/fireTower/leg0": [
+  -0.4,
+  17.43,
+  19.27
+ ],
+ "wind-cave/fireTower/leg1": [
+  -0.4,
+  22.15,
+  14.55
+ ],
+ "wind-cave/fireTower/leg2": [
+  -0.4,
+  19.55,
+  17.15
+ ],
+ "wind-cave/fireTower/leg3": [
+  -0.4,
+  16.7,
+  20
+ ],
+ "wind-cave/car/car0-wheel0": [
+  0,
+  1.69,
+  -0.27
+ ],
+ "wind-cave/car/car0-wheel1": [
+  0,
+  1.69,
+  -0.27
+ ],
+ "wind-cave/car/car0-wheel2": [
+  0,
+  1.09,
+  -0.27
+ ],
+ "wind-cave/car/car0-wheel3": [
+  0,
+  1.09,
+  -0.27
+ ],
+ "wind-cave/car/car1-wheel0": [
+  0,
+  1.69,
+  -0.27
+ ],
+ "wind-cave/car/car1-wheel1": [
+  0,
+  1.69,
+  -0.27
+ ],
+ "wind-cave/car/car1-wheel2": [
+  0,
+  1.09,
+  -0.27
+ ],
+ "wind-cave/car/car1-wheel3": [
+  0,
+  1.09,
+  -0.27
+ ],
+ "wind-cave/car/car2-wheel0": [
+  0,
+  1.69,
+  -0.27
+ ],
+ "wind-cave/car/car2-wheel1": [
+  0,
+  1.69,
+  -0.27
+ ],
+ "wind-cave/car/car2-wheel2": [
+  0,
+  1.09,
+  -0.27
+ ],
+ "wind-cave/car/car2-wheel3": [
+  0,
+  1.09,
+  -0.27
+ ],
+ "wind-cave/car/car3-wheel0": [
+  0,
+  1.69,
+  -0.41
+ ],
+ "wind-cave/car/car3-wheel1": [
+  0,
+  1.69,
+  -0.41
+ ],
+ "wind-cave/car/car3-wheel2": [
+  0,
+  1.09,
+  -0.41
+ ],
+ "wind-cave/car/car3-wheel3": [
+  0,
+  1.09,
+  -0.41
+ ],
+ "wind-cave/car/car4-wheel0": [
+  0,
+  1.69,
+  -0.41
+ ],
+ "wind-cave/car/car4-wheel1": [
+  0,
+  1.69,
+  -0.41
+ ],
+ "wind-cave/car/car4-wheel2": [
+  0,
+  1.09,
+  -0.41
+ ],
+ "wind-cave/car/car4-wheel3": [
+  0,
+  1.09,
+  -0.41
+ ],
+ "wind-cave/car/car5-wheel0": [
+  0,
+  1.69,
+  -0.41
+ ],
+ "wind-cave/car/car5-wheel1": [
+  0,
+  1.69,
+  -0.41
+ ],
+ "wind-cave/car/car5-wheel2": [
+  0,
+  1.09,
+  -0.41
+ ],
+ "wind-cave/car/car5-wheel3": [
+  0,
+  1.09,
+  -0.41
+ ],
+ "wind-cave/naturalEntrance/entrance": [
+  0,
+  3.7,
+  -1.52
+ ],
+ "wind-cave/summitDeck/ring0": [
+  0,
+  1.21,
+  20
+ ],
+ "wind-cave/summitDeck/ring1": [
+  0,
+  1.21,
+  20
+ ],
+ "wind-cave/summitDeck/ring2": [
+  0,
+  1.21,
+  20
+ ],
+ "wind-cave/summitDeck/ring3": [
+  0,
+  1.21,
+  20
+ ],
+ "wind-cave/summitDeck/ring4": [
+  0,
+  1.21,
+  20
+ ],
+ "wind-cave/summitDeck/ring5": [
+  0,
+  1.21,
+  20
+ ],
+ "wind-cave/summitDeck/ring6": [
+  0,
+  1.21,
+  20
+ ],
+ "wind-cave/summitDeck/ring7": [
+  0,
+  1.21,
+  20
+ ],
+ "wind-cave/spawn/spawn": [
+  0.41,
+  null,
+  -0.41
+ ],
+ "wind-cave/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  20
+ ],
+ "badlands/rockWindow/window0-jamb-1": [
+  -0.91,
+  6.09,
+  2.94
+ ],
+ "badlands/rockWindow/window0-jamb1": [
+  -0.4,
+  6.59,
+  2.45
+ ],
+ "badlands/logLadder/ladder0-foot": [
+  0.09,
+  3.48,
+  5.21
+ ],
+ "badlands/logLadder/ladder0-top": [
+  -3.14,
+  0.25,
+  8.45
+ ],
+ "badlands/car/car0-wheel0": [
+  0,
+  1.69,
+  0.55
+ ],
+ "badlands/car/car0-wheel1": [
+  0,
+  1.69,
+  0.55
+ ],
+ "badlands/car/car0-wheel2": [
+  0,
+  1.09,
+  0.55
+ ],
+ "badlands/car/car0-wheel3": [
+  0,
+  1.09,
+  0.55
+ ],
+ "badlands/car/car1-wheel0": [
+  0,
+  1.69,
+  0.55
+ ],
+ "badlands/car/car1-wheel1": [
+  0,
+  1.69,
+  0.55
+ ],
+ "badlands/car/car1-wheel2": [
+  0,
+  1.09,
+  0.55
+ ],
+ "badlands/car/car1-wheel3": [
+  0,
+  1.09,
+  0.55
+ ],
+ "badlands/car/car2-wheel0": [
+  0,
+  1.69,
+  0.55
+ ],
+ "badlands/car/car2-wheel1": [
+  0,
+  1.69,
+  0.55
+ ],
+ "badlands/car/car2-wheel2": [
+  0,
+  1.09,
+  0.55
+ ],
+ "badlands/car/car2-wheel3": [
+  0,
+  1.09,
+  0.55
+ ],
+ "badlands/summitDeck/ring0": [
+  0,
+  1.21,
+  8
+ ],
+ "badlands/summitDeck/ring1": [
+  0,
+  1.21,
+  8
+ ],
+ "badlands/summitDeck/ring2": [
+  0,
+  1.21,
+  8
+ ],
+ "badlands/summitDeck/ring3": [
+  0,
+  1.21,
+  8
+ ],
+ "badlands/summitDeck/ring4": [
+  -0.01,
+  1.2,
+  8.01
+ ],
+ "badlands/summitDeck/ring5": [
+  -0.08,
+  1.14,
+  8.08
+ ],
+ "badlands/summitDeck/ring6": [
+  -0.08,
+  1.13,
+  8.08
+ ],
+ "badlands/summitDeck/ring7": [
+  -0.01,
+  1.2,
+  8.01
+ ],
+ "badlands/spawn/spawn": [
+  -0.15,
+  null,
+  0.55
+ ],
+ "badlands/absolute/deckWalkHeight": [
+  0.14,
+  null,
+  8.01
+ ],
+ "theodore-roosevelt/car/car0-wheel0": [
+  0,
+  1.69,
+  0.38
+ ],
+ "theodore-roosevelt/car/car0-wheel1": [
+  0,
+  1.69,
+  0.38
+ ],
+ "theodore-roosevelt/car/car0-wheel2": [
+  0,
+  1.1,
+  0.38
+ ],
+ "theodore-roosevelt/car/car0-wheel3": [
+  0,
+  1.09,
+  0.38
+ ],
+ "theodore-roosevelt/car/car1-wheel0": [
+  0,
+  1.69,
+  0.38
+ ],
+ "theodore-roosevelt/car/car1-wheel1": [
+  0,
+  1.69,
+  0.38
+ ],
+ "theodore-roosevelt/car/car1-wheel2": [
+  0,
+  1.09,
+  0.38
+ ],
+ "theodore-roosevelt/car/car1-wheel3": [
+  0,
+  1.09,
+  0.38
+ ],
+ "theodore-roosevelt/car/car2-wheel0": [
+  0,
+  1.69,
+  0.38
+ ],
+ "theodore-roosevelt/car/car2-wheel1": [
+  0,
+  1.69,
+  0.38
+ ],
+ "theodore-roosevelt/car/car2-wheel2": [
+  0,
+  1.09,
+  0.38
+ ],
+ "theodore-roosevelt/car/car2-wheel3": [
+  0,
+  1.09,
+  0.38
+ ],
+ "theodore-roosevelt/summitDeck/ring0": [
+  0.07,
+  1.28,
+  8.03
+ ],
+ "theodore-roosevelt/summitDeck/ring1": [
+  0.12,
+  1.33,
+  7.98
+ ],
+ "theodore-roosevelt/summitDeck/ring2": [
+  0.06,
+  1.28,
+  8.04
+ ],
+ "theodore-roosevelt/summitDeck/ring3": [
+  0,
+  1.21,
+  8.1
+ ],
+ "theodore-roosevelt/summitDeck/ring4": [
+  0,
+  1.22,
+  8.1
+ ],
+ "theodore-roosevelt/summitDeck/ring5": [
+  0,
+  1.22,
+  8.1
+ ],
+ "theodore-roosevelt/summitDeck/ring6": [
+  0,
+  1.21,
+  8.1
+ ],
+ "theodore-roosevelt/summitDeck/ring7": [
+  0.02,
+  1.23,
+  8.08
+ ],
+ "theodore-roosevelt/spawn/spawn": [
+  0.02,
+  null,
+  0.38
+ ],
+ "theodore-roosevelt/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  8.1
+ ],
+ "arches/rockWindow/window0-jamb-1": [
+  -4.36,
+  10.79,
+  8.7
+ ],
+ "arches/rockWindow/window0-jamb1": [
+  -4.37,
+  10.74,
+  8.75
+ ],
+ "arches/rockWindow/window1-jamb-1": [
+  -4.67,
+  11.5,
+  7.53
+ ],
+ "arches/rockWindow/window1-jamb1": [
+  -7.66,
+  8.46,
+  10.57
+ ],
+ "arches/rockWindow/window2-jamb-1": [
+  -2.8,
+  7.31,
+  -0.33
+ ],
+ "arches/rockWindow/window2-jamb1": [
+  -3.03,
+  7.23,
+  -0.25
+ ],
+ "arches/rockWindow/window3-jamb-1": [
+  -7.04,
+  15.79,
+  -0.03
+ ],
+ "arches/rockWindow/window3-jamb1": [
+  -7.14,
+  15.63,
+  0.14
+ ],
+ "arches/rockWindow/window4-jamb-1": [
+  -4.56,
+  10.17,
+  0.57
+ ],
+ "arches/rockWindow/window4-jamb1": [
+  -4.06,
+  10.62,
+  0.11
+ ],
+ "arches/car/car0-wheel0": [
+  0,
+  1.69,
+  0.41
+ ],
+ "arches/car/car0-wheel1": [
+  0,
+  1.69,
+  0.41
+ ],
+ "arches/car/car0-wheel2": [
+  0,
+  1.09,
+  0.41
+ ],
+ "arches/car/car0-wheel3": [
+  0,
+  1.09,
+  0.41
+ ],
+ "arches/car/car1-wheel0": [
+  0,
+  1.69,
+  0.41
+ ],
+ "arches/car/car1-wheel1": [
+  0,
+  1.69,
+  0.41
+ ],
+ "arches/car/car1-wheel2": [
+  0,
+  1.09,
+  0.41
+ ],
+ "arches/car/car1-wheel3": [
+  0,
+  1.09,
+  0.41
+ ],
+ "arches/car/car2-wheel0": [
+  0,
+  1.69,
+  0.41
+ ],
+ "arches/car/car2-wheel1": [
+  0,
+  1.69,
+  0.41
+ ],
+ "arches/car/car2-wheel2": [
+  0,
+  1.09,
+  0.41
+ ],
+ "arches/car/car2-wheel3": [
+  0,
+  1.09,
+  0.41
+ ],
+ "arches/summitDeck/ring0": [
+  0,
+  1.21,
+  8.8
+ ],
+ "arches/summitDeck/ring1": [
+  0,
+  1.21,
+  8.8
+ ],
+ "arches/summitDeck/ring2": [
+  0,
+  1.21,
+  8.8
+ ],
+ "arches/summitDeck/ring3": [
+  0,
+  1.21,
+  8.8
+ ],
+ "arches/summitDeck/ring4": [
+  0,
+  1.21,
+  8.8
+ ],
+ "arches/summitDeck/ring5": [
+  0,
+  1.21,
+  8.8
+ ],
+ "arches/summitDeck/ring6": [
+  0,
+  1.21,
+  8.8
+ ],
+ "arches/summitDeck/ring7": [
+  0,
+  1.21,
+  8.8
+ ],
+ "arches/spawn/spawn": [
+  -0.01,
+  null,
+  0.41
+ ],
+ "arches/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  8.8
+ ],
+ "canyonlands/rockWindow/window0-jamb-1": [
+  -2.66,
+  8.06,
+  0.52
+ ],
+ "canyonlands/rockWindow/window0-jamb1": [
+  -2.67,
+  8.03,
+  0.54
+ ],
+ "canyonlands/car/car0-wheel0": [
+  0,
+  1.69,
+  0.34
+ ],
+ "canyonlands/car/car0-wheel1": [
+  0,
+  1.69,
+  0.34
+ ],
+ "canyonlands/car/car0-wheel2": [
+  0,
+  1.09,
+  0.34
+ ],
+ "canyonlands/car/car0-wheel3": [
+  0,
+  1.09,
+  0.34
+ ],
+ "canyonlands/car/car1-wheel0": [
+  0,
+  1.69,
+  0.34
+ ],
+ "canyonlands/car/car1-wheel1": [
+  0,
+  1.69,
+  0.34
+ ],
+ "canyonlands/car/car1-wheel2": [
+  0,
+  1.09,
+  0.34
+ ],
+ "canyonlands/car/car1-wheel3": [
+  0,
+  1.09,
+  0.34
+ ],
+ "canyonlands/car/car2-wheel0": [
+  0,
+  1.69,
+  0.34
+ ],
+ "canyonlands/car/car2-wheel1": [
+  0,
+  1.69,
+  0.34
+ ],
+ "canyonlands/car/car2-wheel2": [
+  0,
+  1.09,
+  0.34
+ ],
+ "canyonlands/car/car2-wheel3": [
+  0,
+  1.09,
+  0.34
+ ],
+ "canyonlands/car/car3-wheel0": [
+  0,
+  1.69,
+  -0.64
+ ],
+ "canyonlands/car/car3-wheel1": [
+  0,
+  1.69,
+  -0.64
+ ],
+ "canyonlands/car/car3-wheel2": [
+  0,
+  1.09,
+  -0.64
+ ],
+ "canyonlands/car/car3-wheel3": [
+  0,
+  1.09,
+  -0.64
+ ],
+ "canyonlands/car/car4-wheel0": [
+  0,
+  1.69,
+  -0.64
+ ],
+ "canyonlands/car/car4-wheel1": [
+  0,
+  1.69,
+  -0.64
+ ],
+ "canyonlands/car/car4-wheel2": [
+  0,
+  1.09,
+  -0.64
+ ],
+ "canyonlands/car/car4-wheel3": [
+  0,
+  1.09,
+  -0.64
+ ],
+ "canyonlands/car/car5-wheel0": [
+  0,
+  1.69,
+  0.89
+ ],
+ "canyonlands/car/car5-wheel1": [
+  0,
+  1.69,
+  0.89
+ ],
+ "canyonlands/car/car5-wheel2": [
+  0,
+  1.09,
+  0.89
+ ],
+ "canyonlands/car/car5-wheel3": [
+  0,
+  1.09,
+  0.89
+ ],
+ "canyonlands/car/car6-wheel0": [
+  0,
+  1.69,
+  0.11
+ ],
+ "canyonlands/car/car6-wheel1": [
+  0,
+  1.69,
+  0.11
+ ],
+ "canyonlands/car/car6-wheel2": [
+  0,
+  1.09,
+  0.11
+ ],
+ "canyonlands/car/car6-wheel3": [
+  0,
+  1.09,
+  0.11
+ ],
+ "canyonlands/summitDeck/ring0": [
+  0.01,
+  1.22,
+  0.99
+ ],
+ "canyonlands/summitDeck/ring1": [
+  0.04,
+  1.26,
+  0.96
+ ],
+ "canyonlands/summitDeck/ring2": [
+  0.04,
+  1.25,
+  0.96
+ ],
+ "canyonlands/summitDeck/ring3": [
+  0.03,
+  1.24,
+  0.97
+ ],
+ "canyonlands/summitDeck/ring4": [
+  0.04,
+  1.25,
+  0.96
+ ],
+ "canyonlands/summitDeck/ring5": [
+  0.02,
+  1.23,
+  0.98
+ ],
+ "canyonlands/summitDeck/ring6": [
+  0,
+  1.21,
+  1
+ ],
+ "canyonlands/summitDeck/ring7": [
+  0,
+  1.21,
+  1
+ ],
+ "canyonlands/spawn/spawn": [
+  0.06,
+  null,
+  0.34
+ ],
+ "canyonlands/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  1
+ ],
+ "rocky-mountain/car/car0-wheel0": [
+  0,
+  1.69,
+  0.4
+ ],
+ "rocky-mountain/car/car0-wheel1": [
+  0,
+  1.69,
+  0.4
+ ],
+ "rocky-mountain/car/car0-wheel2": [
+  0,
+  1.09,
+  0.4
+ ],
+ "rocky-mountain/car/car0-wheel3": [
+  0,
+  1.09,
+  0.4
+ ],
+ "rocky-mountain/car/car1-wheel0": [
+  0,
+  1.69,
+  0.4
+ ],
+ "rocky-mountain/car/car1-wheel1": [
+  0,
+  1.69,
+  0.4
+ ],
+ "rocky-mountain/car/car1-wheel2": [
+  0,
+  1.09,
+  0.4
+ ],
+ "rocky-mountain/car/car1-wheel3": [
+  0,
+  1.09,
+  0.4
+ ],
+ "rocky-mountain/car/car2-wheel0": [
+  0,
+  1.69,
+  -0.84
+ ],
+ "rocky-mountain/car/car2-wheel1": [
+  0,
+  1.69,
+  -0.84
+ ],
+ "rocky-mountain/car/car2-wheel2": [
+  0,
+  1.09,
+  -0.84
+ ],
+ "rocky-mountain/car/car2-wheel3": [
+  0,
+  1.09,
+  -0.84
+ ],
+ "rocky-mountain/car/car3-wheel0": [
+  0,
+  1.69,
+  -0.84
+ ],
+ "rocky-mountain/car/car3-wheel1": [
+  0,
+  1.69,
+  -0.84
+ ],
+ "rocky-mountain/car/car3-wheel2": [
+  0,
+  1.09,
+  -0.84
+ ],
+ "rocky-mountain/car/car3-wheel3": [
+  0,
+  1.09,
+  -0.84
+ ],
+ "rocky-mountain/car/car4-wheel0": [
+  0,
+  1.69,
+  0.42
+ ],
+ "rocky-mountain/car/car4-wheel1": [
+  0,
+  1.69,
+  0.42
+ ],
+ "rocky-mountain/car/car4-wheel2": [
+  0,
+  1.1,
+  0.42
+ ],
+ "rocky-mountain/car/car4-wheel3": [
+  0,
+  1.1,
+  0.42
+ ],
+ "rocky-mountain/car/car5-wheel0": [
+  0,
+  1.69,
+  0.42
+ ],
+ "rocky-mountain/car/car5-wheel1": [
+  0,
+  1.69,
+  0.42
+ ],
+ "rocky-mountain/car/car5-wheel2": [
+  0,
+  1.09,
+  0.42
+ ],
+ "rocky-mountain/car/car5-wheel3": [
+  0,
+  1.09,
+  0.42
+ ],
+ "rocky-mountain/car/car6-wheel0": [
+  0,
+  1.69,
+  -0.67
+ ],
+ "rocky-mountain/car/car6-wheel1": [
+  0,
+  1.69,
+  -0.67
+ ],
+ "rocky-mountain/car/car6-wheel2": [
+  0,
+  1.09,
+  -0.67
+ ],
+ "rocky-mountain/car/car6-wheel3": [
+  0,
+  1.09,
+  -0.67
+ ],
+ "rocky-mountain/summitDeck/ring0": [
+  0,
+  1.21,
+  6
+ ],
+ "rocky-mountain/summitDeck/ring1": [
+  0,
+  1.21,
+  6
+ ],
+ "rocky-mountain/summitDeck/ring2": [
+  0,
+  1.21,
+  6
+ ],
+ "rocky-mountain/summitDeck/ring3": [
+  0,
+  1.21,
+  6
+ ],
+ "rocky-mountain/summitDeck/ring4": [
+  0,
+  1.21,
+  6
+ ],
+ "rocky-mountain/summitDeck/ring5": [
+  0,
+  1.21,
+  6
+ ],
+ "rocky-mountain/summitDeck/ring6": [
+  0,
+  1.21,
+  6
+ ],
+ "rocky-mountain/summitDeck/ring7": [
+  0,
+  1.21,
+  6
+ ],
+ "rocky-mountain/spawn/spawn": [
+  0,
+  null,
+  0.4
+ ],
+ "rocky-mountain/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  6
+ ],
+ "capitol-reef/house/house0-corner0": [
+  -0.12,
+  5.06,
+  -59.01
+ ],
+ "capitol-reef/house/house0-corner1": [
+  -0.1,
+  5.08,
+  -59.03
+ ],
+ "capitol-reef/house/house0-corner2": [
+  -0.12,
+  5.06,
+  -59.02
+ ],
+ "capitol-reef/house/house0-corner3": [
+  0.07,
+  5.26,
+  -59.21
+ ],
+ "capitol-reef/rockPanel/petroglyphs0-end-1": [
+  -0.69,
+  4.4,
+  -56.77
+ ],
+ "capitol-reef/rockPanel/petroglyphs0-end1": [
+  -0.1,
+  5,
+  -57.36
+ ],
+ "capitol-reef/rockPanel/register1-end-1": [
+  0.11,
+  4.81,
+  -45.96
+ ],
+ "capitol-reef/rockPanel/register1-end1": [
+  -0.56,
+  4.14,
+  -45.29
+ ],
+ "capitol-reef/rockWindow/window0-jamb-1": [
+  -10.7,
+  14.98,
+  -46.71
+ ],
+ "capitol-reef/rockWindow/window0-jamb1": [
+  -8.13,
+  5.82,
+  -37.55
+ ],
+ "capitol-reef/rockWindow/window1-jamb-1": [
+  -11.28,
+  13.95,
+  -34.29
+ ],
+ "capitol-reef/rockWindow/window1-jamb1": [
+  -7.59,
+  5.51,
+  -25.85
+ ],
+ "capitol-reef/car/car0-wheel0": [
+  0,
+  1.69,
+  -58.8
+ ],
+ "capitol-reef/car/car0-wheel1": [
+  0,
+  1.69,
+  -58.8
+ ],
+ "capitol-reef/car/car0-wheel2": [
+  0,
+  1.09,
+  -58.8
+ ],
+ "capitol-reef/car/car0-wheel3": [
+  0,
+  1.09,
+  -58.8
+ ],
+ "capitol-reef/car/car1-wheel0": [
+  0,
+  1.69,
+  -58.8
+ ],
+ "capitol-reef/car/car1-wheel1": [
+  0,
+  1.69,
+  -58.8
+ ],
+ "capitol-reef/car/car1-wheel2": [
+  0,
+  1.09,
+  -58.8
+ ],
+ "capitol-reef/car/car1-wheel3": [
+  0,
+  1.09,
+  -58.8
+ ],
+ "capitol-reef/car/car2-wheel0": [
+  0,
+  1.69,
+  -58.75
+ ],
+ "capitol-reef/car/car2-wheel1": [
+  0,
+  1.69,
+  -58.75
+ ],
+ "capitol-reef/car/car2-wheel2": [
+  0,
+  1.09,
+  -58.75
+ ],
+ "capitol-reef/car/car2-wheel3": [
+  0,
+  1.09,
+  -58.75
+ ],
+ "capitol-reef/car/car3-wheel0": [
+  0,
+  1.69,
+  -58.78
+ ],
+ "capitol-reef/car/car3-wheel1": [
+  0,
+  1.69,
+  -58.78
+ ],
+ "capitol-reef/car/car3-wheel2": [
+  0,
+  1.09,
+  -58.78
+ ],
+ "capitol-reef/car/car3-wheel3": [
+  0,
+  1.09,
+  -58.78
+ ],
+ "capitol-reef/car/car4-wheel0": [
+  0,
+  1.69,
+  -58.78
+ ],
+ "capitol-reef/car/car4-wheel1": [
+  0,
+  1.69,
+  -58.78
+ ],
+ "capitol-reef/car/car4-wheel2": [
+  0,
+  1.09,
+  -58.78
+ ],
+ "capitol-reef/car/car4-wheel3": [
+  0,
+  1.09,
+  -58.78
+ ],
+ "capitol-reef/car/car5-wheel0": [
+  0,
+  1.69,
+  -57.62
+ ],
+ "capitol-reef/car/car5-wheel1": [
+  0,
+  1.69,
+  -57.62
+ ],
+ "capitol-reef/car/car5-wheel2": [
+  0,
+  1.09,
+  -57.62
+ ],
+ "capitol-reef/car/car5-wheel3": [
+  0,
+  1.09,
+  -57.62
+ ],
+ "capitol-reef/summitDeck/ring0": [
+  0,
+  1.21,
+  0.4
+ ],
+ "capitol-reef/summitDeck/ring1": [
+  0,
+  1.21,
+  0.4
+ ],
+ "capitol-reef/summitDeck/ring2": [
+  0,
+  1.21,
+  0.4
+ ],
+ "capitol-reef/summitDeck/ring3": [
+  0,
+  1.21,
+  0.4
+ ],
+ "capitol-reef/summitDeck/ring4": [
+  0,
+  1.21,
+  0.4
+ ],
+ "capitol-reef/summitDeck/ring5": [
+  0,
+  1.21,
+  0.4
+ ],
+ "capitol-reef/summitDeck/ring6": [
+  0,
+  1.21,
+  0.4
+ ],
+ "capitol-reef/summitDeck/ring7": [
+  0,
+  1.21,
+  0.4
+ ],
+ "capitol-reef/spawn/spawn": [
+  0,
+  null,
+  -58.8
+ ],
+ "capitol-reef/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  0.4
+ ],
+ "bryce-canyon/car/car0-wheel0": [
+  0,
+  1.69,
+  0.24
+ ],
+ "bryce-canyon/car/car0-wheel1": [
+  0,
+  1.69,
+  0.24
+ ],
+ "bryce-canyon/car/car0-wheel2": [
+  0,
+  1.09,
+  0.24
+ ],
+ "bryce-canyon/car/car0-wheel3": [
+  0,
+  1.09,
+  0.24
+ ],
+ "bryce-canyon/car/car1-wheel0": [
+  0,
+  1.69,
+  0.24
+ ],
+ "bryce-canyon/car/car1-wheel1": [
+  0,
+  1.69,
+  0.24
+ ],
+ "bryce-canyon/car/car1-wheel2": [
+  0,
+  1.09,
+  0.24
+ ],
+ "bryce-canyon/car/car1-wheel3": [
+  0,
+  1.09,
+  0.24
+ ],
+ "bryce-canyon/car/car2-wheel0": [
+  0,
+  1.69,
+  0.09
+ ],
+ "bryce-canyon/car/car2-wheel1": [
+  0,
+  1.69,
+  0.09
+ ],
+ "bryce-canyon/car/car2-wheel2": [
+  0,
+  1.09,
+  0.09
+ ],
+ "bryce-canyon/car/car2-wheel3": [
+  0,
+  1.09,
+  0.09
+ ],
+ "bryce-canyon/car/car3-wheel0": [
+  0,
+  1.69,
+  -0.26
+ ],
+ "bryce-canyon/car/car3-wheel1": [
+  0,
+  1.69,
+  -0.26
+ ],
+ "bryce-canyon/car/car3-wheel2": [
+  0,
+  1.09,
+  -0.26
+ ],
+ "bryce-canyon/car/car3-wheel3": [
+  0,
+  1.09,
+  -0.26
+ ],
+ "bryce-canyon/summitDeck/ring0": [
+  -0.04,
+  1.17,
+  -0.46
+ ],
+ "bryce-canyon/summitDeck/ring1": [
+  -0.06,
+  1.15,
+  -0.44
+ ],
+ "bryce-canyon/summitDeck/ring2": [
+  -0.12,
+  1.09,
+  -0.38
+ ],
+ "bryce-canyon/summitDeck/ring3": [
+  -0.19,
+  1.02,
+  -0.31
+ ],
+ "bryce-canyon/summitDeck/ring4": [
+  -0.22,
+  1,
+  -0.28
+ ],
+ "bryce-canyon/summitDeck/ring5": [
+  -0.19,
+  1.02,
+  -0.31
+ ],
+ "bryce-canyon/summitDeck/ring6": [
+  -0.12,
+  1.09,
+  -0.38
+ ],
+ "bryce-canyon/summitDeck/ring7": [
+  -0.06,
+  1.15,
+  -0.44
+ ],
+ "bryce-canyon/spawn/spawn": [
+  0.08,
+  null,
+  0.32
+ ],
+ "bryce-canyon/absolute/deckWalkHeight": [
+  0.02,
+  null,
+  -0.37
+ ],
+ "whispering-valley/summitDeck/ring0": [
+  0,
+  1.21,
+  30.5
+ ],
+ "whispering-valley/summitDeck/ring1": [
+  0,
+  1.21,
+  30.5
+ ],
+ "whispering-valley/summitDeck/ring2": [
+  0,
+  1.21,
+  30.5
+ ],
+ "whispering-valley/summitDeck/ring3": [
+  0,
+  1.21,
+  30.5
+ ],
+ "whispering-valley/summitDeck/ring4": [
+  0,
+  1.21,
+  30.5
+ ],
+ "whispering-valley/summitDeck/ring5": [
+  0,
+  1.21,
+  30.5
+ ],
+ "whispering-valley/summitDeck/ring6": [
+  0,
+  1.21,
+  30.5
+ ],
+ "whispering-valley/summitDeck/ring7": [
+  0,
+  1.21,
+  30.5
+ ],
+ "whispering-valley/spawn/spawn": [
+  0.02,
+  null,
+  2.38
+ ],
+ "whispering-valley/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  30.5
+ ],
+ "whispering-valley/bridgeEnd/bridge0-west-walk": [
+  0,
+  null,
+  0.92
+ ],
+ "whispering-valley/bridgeEnd/bridge0-west-ramp": [
+  0.03,
+  null,
+  0.92
+ ],
+ "whispering-valley/bridgeEnd/bridge0-west-planks": [
+  -1.17,
+  1.46,
+  0.92
+ ],
+ "whispering-valley/bridgeEnd/bridge0-east-walk": [
+  0,
+  null,
+  1.05
+ ],
+ "whispering-valley/bridgeEnd/bridge0-east-ramp": [
+  0,
+  null,
+  1.05
+ ],
+ "whispering-valley/bridgeEnd/bridge0-east-planks": [
+  -1.3,
+  1.33,
+  1.05
+ ],
+ "whispering-valley/bridgePier/bridge0-pier0S": [
+  -0.6,
+  5.16,
+  -2.83
+ ],
+ "whispering-valley/bridgePier/bridge0-pier0N": [
+  -0.6,
+  4.46,
+  -2.13
+ ],
+ "whispering-valley/bridgePier/bridge0-pier1S": [
+  -0.6,
+  5.33,
+  -3
+ ],
+ "whispering-valley/bridgePier/bridge0-pier1N": [
+  -0.6,
+  5.63,
+  -3.3
+ ],
+ "whispering-valley/bridgePier/bridge0-pier2S": [
+  -0.6,
+  3.28,
+  -0.95
+ ],
+ "whispering-valley/bridgePier/bridge0-pier2N": [
+  -0.6,
+  3.94,
+  -1.61
+ ]
+}

@@ -1,0 +1,694 @@
+{
+ "great-smoky-mountains/car/car0": [
+  0,
+  0
+ ],
+ "great-smoky-mountains/car/car1": [
+  0,
+  0
+ ],
+ "great-smoky-mountains/car/car2": [
+  0,
+  0
+ ],
+ "great-smoky-mountains/car/car3": [
+  0,
+  0
+ ],
+ "great-smoky-mountains/summitDeck/deck": [
+  0,
+  0.15
+ ],
+ "great-smoky-mountains/landmark/spawn": [
+  0,
+  -0.39
+ ],
+ "great-smoky-mountains/landmark/forney-ridge": [
+  0,
+  0.34
+ ],
+ "great-smoky-mountains/landmark/andrews-bald": [
+  0,
+  0.12
+ ],
+ "great-smoky-mountains/landmark/appalachian-trail": [
+  0,
+  0.42
+ ],
+ "great-smoky-mountains/landmark/summit": [
+  0,
+  0.2
+ ],
+ "shenandoah/car/car0": [
+  0,
+  0
+ ],
+ "shenandoah/car/car1": [
+  0,
+  0
+ ],
+ "shenandoah/car/car2": [
+  0,
+  0
+ ],
+ "shenandoah/summitDeck/deck": [
+  0,
+  0.15
+ ],
+ "shenandoah/landmark/spawn": [
+  0,
+  0.39
+ ],
+ "shenandoah/landmark/appalachian-trail": [
+  0,
+  0.07
+ ],
+ "shenandoah/landmark/spitler-knoll-overlook": [
+  0,
+  0.39
+ ],
+ "shenandoah/landmark/salamander-trail": [
+  0,
+  0.33
+ ],
+ "shenandoah/landmark/byrds-nest-shelter": [
+  0,
+  0.49
+ ],
+ "shenandoah/landmark/summit": [
+  0,
+  0.2
+ ],
+ "acadia/car/car0": [
+  0,
+  0
+ ],
+ "acadia/car/car1": [
+  0,
+  0
+ ],
+ "acadia/car/car2": [
+  0.03,
+  0.01
+ ],
+ "acadia/car/car3": [
+  0.05,
+  0.03
+ ],
+ "acadia/car/car4": [
+  0.04,
+  0.01
+ ],
+ "acadia/summitDeck/deck": [
+  0,
+  0.15
+ ],
+ "acadia/landmark/spawn": [
+  0,
+  0.33
+ ],
+ "acadia/landmark/granite-ledge": [
+  0,
+  0.35
+ ],
+ "acadia/landmark/summit-lot": [
+  0,
+  0.36
+ ],
+ "acadia/landmark/summit-loop": [
+  0,
+  0.44
+ ],
+ "acadia/landmark/south-ridge": [
+  0,
+  0.4
+ ],
+ "acadia/landmark/summit": [
+  0,
+  0.2
+ ],
+ "chiricahua/car/car0": [
+  0.01,
+  0.01
+ ],
+ "chiricahua/car/car1": [
+  0.03,
+  0.01
+ ],
+ "chiricahua/summitDeck/deck": [
+  0,
+  0.15
+ ],
+ "chiricahua/landmark/spawn": [
+  0,
+  0.42
+ ],
+ "chiricahua/landmark/dry-wash": [
+  0,
+  0.04
+ ],
+ "chiricahua/landmark/pinnacle-gallery": [
+  0,
+  0.05
+ ],
+ "chiricahua/landmark/spring-seep": [
+  0,
+  -0.01
+ ],
+ "chiricahua/landmark/summit": [
+  0,
+  0.2
+ ],
+ "wind-cave/fireTower/tower": [
+  6.41,
+  0.97
+ ],
+ "wind-cave/car/car0": [
+  0,
+  0
+ ],
+ "wind-cave/car/car1": [
+  0,
+  0
+ ],
+ "wind-cave/car/car2": [
+  0,
+  0
+ ],
+ "wind-cave/car/car3": [
+  0,
+  0
+ ],
+ "wind-cave/car/car4": [
+  0,
+  0
+ ],
+ "wind-cave/car/car5": [
+  0,
+  0
+ ],
+ "wind-cave/caveTour/cave": [
+  0.6,
+  0.37
+ ],
+ "wind-cave/naturalEntrance/entrance": [
+  0.73,
+  0.35
+ ],
+ "wind-cave/summitDeck/deck": [
+  0,
+  0.15
+ ],
+ "wind-cave/landmark/spawn": [
+  0,
+  0.41
+ ],
+ "wind-cave/landmark/pine-woods": [
+  0,
+  0.38
+ ],
+ "wind-cave/landmark/prairie-slope": [
+  0,
+  0.42
+ ],
+ "wind-cave/landmark/summit": [
+  0,
+  0.2
+ ],
+ "wind-cave/landmark/natural-entrance": [
+  0,
+  0.42
+ ],
+ "wind-cave/landmark/cave-tour": [
+  0,
+  0.39
+ ],
+ "wind-cave/landmark/prairie-dog-town": [
+  0,
+  0.43
+ ],
+ "wind-cave/landmark/bison-flats": [
+  0,
+  0.41
+ ],
+ "badlands/rockWindow/window0": [
+  1.56,
+  0.04
+ ],
+ "badlands/logLadder/ladder0": [
+  2.13,
+  1.59
+ ],
+ "badlands/car/car0": [
+  0,
+  0
+ ],
+ "badlands/car/car1": [
+  0,
+  0
+ ],
+ "badlands/car/car2": [
+  0,
+  0
+ ],
+ "badlands/summitDeck/deck": [
+  0.1,
+  0.15
+ ],
+ "badlands/landmark/spawn": [
+  0,
+  -0.05
+ ],
+ "badlands/landmark/the-door": [
+  0,
+  0
+ ],
+ "badlands/landmark/the-window": [
+  0,
+  0.01
+ ],
+ "badlands/landmark/notch-canyon": [
+  0,
+  0.07
+ ],
+ "badlands/landmark/log-ladder": [
+  0,
+  0.16
+ ],
+ "badlands/landmark/summit": [
+  0,
+  -0.04
+ ],
+ "badlands/landmark/castle-trail": [
+  0,
+  0
+ ],
+ "badlands/landmark/prairie-dogs": [
+  0,
+  0
+ ],
+ "badlands/landmark/bison-prairie": [
+  0,
+  0.02
+ ],
+ "theodore-roosevelt/car/car0": [
+  0,
+  0
+ ],
+ "theodore-roosevelt/car/car1": [
+  0,
+  0
+ ],
+ "theodore-roosevelt/car/car2": [
+  0,
+  0
+ ],
+ "theodore-roosevelt/summitDeck/deck": [
+  0.15,
+  0.3
+ ],
+ "theodore-roosevelt/landmark/spawn": [
+  0,
+  0.02
+ ],
+ "theodore-roosevelt/landmark/wind-canyon": [
+  0,
+  0
+ ],
+ "theodore-roosevelt/landmark/summit": [
+  0,
+  0
+ ],
+ "theodore-roosevelt/landmark/little-missouri": [
+  0,
+  -0.03
+ ],
+ "theodore-roosevelt/landmark/prairie-dogs": [
+  0,
+  0.2
+ ],
+ "theodore-roosevelt/landmark/feral-horses": [
+  0,
+  0.51
+ ],
+ "theodore-roosevelt/landmark/bison-grassland": [
+  0,
+  -0.89
+ ],
+ "arches/rockWindow/window0": [
+  0.66,
+  0.37
+ ],
+ "arches/rockWindow/window1": [
+  5.65,
+  3.66
+ ],
+ "arches/rockWindow/window2": [
+  0.51,
+  0.37
+ ],
+ "arches/rockWindow/window3": [
+  1.11,
+  0.69
+ ],
+ "arches/rockWindow/window4": [
+  0.49,
+  0.21
+ ],
+ "arches/car/car0": [
+  0,
+  0
+ ],
+ "arches/car/car1": [
+  0,
+  0
+ ],
+ "arches/car/car2": [
+  0,
+  0
+ ],
+ "arches/summitDeck/deck": [
+  0,
+  0.15
+ ],
+ "arches/landmark/spawn": [
+  0,
+  -0.01
+ ],
+ "arches/landmark/north-window": [
+  0,
+  0.1
+ ],
+ "arches/landmark/summit": [
+  0,
+  0
+ ],
+ "arches/landmark/south-window": [
+  0,
+  1.01
+ ],
+ "arches/landmark/turret-arch": [
+  0,
+  0.26
+ ],
+ "arches/landmark/double-arch": [
+  0,
+  0.02
+ ],
+ "canyonlands/rockWindow/window0": [
+  2.12,
+  0
+ ],
+ "canyonlands/car/car0": [
+  0,
+  0
+ ],
+ "canyonlands/car/car1": [
+  0,
+  0
+ ],
+ "canyonlands/car/car2": [
+  0,
+  0
+ ],
+ "canyonlands/car/car3": [
+  0,
+  0
+ ],
+ "canyonlands/car/car4": [
+  0,
+  0
+ ],
+ "canyonlands/car/car5": [
+  0,
+  0
+ ],
+ "canyonlands/car/car6": [
+  0,
+  0
+ ],
+ "canyonlands/summitDeck/deck": [
+  0.05,
+  0.2
+ ],
+ "canyonlands/landmark/spawn": [
+  0,
+  0.06
+ ],
+ "canyonlands/landmark/mesa-arch": [
+  0,
+  0.02
+ ],
+ "canyonlands/landmark/cliff-edge": [
+  0,
+  0.08
+ ],
+ "canyonlands/landmark/upheaval-first": [
+  0,
+  0.79
+ ],
+ "canyonlands/landmark/upheaval-second": [
+  0,
+  -0.01
+ ],
+ "canyonlands/landmark/whale-rock": [
+  0,
+  -0.02
+ ],
+ "canyonlands/landmark/summit": [
+  0,
+  0
+ ],
+ "canyonlands/landmark/shafer-trail": [
+  0,
+  -0.02
+ ],
+ "canyonlands/landmark/white-rim-road": [
+  0,
+  0
+ ],
+ "rocky-mountain/car/car0": [
+  0,
+  0
+ ],
+ "rocky-mountain/car/car1": [
+  0,
+  0
+ ],
+ "rocky-mountain/car/car2": [
+  0,
+  0
+ ],
+ "rocky-mountain/car/car3": [
+  0,
+  0
+ ],
+ "rocky-mountain/car/car4": [
+  0,
+  0
+ ],
+ "rocky-mountain/car/car5": [
+  0,
+  0
+ ],
+ "rocky-mountain/car/car6": [
+  0,
+  0
+ ],
+ "rocky-mountain/summitDeck/deck": [
+  0,
+  0.15
+ ],
+ "rocky-mountain/landmark/spawn": [
+  0,
+  0
+ ],
+ "rocky-mountain/landmark/forest-canyon": [
+  0,
+  0.02
+ ],
+ "rocky-mountain/landmark/alpine-ridge": [
+  0,
+  0.02
+ ],
+ "rocky-mountain/landmark/rock-cut": [
+  0,
+  0.04
+ ],
+ "rocky-mountain/landmark/marmot-rocks": [
+  0,
+  -0.29
+ ],
+ "rocky-mountain/landmark/summit": [
+  0,
+  0
+ ],
+ "capitol-reef/house/house0": [
+  0.29,
+  0.23
+ ],
+ "capitol-reef/rockPanel/petroglyphs0": [
+  0.81,
+  0.3
+ ],
+ "capitol-reef/rockPanel/register1": [
+  1.95,
+  0.71
+ ],
+ "capitol-reef/rockWindow/window0": [
+  10.33,
+  5.07
+ ],
+ "capitol-reef/rockWindow/window1": [
+  9.26,
+  4.49
+ ],
+ "capitol-reef/car/car0": [
+  0,
+  0
+ ],
+ "capitol-reef/car/car1": [
+  0,
+  0
+ ],
+ "capitol-reef/car/car2": [
+  0,
+  0
+ ],
+ "capitol-reef/car/car3": [
+  0,
+  0
+ ],
+ "capitol-reef/car/car4": [
+  0,
+  0
+ ],
+ "capitol-reef/car/car5": [
+  0,
+  0
+ ],
+ "capitol-reef/summitDeck/deck": [
+  0,
+  0.15
+ ],
+ "capitol-reef/landmark/spawn": [
+  0,
+  0
+ ],
+ "capitol-reef/landmark/gifford-house": [
+  0,
+  -0.03
+ ],
+ "capitol-reef/landmark/petroglyphs": [
+  0,
+  0.02
+ ],
+ "capitol-reef/landmark/hickman-bridge": [
+  0,
+  0.01
+ ],
+ "capitol-reef/landmark/cassidy-arch": [
+  0,
+  0
+ ],
+ "capitol-reef/landmark/grand-wash": [
+  0,
+  0.17
+ ],
+ "capitol-reef/landmark/capitol-gorge": [
+  0,
+  -0.5
+ ],
+ "capitol-reef/landmark/goosenecks": [
+  0,
+  0
+ ],
+ "capitol-reef/landmark/summit": [
+  0,
+  0
+ ],
+ "bryce-canyon/car/car0": [
+  0,
+  0
+ ],
+ "bryce-canyon/car/car1": [
+  0,
+  0
+ ],
+ "bryce-canyon/car/car2": [
+  0,
+  0
+ ],
+ "bryce-canyon/car/car3": [
+  0,
+  0
+ ],
+ "bryce-canyon/summitDeck/deck": [
+  0.19,
+  0.11
+ ],
+ "bryce-canyon/landmark/spawn": [
+  0,
+  0
+ ],
+ "bryce-canyon/landmark/sunrise-point": [
+  0,
+  0
+ ],
+ "bryce-canyon/landmark/queens-garden": [
+  0,
+  0
+ ],
+ "bryce-canyon/landmark/amphitheater-floor": [
+  0,
+  0
+ ],
+ "bryce-canyon/landmark/wall-street": [
+  0,
+  0
+ ],
+ "bryce-canyon/landmark/thors-hammer": [
+  0,
+  0
+ ],
+ "bryce-canyon/landmark/inspiration-point": [
+  0,
+  0
+ ],
+ "bryce-canyon/landmark/prairie-dogs": [
+  0,
+  0
+ ],
+ "bryce-canyon/landmark/summit": [
+  0,
+  0
+ ],
+ "whispering-valley/summitDeck/deck": [
+  0,
+  0.15
+ ],
+ "whispering-valley/landmark/spawn": [
+  0,
+  0.02
+ ],
+ "whispering-valley/landmark/bridge": [
+  0,
+  0.43
+ ],
+ "whispering-valley/landmark/switchback": [
+  0,
+  5.56
+ ],
+ "whispering-valley/landmark/summit": [
+  0,
+  0.2
+ ],
+ "whispering-valley/bridge/bridge@4": [
+  4.36,
+  0.2
+ ],
+ "whispering-valley/bridgeEnds/ends@4": [
+  0,
+  0
+ ]
+}
