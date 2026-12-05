@@ -29,6 +29,43 @@ Real findings (pre-existing, frozen in the baselines, not fixed): spawn.y differ
 5. Park-wide scenery that is not a listed structure is subtracted as "ambient" by exact mesh bounds; if a future builder makes its output depend on the structure under test, the ambient match could miss and the audit would need that builder isolated too.
 6. Rebuilding the contact baseline is deliberate: `npm run check:grounding -- --write-contact-baseline --force` (refused while any problem is open). New parks (for example Grand Canyon) are reported as "not yet in the baseline" and must be added this way once reviewed.
 
-## M1: structure placement system - not started
-## M2: canyon terrain modifier - not started
+## M1: structure placement system (Task 42) - delivered, awaiting merge and playtest
+**Scope kept small (targeted refactoring):** a reusable placement module plus ONE adopter, bridges, behind an opt-in switch. No existing structure or park was changed.
+
+### What was added
+- `src/terrain/placement.ts` (new, pure arithmetic, every height from `heightAt` = the drawn surface):
+  - `sampleFootprint` (rectangle grid or disc over the whole footprint), `supportPoints`.
+  - `planPlacement(shape, mode)` with modes `ground-relative` (old behaviour), `absolute`, `level-lowest`, `level-highest`, `level-mean`, `conform` (least-squares plane with tilt). Returns, per support point, the underside height, gap, footing height needed and burial depth, plus warnings (footing taller than 12 m, burial deeper than 1.5 m).
+  - `footingBoxes` (footing from below the ground up to the underside) and `detectGrounding` (reports floating, unsupported and buried supports).
+  - `planBridge`: ramp heights at BOTH ends, an abutment under each end that reaches the lowest ground under its footprint (never thinner than the old 1.2 m), and pier columns spaced at most 5 m apart whose heights come from the bed under each column; a column the ground already carries is skipped; warns for a deck under the water, a ramp end more than 4 m from the deck, or ground above the deck.
+- `TrailBridge` gets optional `placement: 'legacy' | 'sampled'` (default legacy), `westY`, `eastY` (`src/data/parkStructure.ts`).
+- `src/terrain/riverTerrain.ts`: `heightAtExact` is now `heightAtExactCore` plus `applySampledBridgePads`. Legacy bridges keep the old early-return (0.92 / 1.05 floor) exactly. A `sampled` bridge gets a level approach pad at `westY / eastY` (default water level at the bridge + 1.8 / 1.85) blended into the ground over 3 m, so the flattening is local and never touches the river span between the pads.
+- `src/entities/bridge.ts`: a sampled bridge takes ramp heights, abutments, piers (cross-beams only where a column is built) and the sign height from the plan; every other bridge uses the old constants (now named `LEGACY_RAMP_Y`, same values 0.95 / 1.05).
+- `src/data/parkValidation.ts`: rejects unknown `placement`, `westY / eastY` on a legacy bridge, `sampled` without a river, a deck more than 4 m from an end height, a deck under the water.
+- `scripts/check-placement.ts`, `scripts/placement-baseline.json`, `npm run check:placement`.
+
+### Existing overrides: preserved, not replaced
+Kept exactly as they were, with no replacement yet because none is needed until a canyon park uses them: the bridge approach floor (0.92 / 1.05) and ramp heights (0.95 / 1.05) for legacy bridges; the summit deck height (`mountain.height + 0.15`); per-jamb ground for rock windows (Task 36); per-leg ground for the fire tower (Task 24c); the cave mound (Task 24d); river rocks on the bed (Task 41). History (checked in M0): the bridge and deck overrides come from the first commit, so there is no earlier defect to learn from; the others are the "Add files via upload" commits of their tasks. The new code is not called by any of them.
+
+### Numerical validation done (all on procedural terrain, run headless)
+- `tsc` clean; `check:parks` 0 errors (2 existing warnings); `vite build` and the standalone bundle build; `check:grounding` PASSED against both frozen baselines (original byte-identical).
+- `check:placement`: 37 of 37 checks.
+  - REGRESSION: 28 fingerprints recorded from the pre-M1 code (heightAtExact on a 4 m grid and the drawn surface for all 13 parks, the Whispering Valley bridge mesh vertices, its walking heights) are identical.
+  - UNIT: every mode on flat ground, a 30 degree slope and a 20 m cliff; footings reach the ground; the old centre-height placement is detected as floating on the downhill side; a 1 m lift and a buried structure are detected.
+  - DEEP GORGE (Whispering Valley edited in memory to a 90 m gorge): the M0 blocker is reproduced (legacy approach ground forced to 0.92 m, 91 m above the water); with `sampled` the pads sit at water + 1.8 / 1.85, the largest step in walking height is 0.002 m, 1,468 points change inside the pads and 0 outside, the river bed under the span is unchanged, the built abutment corners reach the drawn ground, and the lowest vertex of every built pier column is exactly 0.6 m under its bed (4 columns in the water built, 4 on the high banks skipped).
+  - VALIDATOR: five bad configurations rejected, the good one accepted.
+- Fault injections caught (each restored afterwards): abutment ignoring the ground; sampled bridge falling back to the 0.92 pad; a changed legacy ramp constant (older-park regression); pad blend widened from 3 m to 6 m (flattening no longer local); pier heights from the wrong formula; missing baseline. One gap found and closed: the first version did not catch an abutment that ignores the ground, because pads are flat; a sloped-ground plan test was added.
+- Speed: 361,000 `heightAtExact` calls take about 12 ms more on Whispering Valley (130 vs 118 ms) and within noise elsewhere; the check only loops over a park's bridges.
+
+### Limitations (explicit)
+1. VISUAL validation OUTSTANDING: no browser. Nothing about how a sampled bridge, its pads or the blend look has been seen.
+2. Only bridges use the new system. Houses, rock windows, fire tower, ladders, cars, summit deck keep their existing fixes; `planPlacement`, `footingBoxes` and `detectGrounding` exist but are not wired into those builders (migrating them risks the baselines for no known defect; do it only when a defect or a canyon structure needs it).
+3. Localised flattening exists only for bridge approach pads. `planPlacement` plans footings, it does not change the terrain; no general terrain-flattening tool was built.
+4. The deck is one level between two ramps; arched, sagging or suspension decks (the real Black and Silver bridges) and trail tunnels are M3 content, not modelled.
+5. The node checks use procedural terrain only. Real elevation (applied in the browser from fetched data via `setReliefForPark`) is NOT included, so the pad and blend have not been checked against real-relief ground. M2 must test the canyon modifier order with real relief.
+6. A sampled bridge pad is a rectangle; a pad on a steep canyon wall will leave a 3 m blended step at its outer edge (the M2 canyon modifier and M3 park data must place bridge ends on level ledges).
+7. Piers every 5 m or less: a 60 m span would build about 24 columns; fine for the game scale planned, untested at that size.
+8. The grounding audit does not yet include a sampled bridge (no park uses one), so its contact baseline is unchanged by design.
+
+## M2: canyon terrain modifier - not started (next; the order of modifiers with real relief is the first thing to check)
 ## M3: Grand Canyon park data from nps.gov - not started

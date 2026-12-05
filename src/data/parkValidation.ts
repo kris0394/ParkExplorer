@@ -5,7 +5,7 @@
 
 import { ParkDefinition } from './parks.ts';
 import { SPECIES_CATALOGUE } from './species.ts';
-import { getTrailPaths, getBridges, getWaterMode, jumpLabel, MAX_HOTKEY_LANDMARKS } from './parkStructure.ts';
+import { getTrailPaths, getBridges, getWaterMode, getWaterRefZ, jumpLabel, MAX_HOTKEY_LANDMARKS } from './parkStructure.ts';
 
 /**
  * TASK 11: checks a park's data for mistakes that do not need the 3D world
@@ -68,6 +68,19 @@ export function validateParkData(park: ParkDefinition, allParks: ParkDefinition[
   for (const [i, b] of bridges.entries()) {
     if (!(b.eastX > b.westX)) say(`bridge #${i + 1} ("${b.name}") needs eastX to be larger than westX`);
     if (!(b.width > 0)) say(`bridge #${i + 1} ("${b.name}") needs a width above 0`);
+    // Task 42 (M1): bridges placed from the real ground
+    if (b.placement !== undefined && b.placement !== 'legacy' && b.placement !== 'sampled') say(`bridge #${i + 1} placement must be \"legacy\" or \"sampled\"`);
+    if (b.placement !== 'sampled' && (b.westY !== undefined || b.eastY !== undefined)) say(`bridge #${i + 1} (\"${b.name}\"): westY / eastY only work with placement \"sampled\"`);
+    if (b.placement === 'sampled') {
+      if (getWaterMode(park) !== 'river') say(`bridge #${i + 1} (\"${b.name}\"): placement \"sampled\" needs water.mode \"river\"`);
+      else {
+        const waterY = park.water.surfaceY - (b.centerZ - getWaterRefZ(park)) * park.water.gradient; // same formula as getRiverWaterY
+        const west = b.westY ?? waterY + 1.8, east = b.eastY ?? waterY + 1.85;
+        if (Math.abs(b.deckY - west) > 4) say(`bridge #${i + 1} (\"${b.name}\"): deckY ${b.deckY} is more than 4 m from the west end height ${west.toFixed(2)} (the ramp would be too steep; set westY or deckY)`);
+        if (Math.abs(b.deckY - east) > 4) say(`bridge #${i + 1} (\"${b.name}\"): deckY ${b.deckY} is more than 4 m from the east end height ${east.toFixed(2)} (the ramp would be too steep; set eastY or deckY)`);
+        if (b.deckY < waterY + 0.3) say(`bridge #${i + 1} (\"${b.name}\"): the deck is under the water (water level ${waterY.toFixed(2)}, deckY ${b.deckY})`);
+      }
+    }
   }
 
   // Task 22: water modes
