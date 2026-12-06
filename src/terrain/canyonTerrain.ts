@@ -181,8 +181,13 @@ export function canyonPointAt(cfg: CanyonConfig, x: number, z: number): CanyonPo
   return { side, d, dEff, surfaceY: floorY + rise, slope, floorY };
 }
 
-/** Smooth minimum: like Math.min but with a rounded crease of radius k where the two surfaces meet. */
-function smin(a: number, b: number, k: number): number {
+/**
+ * Smooth minimum: like Math.min but with a rounded crease of radius k where the two surfaces meet.
+ * Follow-up fix: k of 0 (or a negative or non-finite k) means no rounding at all, i.e. a plain Math.min. The old formula divided by k, so k = 0 gave
+ * 0 / 0 = NaN and a hole in the terrain.
+ */
+export function smin(a: number, b: number, k: number): number {
+  if (!(k > 0) || !Number.isFinite(k)) return Math.min(a, b);
   const h = Math.max(k - Math.abs(a - b), 0) / k;
   return Math.min(a, b) - h * h * k * 0.25;
 }

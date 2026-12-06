@@ -394,6 +394,67 @@ const GRID_N = WORLD_SETTINGS.terrainSegments;
   expectBad('a canyon with badlands', () => { p.terrain.badlands = {}; }, 'badlands');
   expectBad('a canyon without a channel', () => { p.water.mode = 'none'; p.water.hasRiver = false; }, 'water.mode');
   expectBad('a depth outside 20 to 400 m', () => { p.terrain.canyon.depth = 5; }, 'between 20 and 400');
+  // Follow-up: rimBlend and every other numeric setting, including NaN and Infinity
+  const accepts = (name: string, mutate: () => void): void => { reset(); mutate(); const m = canyonMsgs(); check(`validator accepts: ${name}`, m.length === 0, m.join(' | ').slice(0, 150)); reset(); };
+  accepts('rimBlend 0 (a sharp rim crease)', () => { p.terrain.canyon.rimBlend = 0; });
+  accepts('rimBlend 50 (the largest allowed)', () => { p.terrain.canyon.rimBlend = 50; });
+  accepts('rimRound 0 and bankReach 14', () => { p.terrain.canyon.rimRound = 0; p.terrain.canyon.bankReach = 14; });
+  for (const [label, val] of [['negative', -1], ['NaN', NaN], ['Infinity', Infinity], ['-Infinity', -Infinity], ['above 50', 51], ['a string', '5' as any]] as const) {
+    expectBad(`rimBlend ${label}`, () => { p.terrain.canyon.rimBlend = val; }, 'rimBlend');
+  }
+  for (const [key, vals] of [
+    ['ruggedness', [NaN, Infinity, -0.1, 1.5]], ['widthVariation', [NaN, Infinity, -1, 0.9]], ['strataStrength', [NaN, -Infinity, 2]],
+    ['rimRound', [NaN, Infinity, -1, 21]], ['floorAboveWater', [NaN, Infinity, -1, 6]], ['outerSlope', [NaN, Infinity, 0, -1, 5]],
+    ['widthWavelength', [NaN, Infinity, 0, 5]], ['bankSlope', [NaN, Infinity, 0, -1]], ['bankReach', [NaN, Infinity, 0, -3]],
+  ] as const) {
+    for (const v of vals) expectBad(`${key} = ${String(v)}`, () => { p.terrain.canyon[key] = v; }, key);
+  }
+  for (const v of [NaN, Infinity, -Infinity]) expectBad(`rimY = ${String(v)}`, () => { p.terrain.canyon.rimY = v; }, 'rimY');
+  for (const v of [NaN, Infinity]) expectBad(`depth = ${String(v)}`, () => { p.terrain.canyon.depth = v; }, 'depth');
+  for (const v of [NaN, Infinity, 0, -5]) expectBad(`floorHalfWidth = ${String(v)}`, () => { p.terrain.canyon.floorHalfWidth = v; }, 'floorHalfWidth');
+  for (const v of [NaN, Infinity, 0]) expectBad(`a layer run = ${String(v)}`, () => { p.terrain.canyon.west[1].run = v; }, 'run above 0');
+  for (const v of [NaN, Infinity, -0.1]) expectBad(`a layer rise = ${String(v)}`, () => { p.terrain.canyon.east[1].rise = v; }, 'rise of 0 or more');
+  for (const v of [NaN, Infinity, -1, 0x1000000, 1.5]) expectBad(`a layer colour = ${String(v)}`, () => { p.terrain.canyon.west[0].color = v; }, 'colour');
+  expectBad('bare = "yes"', () => { p.terrain.canyon.bare = 'yes' as any; }, 'bare');
+  sc.restore();
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// H2. Follow-up: smooth minimum with rimBlend 0, NaN and Infinity
+// ---------------------------------------------------------------------------------------------------------------------
+{
+  const oldSmin = (a: number, b: number, k: number): number => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
+  check('bug reproduced: the original smooth-minimum formula returns NaN for k = 0 (0 / 0)', Number.isNaN(oldSmin(3, 5, 0)) && Number.isNaN(oldSmin(4, 4, 0)));
+  const k0 = [C.smin(3, 5, 0), C.smin(5, 3, 0), C.smin(4, 4, 0), C.smin(-7, 2, 0)];
+  check('smin: k = 0 is a plain minimum and never NaN (including equal inputs)', k0[0] === 3 && k0[1] === 3 && k0[2] === 4 && k0[3] === -7, k0.join(' '));
+  const bad = [C.smin(3, 5, -1), C.smin(3, 5, NaN), C.smin(3, 5, Infinity), C.smin(3, 5, -Infinity)];
+  check('smin: a negative, NaN or infinite k falls back to a plain minimum (never NaN)', bad.every(v => v === 3), bad.join(' '));
+  check('smin: a normal k is unchanged (k 2, equal inputs: 3.5; far apart inputs: plain minimum)', near(C.smin(4, 4, 2), 3.5, 1e-12) && C.smin(4, 40, 2) === 4 && near(C.smin(4, 5, 5), 4 - 0.64 * 5 * 0.25, 1e-12), `${C.smin(4, 4, 2)}`);
+
+  const sc = await buildScenario({});
+  const p = sc.park;
+  const sample: [number, number][] = []; for (let x = -295; x <= 295; x += 2.5) for (let z = -295; z <= 295; z += 2.5) sample.push([x, z]);
+  const with5 = sample.map(([x, z]) => T.heightAtExact(x, z));
+  p.terrain.canyon.rimBlend = 0; sc.resetAll();
+  const with0 = sample.map(([x, z]) => T.heightAtExact(x, z));
+  const drawn0 = sample.filter((_, i) => i % 5 === 0).map(([x, z]) => T.heightAt(x, z));
+  check('rimBlend 0 in the terrain: every exact and drawn height is finite (no holes)', with0.every(Number.isFinite) && drawn0.every(Number.isFinite), `${with0.length} points`);
+  // difference to rimBlend 5: at most k / 4 = 1.25 m, only where plateau and canyon surface meet; the floor and the far plateau are identical
+  let worst = 0, changed = 0, floorWorst = 0;
+  sample.forEach(([x, z], i) => {
+    const dlt = Math.abs(with0[i] - with5[i]); worst = Math.max(worst, dlt); if (dlt > 1e-9) changed++;
+    if (Math.abs(x - T.getRiverCenterX(z)) < 30) floorWorst = Math.max(floorWorst, dlt);
+  });
+  check('rimBlend 0 versus 5: differs by at most 1.25 m (k / 4), only near the rim; the floor is identical', worst <= 1.25 + 1e-9 && floorWorst === 0 && changed > 0 && changed < with0.length * 0.2, `worst ${worst.toFixed(3)} m, ${changed} of ${with0.length} points differ, floor difference ${floorWorst}`);
+  // with a sharp crease the ground is exactly the plain minimum of plateau and canyon surface
+  const noCanyon = (() => { const keep = p.terrain.canyon; delete p.terrain.canyon; sc.resetAll(); const v = sample.map(([x, z]) => T.heightAtExact(x, z)); p.terrain.canyon = keep; sc.resetAll(); return v; })();
+  let minBad = 0;
+  sample.forEach(([x, z], i) => { const pt = C.canyonPointAt(p.terrain.canyon, x, z); const rd = Math.abs(with0[i] - Math.min(noCanyon[i], pt.surfaceY)); const inChannel = Math.abs(x - T.getRiverCenterX(z)) < 12; if (!inChannel && !(rd <= 1e-6)) minBad++; });
+  check('rimBlend 0: outside the river channel the ground is exactly min(plateau, canyon surface)', minBad === 0, `${minBad} points off`);
+  // a missing rimBlend still means the default 5
+  delete p.terrain.canyon.rimBlend; sc.resetAll();
+  const withDefault = sample.map(([x, z]) => T.heightAtExact(x, z));
+  check('rimBlend left out still means the default 5 m (unchanged behaviour)', withDefault.every((v, i) => v === with5[i]));
   sc.restore();
 }
 
