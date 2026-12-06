@@ -21,12 +21,19 @@ interface ActiveRelief {
 
 let active: ActiveRelief | null = null;
 
+/** Task 42 (M2): goes up every time relief is applied or cleared, so caches of the drawn ground can tell they are out of date. */
+let reliefVersion = 0;
+export function getReliefVersion(): number {
+  return reliefVersion;
+}
+
 type NodeList = { x: number; z: number }[];
 
 export function setReliefForPark(
   park: { id: string; terrain: HillParams; trail: { paths?: TrailPath[]; westNodes?: NodeList; eastNodes?: NodeList } },
   data: ReliefData | null
 ): void {
+  reliefVersion++;
   if (!data || data.parkId !== park.id || data.reliefCm.length !== data.n * data.n) {
     active = null;
     return;
@@ -42,6 +49,7 @@ export function setReliefForPark(
 }
 
 export function clearRelief(): void {
+  reliefVersion++;
   active = null;
 }
 

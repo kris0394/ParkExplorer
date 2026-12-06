@@ -92,6 +92,41 @@ export function validateParkData(park: ParkDefinition, allParks: ParkDefinition[
   if (mode === 'river' && bridges.length === 0 && !park.water.noCrossing) say('a flowing river needs at least one bridge (or use mode "dry-wash" for a ground-level crossing, or set water.noCrossing: true when no trail goes near the river)');
   if (mode !== 'dry-wash' && (park.water?.stones?.length ?? 0) > 0) say('water.stones only works with mode "dry-wash"');
 
+  // Task 42 (M2): the deep-canyon terrain modifier (opt-in)
+  const cy = park.terrain?.canyon;
+  if (cy) {
+    const depth = cy.depth;
+    const round = cy.rimRound ?? 4;
+    if (!(finite(depth) && depth >= 20 && depth <= 400)) say('terrain.canyon.depth must be between 20 and 400 metres');
+    if (park.terrain.badlands || park.terrain.crater || park.terrain.domes) say('terrain.canyon cannot be combined with terrain.badlands, crater or domes yet');
+    if (mode === 'none') say('terrain.canyon follows the river: water.mode must be \"river\" or \"dry-wash\"');
+    if (!(finite(cy.floorHalfWidth) && cy.floorHalfWidth > 0)) say('terrain.canyon.floorHalfWidth must be above 0');
+    else if (mode !== 'none' && cy.floorHalfWidth < park.water.valleyWidth + round) say(`terrain.canyon.floorHalfWidth (${cy.floorHalfWidth}) must be at least water.valleyWidth + rimRound (${park.water.valleyWidth + round}), or the river valley would reshape the foot of the wall`);
+    if (cy.floorHalfWidth <= park.water.halfWidth + park.water.bankWidth) say('terrain.canyon.floorHalfWidth must be wider than the river channel and its banks');
+    for (const side of ['west', 'east'] as const) {
+      const layers = cy[side] ?? [];
+      if (layers.length === 0) { say(`terrain.canyon.${side} needs at least one layer`); continue; }
+      let total = 0;
+      for (const l of layers) {
+        total += l.rise;
+        if (!(finite(l.run) && l.run > 0)) say(`terrain.canyon.${side} layer \"${l.name}\" needs a run above 0`);
+        if (!(finite(l.rise) && l.rise >= 0)) say(`terrain.canyon.${side} layer \"${l.name}\" needs a rise of 0 or more`);
+        else if (finite(depth) && l.run > 0 && (l.rise * depth) / l.run > 2.2) say(`terrain.canyon.${side} layer \"${l.name}\" is steeper than 65 degrees (rise ${(l.rise * depth).toFixed(0)} m over ${l.run} m): the drawn ground cannot show that (see docs/grand-canyon/M2_FINDINGS.md). Lengthen its run or lower its rise`);
+      }
+      if (Math.abs(total - 1) > 0.02) say(`terrain.canyon.${side} layer rises add up to ${total.toFixed(3)}; they must add up to 1 (the whole depth)`);
+    }
+    for (const [key, v, lo, hi] of [['ruggedness', cy.ruggedness, 0, 1], ['widthVariation', cy.widthVariation, 0, 0.5], ['strataStrength', cy.strataStrength, 0, 1]] as const) {
+      if (v !== undefined && !(finite(v) && (v as number) >= lo && (v as number) <= hi)) say(`terrain.canyon.${key} must be between ${lo} and ${hi}`);
+    }
+    // the water is its own data: the floor is surfaceY + floorAboveWater and the rim is `depth` above that, so the three must agree
+    if (mode !== 'none' && finite(depth)) {
+      const rimY = cy.rimY ?? park.spawn?.y;
+      const expectedSurface = rimY - depth - (cy.floorAboveWater ?? 0.95);
+      if (finite(rimY) && Math.abs(park.water.surfaceY - expectedSurface) > 2) say(`terrain.canyon: water.surfaceY is ${park.water.surfaceY} but a rim at ${rimY} with depth ${depth} needs about ${expectedSurface.toFixed(2)} (rimY - depth - floorAboveWater). Change the depth or the water level so they agree`);
+    }
+    if (bridges.some(b => b.placement !== 'sampled')) say('terrain.canyon: every bridge must use placement \"sampled\" (the legacy bridge forces a rim-height approach at the bottom of a deep canyon)');
+  }
+
   for (const [k, v] of Object.entries(park.vegetation?.speciesWeights ?? {})) {
     if (!finite(v) || (v as number) < 0) say(`tree weight "${k}" must be 0 or more`);
   }

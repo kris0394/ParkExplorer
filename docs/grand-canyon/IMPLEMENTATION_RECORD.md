@@ -67,5 +67,27 @@ Kept exactly as they were, with no replacement yet because none is needed until 
 7. Piers every 5 m or less: a 60 m span would build about 24 columns; fine for the game scale planned, untested at that size.
 8. The grounding audit does not yet include a sampled bridge (no park uses one), so its contact baseline is unchanged by design.
 
-## M2: canyon terrain modifier - not started (next; the order of modifiers with real relief is the first thing to check)
+## M2: canyon terrain modifier (Task 42) - delivered, awaiting merge and playtest
+Details and measurements: `M2_FINDINGS.md`. Engine only: no park uses it yet (check:canyon asserts that).
+
+### What was added
+- `src/terrain/canyonTerrain.ts` (new): `terrain.canyon` (depth default 130 m, configurable; per-side rock layers `{run, rise, colour}`; floor, rim rounding and blend, wall swing, erosion, bank settings). Runs inside `proceduralBaseHeight` after hills + real relief + spawn clearing + coast, before roads and the river. Pinned trails are levelled in by `applyPinnedTrails`.
+- `src/data/parks.ts`: `CanyonLayer`, `CanyonConfig`, `terrain.canyon?`.
+- `src/terrain/riverTerrain.ts`: the canyon call; `heightAt` cache now follows real relief changes (stale-cache bug found in the investigation).
+- `src/terrain/realRelief.ts`: relief version counter.
+- `src/terrain/badlandsRelief.ts`: pinned-trail code moved unchanged into exported `applyPinnedTrails` (Badlands results identical); `isBareBadlands` also asks the canyon; `resetPinnedCache` (tests). `src/terrain/roadTerrain.ts`: `resetRoadCache` (tests).
+- `src/data/parkValidation.ts`: canyon rules (depth range, floor wider than the river valley, layer rises add to 1, no layer steeper than 65 degrees, water level agrees with rim and depth, no mixing with badlands/crater/domes, water mode, all bridges `sampled`).
+- `src/components/NatureWorld.tsx`: layer colours (opt-in) and the `?canyonDiag` diagnostic hooks; `src/terrain/canyonDiag.ts` (new).
+- `scripts/check-canyon.ts` (`npm run check:canyon`), `scripts/canyon-scenario.ts` (in-memory test canyon), `scripts/diag-canyon.ts` (`npm run diag:canyon`), `docs/grand-canyon/m2-diagnostics/`.
+
+### Numerical validation done
+tsc clean; check:parks 0 errors (2 existing warnings); check:grounding PASSED (both frozen baselines); check:placement 37/37 (28 fingerprints: all 13 parks identical, exact and drawn); vite build and standalone bundle build; check:canyon 51/51: isolation, floor flat to 1e-14 m and exactly water + 0.95, river bed and banks, depth 130 m in 10 sections, platform ledge at 0.27 of the depth, slopes p99.9 70.8 / max 73.4 degrees, drawn-vs-exact p99.9 0.298 m / max 0.775 m, water independent of depth (90 / 130 / 180 m), real relief changes nothing more than 20 m under the rim, stale cache fixed, plateau 20 m past the rim and the spawn clearing exactly unchanged, road unaffected, pinned traverse (5 percent grade, ground = trail height within 0.006 m drawn, nothing changed beyond bankReach), sampled bridge on the floor (pads at water + 1.8 / 1.85, walking step 0.098 m, flattening local), vegetation and colour hooks, nine validator rejections, stress at maximum erosion (max error 1.146 m), terrain build 305 ms in Node.
+
+### Limitations (explicit)
+1. VISUAL validation OUTSTANDING: no browser. Unseen: wall and ledge look, layer colours, erosion, water in the gorge, the trail ledges, the diagnostic mode, shadows (probably none from the rim, see findings 3).
+2. Real elevation is browser-only and only tested with a synthetic relief.
+3. No climb or fall limit, no wall collision (finding 2). No true vertical or overhanging faces (about 75 degrees is the measured limit of the mesh). One canyon per park, following the river; north-south axis only (finding 1). Not combinable with badlands.
+4. Layer numbers in the test scenario are a stand-in (proportions from the NPS figures in M0_FINDINGS.md); real values and all facts are M3 work from nps.gov.
+5. The grounding audit does not include a canyon park (none exists); new parks must be added to its baseline once reviewed.
+
 ## M3: Grand Canyon park data from nps.gov - not started

@@ -192,6 +192,60 @@ export interface BadlandsConfig {
   strata: { colors: number[]; bandHeight: number; strength: number };
 }
 
+/**
+ * Task 42 (M2): one rock layer of a canyon wall, listed from the canyon floor outward and upward.
+ * `run` is how far the layer extends sideways (m); `rise` is how much of the canyon depth it climbs (0 to 1, all layers of one side add up to 1).
+ * A flat ledge such as a platform is a layer with a large run and a tiny rise; a cliff is a short run with a large rise.
+ */
+export interface CanyonLayer {
+  name: string;
+  run: number;
+  rise: number;
+  /** Rock colour (hex) painted on this layer. */
+  color: number;
+  /** true = nothing grows here (default: a layer steeper than about 20 degrees is bare, a gentler one may carry plants). */
+  bare?: boolean;
+}
+
+/**
+ * Task 42 (M2): a deep river canyon (opt-in through park.terrain.canyon). The canyon follows the river's centre line (water.course),
+ * so the river always runs along the floor. The canyon never decides the water: the water level, channel width and bed depth stay
+ * in `water`; the canyon floor simply sits `floorAboveWater` above the water and the rim `depth` above that.
+ * Cannot be combined with terrain.badlands, crater or domes. Bridges must use placement 'sampled'.
+ */
+export interface CanyonConfig {
+  /** Rim to floor, in metres (default 130). Change it together with water.surfaceY: surfaceY + floorAboveWater + depth must equal rimY. */
+  depth: number;
+  /** Height of the rim plateau (default: the spawn height). */
+  rimY?: number;
+  /** How far the flat canyon floor lies above the water surface (default 0.95, the height of the river's own valley floor). */
+  floorAboveWater?: number;
+  /** Half width of the flat floor beside the channel (m). Must be at least water.valleyWidth plus rimRound. */
+  floorHalfWidth: number;
+  /** Layers of the wall on the west side of the river (x smaller than the river), floor outward. */
+  west: CanyonLayer[];
+  /** Layers of the wall on the east side of the river. */
+  east: CanyonLayer[];
+  /** Radius (m) over which every corner of the profile is rounded (default 4). */
+  rimRound?: number;
+  /** Radius (m) of the soft crease where the plateau meets the canyon (default 5). */
+  rimBlend?: number;
+  /** How steeply the land rises beyond the rim (1 = 45 degrees, default 1). Only matters where the plateau is higher than the rim. */
+  outerSlope?: number;
+  /** 0 to 1: how much the walls move in and out along the river (default 0.25), and the length of one swing (m, default 120). */
+  widthVariation?: number;
+  widthWavelength?: number;
+  /** 0 to 1: how deeply the walls are fluted and eroded (default 0.5). Floors and flat ledges are never roughened. */
+  ruggedness?: number;
+  /** Pinned trails: steepness of the banks cut beside a trail (1 = 45 degrees, default 0.9) and how far the trail reshapes the wall (default unlimited). */
+  bankSlope?: number;
+  bankReach?: number;
+  /** false = plants may grow on every layer (default true: steep layers are bare rock). */
+  bare?: boolean;
+  /** 0 to 1: how strongly the layer colours show on the walls (default 0.9). */
+  strataStrength?: number;
+}
+
 /** Optional scenery that makes one park look like itself (everything here is optional). */
 export interface ParkFeatures {
   roads?: ParkRoad[];
@@ -335,6 +389,8 @@ export interface ParkDefinition {
     crater?: CraterConfig;
     /** Task 31: rounded sandstone fins or domes (Whale Rock). Opt-in; only works together with `badlands`. */
     domes?: DomeConfig[];
+    /** Task 42 (M2): a deep river canyon along the river's centre line (opt-in; see CanyonConfig). */
+    canyon?: CanyonConfig;
     colors: {
       valley: number;
       meadow: number;

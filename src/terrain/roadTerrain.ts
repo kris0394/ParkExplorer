@@ -34,6 +34,11 @@ export interface RoadPath {
 const NONE: RoadPath[] = [];
 let cache: { key: string; paths: RoadPath[] } | null = null;
 
+/** Forgets the road paths (needed only by test tools that change a park's roads or ground in place). */
+export function resetRoadCache(): void {
+  cache = null;
+}
+
 function buildPath(road: ParkRoad, built: RoadPath[]): RoadPath {
   const curve = new THREE.CatmullRomCurve3(
     road.nodes.map(n => new THREE.Vector3(n.x, 0, n.z)),

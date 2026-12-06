@@ -18,6 +18,7 @@
 import { fbm, sstep, clamp } from '../utils/noise.ts';
 import { getActivePark, type BadlandsConfig, type CraterConfig, type DomeConfig } from '../data/parks.ts';
 import { getTrailPaths, getPathLine } from '../data/parkStructure.ts';
+import { isBareCanyon } from './canyonTerrain.ts';
 
 /** The active park's badlands settings, or null. */
 export function getBadlands(): BadlandsConfig | null {
@@ -74,6 +75,7 @@ export function badlandsBelt(cfg: BadlandsConfig, wx: number, wz: number): numbe
 
 /** True on bare badlands rock and basin: trees, logs and grass keep off it. False for every other park. */
 export function isBareBadlands(x: number, z: number): boolean {
+  if (getActivePark().terrain.canyon && isBareCanyon(x, z)) return true; // Task 42 (M2): steep canyon layers are bare rock
   const cfg = getBadlands();
   if (!cfg || cfg.bare === false) return false;
   const cr = getActivePark().terrain.crater; // Task 30: the crater is bare rock too
@@ -159,6 +161,11 @@ interface PinnedPath {
 }
 
 let pinnedCache: { id: string; paths: PinnedPath[] } | null = null;
+
+/** Forgets the pinned trails (needed only by test tools that change a park's trails in place). */
+export function resetPinnedCache(): void {
+  pinnedCache = null;
+}
 
 function getPinned(): PinnedPath[] {
   const park = getActivePark();
@@ -280,7 +287,18 @@ export function applyBadlands(cfg: BadlandsConfig, wx: number, wz: number, prair
   if (park.terrain.domes) h = applyDomes(park.terrain.domes, wx, wz, h);
 
   // 6. Pinned trails: levelled under the trail, banks cut or built up beside it
-  const k = cfg.bankSlope ?? 0.9;
+  h = applyPinnedTrails(h, wx, wz, cfg.bankSlope, cfg.bankReach);
+  return h;
+}
+
+/**
+ * Pinned trails: the ground is levelled under every trail whose nodes all carry a height, and the land beside it is cut or built up
+ * with banks (slope `bankSlope`, 1 = 45 degrees, default 0.9). `bankReach` limits how far from the banks a trail reshapes the ground.
+ * Task 42 (M2): moved out of applyBadlands unchanged so that canyon parks can pin their trails too; badlands results are identical.
+ */
+export function applyPinnedTrails(hIn: number, wx: number, wz: number, bankSlope?: number, bankReach?: number): number {
+  let h = hIn;
+  const k = bankSlope ?? 0.9;
   for (const p of getPinned()) {
     let bestD = Infinity;
     let bestY = 0;
@@ -303,7 +321,7 @@ export function applyBadlands(cfg: BadlandsConfig, wx: number, wz: number, prair
       const bounded = clamp(h, bestY - k * over, bestY + k * over);
       let hNew = bestY + (bounded - bestY) * sstep(0, 2.6, over);
       // Task 30 (opt-in): a trail only reshapes the ground within `bankReach` metres of its banks, so a road on a bench far below a cliff does not eat the cliff top
-      const reach = cfg.bankReach;
+      const reach = bankReach;
       if (reach !== undefined) hNew = h + (hNew - h) * (1 - sstep(reach * 0.5, reach, over));
       h = hNew;
     }

@@ -6,9 +6,10 @@
 import { fbm, sstep, clamp } from '../utils/noise.ts';
 import { WORLD_SETTINGS } from '../types/nature.ts';
 import { getActivePark } from '../data/parks.ts';
-import { rollingHills } from './realRelief.ts';
+import { rollingHills, getReliefVersion } from './realRelief.ts';
 import { applyRoads } from './roadTerrain.ts';
-import { applyBadlands } from './badlandsRelief.ts';
+import { applyBadlands, applyPinnedTrails } from './badlandsRelief.ts';
+import { applyCanyon } from './canyonTerrain.ts';
 import { getBridges, getWaterMode, getWaterRefZ, type TrailBridge } from '../data/parkStructure.ts';
 
 /**
@@ -124,6 +125,14 @@ export function proceduralBaseHeight(x: number, z: number): number {
   if (coast) {
     const s = sstep(-35, 35, x - coastWiggleX(z));
     baseH = baseH * (1 - s) + coast.floorY * s;
+  }
+
+  // Task 42 (M2): a deep river canyon (opt-in). It runs AFTER the hills, real relief, spawn clearing and coast, and BEFORE roads and the river channel,
+  // so the plateau keeps its own hills, roads read the finished ground, and the river carve sees a floor already at its own valley height.
+  const canyon = park.terrain.canyon;
+  if (canyon) {
+    baseH = applyCanyon(canyon, x, z, baseH);
+    baseH = applyPinnedTrails(baseH, x, z, canyon.bankSlope, canyon.bankReach); // trails with pinned heights are levelled into the walls
   }
 
   return baseH;
@@ -244,6 +253,7 @@ const GRID_SIZE = WORLD_SETTINGS.worldSize;
 const GRID_STEP = GRID_SIZE / GRID_N;
 const GRID_HALF = GRID_SIZE / 2;
 let gridPark: unknown = null;
+let gridRelief = -1; // Task 42 (M2): the real-relief version the cached points were made with
 let grid: Float32Array = new Float32Array(0);
 
 /** Forgets the cached ground points (needed only by test tools that change park data in place). */
@@ -267,8 +277,10 @@ function gridNode(ix: number, iz: number): number {
  */
 export function heightAt(x: number, z: number): number {
   const park = getActivePark();
-  if (park !== gridPark) {
+  // Task 42 (M2): also start again when real relief has been applied or cleared since the points were made (they would be out of date)
+  if (park !== gridPark || getReliefVersion() !== gridRelief) {
     gridPark = park;
+    gridRelief = getReliefVersion();
     grid = new Float32Array((GRID_N + 1) * (GRID_N + 1)).fill(NaN);
   }
   const fx = (x + GRID_HALF) / GRID_STEP;

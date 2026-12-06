@@ -8,6 +8,9 @@ import * as THREE from 'three';
 import { WORLD_SETTINGS } from '../types/nature';
 import {
   heightAt,
+  heightAtExact,
+  slopeAt,
+  getRiverWaterY,
   isPointOnBridge,
   getBridgeAt,
   isPointInRiver,
@@ -20,6 +23,8 @@ import { createWaterShaderMaterial, createRiverWaterMesh } from '../shaders/wate
 import { createTrailMeshGroup, getDistanceToTrail } from '../entities/trailMesh.ts';
 import { getWaterMode } from '../data/parkStructure.ts';
 import { badlandsBelt, strataBand, craterBelt, domeBelt } from '../terrain/badlandsRelief.ts';
+import { canyonBelt, canyonStrataColor, canyonRimY } from '../terrain/canyonTerrain.ts';
+import { canyonDiagMode, canyonDiagColor, createCanyonDiagOverlay } from '../terrain/canyonDiag.ts';
 import { climbEffort, steepWalkDrain } from '../utils/exertion.ts';
 import { createBridgeGroup } from '../entities/bridge.ts';
 import { createSummitOverlookGroup } from '../entities/summitOverlook.ts';
@@ -573,6 +578,7 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
     );
     terrainGeo.rotateX(-Math.PI / 2);
 
+    const canyonDiag = canyonDiagMode(!!park.terrain.canyon); // Task 42 (M2): 'off' unless the page address asks for it
     // Task 22: 'river' (flowing water), 'dry-wash' (gravel channel, no water) or 'none'
     const waterMode = getWaterMode(park);
     {
@@ -693,6 +699,18 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
           }
         }
 
+        // Task 42 (M2): layered canyon rock (opt-in; parks without terrain.canyon skip this)
+        if (park.terrain.canyon) {
+          const cyW = canyonBelt(x, z);
+          if (cyW > 0) {
+            const hex = canyonStrataColor(x, z);
+            if (hex >= 0) {
+              cStrata.set(hex);
+              col.lerp(cStrata, cyW * (park.terrain.canyon.strataStrength ?? 0.9) * (0.8 + 0.2 * sstep(0.95, 0.6, ny)));
+            }
+          }
+        }
+
         // Task 10: season tint (autumn warmth, spring freshness, winter snow)
         if (seasonDef.groundAmount > 0) {
           let amt = seasonDef.groundAmount;
@@ -708,6 +726,7 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
         const mottling = 0.86 + n2 * 0.18 + n3 * 0.08;
         col.multiplyScalar(mottling);
 
+        if (canyonDiag !== 'off') col.set(canyonDiagColor(ny, y, getRiverWaterY(z))); // Task 42 (M2): slope heat-map (opt-in, ?canyonDiag=1)
         colors[i * 3] = col.r;
         colors[i * 3 + 1] = col.g;
         colors[i * 3 + 2] = col.b;
@@ -715,7 +734,7 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
       terrainGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     }
 
-    const terrainMesh = new THREE.Mesh(terrainGeo, new THREE.MeshLambertMaterial({ vertexColors: true }));
+    const terrainMesh = new THREE.Mesh(terrainGeo, new THREE.MeshLambertMaterial({ vertexColors: true, wireframe: canyonDiag === 'wire' }));
     terrainMesh.receiveShadow = true;
     scene.add(terrainMesh);
 
@@ -1163,6 +1182,7 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
 
     // 19. Player Physics & Movement Loop
     let lastTime = performance.now();
+    const canyonOverlay = canyonDiag !== 'off' ? createCanyonDiagOverlay() : null; // Task 42 (M2)
     let hudUpdateCounter = 0;
     let evalCounter = 0;
     let landmarkCheckTimer = 0;
@@ -1407,6 +1427,21 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
       camera.rotation.set(p.pitch, p.yaw, 0);
 
       hudUpdateCounter++;
+      if (canyonOverlay && hudUpdateCounter % 6 === 0 && park.terrain.canyon) {
+        canyonOverlay.update({
+          fps: 1 / Math.max(dt, 1e-4),
+          triangles: renderer.info.render.triangles,
+          x: p.pos.x,
+          z: p.pos.z,
+          drawnY: heightAt(p.pos.x, p.pos.z),
+          exactY: heightAtExact(p.pos.x, p.pos.z),
+          walkY: getWalkableHeight(p.pos.x, p.pos.z),
+          slopeDeg: (Math.atan(slopeAt(p.pos.x, p.pos.z)) * 180) / Math.PI,
+          belowRim: canyonRimY(park.terrain.canyon) - heightAt(p.pos.x, p.pos.z),
+          waterY: getRiverWaterY(p.pos.z),
+          nearTrailM: getDistanceToTrail(p.pos.x, p.pos.z),
+        });
+      }
       if (hudUpdateCounter % 4 === 0) {
         setStamina(p.stamina);
         setExhausted(p.exhausted);
@@ -1709,6 +1744,7 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
     animationFrameId = requestAnimationFrame(animate);
 
     return () => {
+      canyonOverlay?.dispose();
       cancelAnimationFrame(animationFrameId);
       if (latestPhotoTimeoutRef.current !== null) {
         window.clearTimeout(latestPhotoTimeoutRef.current);

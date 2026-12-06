@@ -1,0 +1,4 @@
+Canyon diagnostic report (in-memory test canyon, NOT Grand Canyon data)
+depth 130 m, rim y 2.4, floor half width 34 m, rim distance from river centre line: west 228 m, east 170 m (before the in-and-out swing)
+water surface at z=0: -128.55; canyon floor -127.60
+pinned test traverse: 51 nodes, y from -30.6 to -50.6
