@@ -90,4 +90,9 @@ tsc clean; check:parks 0 errors (2 existing warnings); check:grounding PASSED (b
 4. Layer numbers in the test scenario are a stand-in (proportions from the NPS figures in M0_FINDINGS.md); real values and all facts are M3 work from nps.gov.
 5. The grounding audit does not include a canyon park (none exists); new parks must be added to its baseline once reviewed.
 
+### M2 follow-up (validation fix, separate commit on top of the merged M2)
+- `smin` (the rim's soft minimum) divided by `rimBlend`: a rimBlend of 0 gave 0 / 0 = NaN (a hole in the terrain). It now returns a plain minimum for a zero, negative or non-finite value. Behaviour for rimBlend above 0 and for a missing rimBlend (default 5) is unchanged.
+- The validator now rejects NaN, Infinity, wrong types and out-of-range values for `rimBlend` (0 to 50; 0 is allowed), `rimRound` (0 to 20), `floorAboveWater` (0 to 5), `outerSlope` (above 0 to 4), `widthWavelength` (10 to 2000), `bankSlope` (above 0 to 3), `bankReach` (above 0 to 200), `rimY`, `bare` and every layer colour, besides the earlier checks on depth, floor width, layer run and rise, ruggedness, widthVariation and strataStrength.
+- `check:canyon` grew from 51 to 125 checks (bug reproduced, smin unit tests, zero-rimBlend terrain with no NaN, difference to rimBlend 5 at most 1.25 m, validator accept and reject cases). The new tests fail against the unfixed code. All earlier checks and all fingerprints are unchanged.
+
 ## M3: Grand Canyon park data from nps.gov - not started

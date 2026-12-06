@@ -115,8 +115,30 @@ export function validateParkData(park: ParkDefinition, allParks: ParkDefinition[
       }
       if (Math.abs(total - 1) > 0.02) say(`terrain.canyon.${side} layer rises add up to ${total.toFixed(3)}; they must add up to 1 (the whole depth)`);
     }
-    for (const [key, v, lo, hi] of [['ruggedness', cy.ruggedness, 0, 1], ['widthVariation', cy.widthVariation, 0, 0.5], ['strataStrength', cy.strataStrength, 0, 1]] as const) {
-      if (v !== undefined && !(finite(v) && (v as number) >= lo && (v as number) <= hi)) say(`terrain.canyon.${key} must be between ${lo} and ${hi}`);
+    // Follow-up: every optional number must be a real, finite number inside a sensible range (NaN and Infinity are rejected).
+    // rimBlend 0 is allowed (a sharp rim crease); the engine handles it safely.
+    for (const [key, v, lo, hi, loOpen] of [
+      ['ruggedness', cy.ruggedness, 0, 1, false],
+      ['widthVariation', cy.widthVariation, 0, 0.5, false],
+      ['strataStrength', cy.strataStrength, 0, 1, false],
+      ['rimBlend', cy.rimBlend, 0, 50, false],
+      ['rimRound', cy.rimRound, 0, 20, false],
+      ['floorAboveWater', cy.floorAboveWater, 0, 5, false],
+      ['outerSlope', cy.outerSlope, 0, 4, true],
+      ['widthWavelength', cy.widthWavelength, 10, 2000, false],
+      ['bankSlope', cy.bankSlope, 0, 3, true],
+      ['bankReach', cy.bankReach, 0, 200, true],
+    ] as const) {
+      if (v === undefined) continue;
+      const num = v as number;
+      if (!(finite(num) && (loOpen ? num > lo : num >= lo) && num <= hi)) say(`terrain.canyon.${key} must be a finite number ${loOpen ? 'above' : 'from'} ${lo} to ${hi} (got ${String(v)})`);
+    }
+    if (cy.rimY !== undefined && !finite(cy.rimY)) say(`terrain.canyon.rimY must be a finite number (got ${String(cy.rimY)})`);
+    if (cy.bare !== undefined && typeof cy.bare !== 'boolean') say('terrain.canyon.bare must be true or false');
+    for (const side of ['west', 'east'] as const) {
+      for (const l of cy[side] ?? []) {
+        if (!(Number.isInteger(l.color) && l.color >= 0 && l.color <= 0xffffff)) say(`terrain.canyon.${side} layer \"${l.name}\" colour must be a whole number from 0 to 0xFFFFFF (got ${String(l.color)})`);
+      }
     }
     // the water is its own data: the floor is surfaceY + floorAboveWater and the rim is `depth` above that, so the three must agree
     if (mode !== 'none' && finite(depth)) {
