@@ -137,6 +137,7 @@ export function validateParkData(park: ParkDefinition, allParks: ParkDefinition[
     if (cy.bare !== undefined && typeof cy.bare !== 'boolean') say('terrain.canyon.bare must be true or false');
     for (const side of ['west', 'east'] as const) {
       for (const l of cy[side] ?? []) {
+        if (l.bare !== undefined && typeof l.bare !== 'boolean') say(`terrain.canyon.${side} layer \"${l.name}\": bare must be true or false (got ${String(l.bare)})`);
         if (!(Number.isInteger(l.color) && l.color >= 0 && l.color <= 0xffffff)) say(`terrain.canyon.${side} layer \"${l.name}\" colour must be a whole number from 0 to 0xFFFFFF (got ${String(l.color)})`);
       }
     }

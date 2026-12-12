@@ -42,11 +42,11 @@ const sha = (arr: number[]): string => { const f = new Float32Array(arr.map(v =>
 // ---------------------------------------------------------------------------------------------------------------------
 {
   const withCanyon = (AVAILABLE_PARKS as any[]).filter(p => p.terrain.canyon);
-  check('isolation: no park in the game defines terrain.canyon (M2 is engine only; Grand Canyon data is M3)', withCanyon.length === 0, withCanyon.map(p => p.id).join(', '));
+  check('isolation: only the Grand Canyon (M3) defines terrain.canyon; every other park has none', withCanyon.length === 1 && withCanyon[0].id === 'grand-canyon', withCanyon.map(p => p.id).join(', '));
   const BASE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'placement-baseline.json');
   const base: Record<string, string> = JSON.parse(fs.readFileSync(BASE, 'utf8'));
   const bad: string[] = [];
-  for (const p of AVAILABLE_PARKS as any[]) {
+  for (const p of (AVAILABLE_PARKS as any[]).filter(q => q.id !== 'grand-canyon')) { // the parks that existed before M2 (the Grand Canyon has its own checks)
     setActivePark(p.id); T.resetHeightGrid(); B.resetPinnedCache(); RD.resetRoadCache();
     const ex: number[] = [], dr: number[] = [];
     for (let x = -300; x <= 300; x += 4) for (let z = -300; z <= 300; z += 4) ex.push(T.heightAtExact(x, z));
@@ -55,7 +55,7 @@ const sha = (arr: number[]): string => { const f = new Float32Array(arr.map(v =>
     if (sha(dr) !== base[`terrain/${p.id}/drawn`]) bad.push(`${p.id}/drawn`);
     if (B.isBareBadlands(0, 0) && !p.terrain.badlands) bad.push(`${p.id}/bare`);
   }
-  check(`isolation: terrain of all ${AVAILABLE_PARKS.length} older parks (exact and drawn) matches the frozen pre-M1 fingerprints`, bad.length === 0, bad.join(', '));
+  check(`isolation: terrain of all ${AVAILABLE_PARKS.length - 1} older parks (exact and drawn) matches the frozen pre-M1 fingerprints`, bad.length === 0, bad.join(', '));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -416,6 +416,13 @@ const GRID_N = WORLD_SETTINGS.terrainSegments;
   for (const v of [NaN, Infinity, -0.1]) expectBad(`a layer rise = ${String(v)}`, () => { p.terrain.canyon.east[1].rise = v; }, 'rise of 0 or more');
   for (const v of [NaN, Infinity, -1, 0x1000000, 1.5]) expectBad(`a layer colour = ${String(v)}`, () => { p.terrain.canyon.west[0].color = v; }, 'colour');
   expectBad('bare = "yes"', () => { p.terrain.canyon.bare = 'yes' as any; }, 'bare');
+  // layer-level bare flags (west and east, every layer): a Boolean or left out
+  accepts('layer bare flags true / false / left out on both sides', () => { p.terrain.canyon.west[0].bare = true; p.terrain.canyon.west[1].bare = false; p.terrain.canyon.east[2].bare = true; });
+  for (const side of ['west', 'east'] as const) {
+    for (let i = 0; i < orig[side].length; i++) {
+      for (const v of ['yes', 'true', 1, 0, null, NaN, {}, []] as any[]) expectBad(`${side} layer ${i} bare = ${typeof v === 'object' ? JSON.stringify(v) : String(v)}`, () => { p.terrain.canyon[side][i].bare = v; }, 'bare must be true or false');
+    }
+  }
   sc.restore();
 }
 

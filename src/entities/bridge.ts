@@ -38,13 +38,14 @@ function buildBridge(b: TrailBridge): THREE.Group {
   group.name = 'bridge';
 
   const isStone = b.style === 'stone';
+  const isSusp = b.style === 'suspension'; // Task 42 (M3): no piers; towers and cables are added below
 
   const woodMat = new THREE.MeshLambertMaterial({
     color: isStone ? 0x9a8f88 : 0x634f3c, // pink-grey granite paving, or timber
   });
 
   const railingMat = new THREE.MeshLambertMaterial({
-    color: isStone ? 0x8a7f78 : 0x4e3e30,
+    color: isSusp ? (b.color ?? 0x2b2b2e) : isStone ? 0x8a7f78 : 0x4e3e30,
   });
 
   const stoneMat = new THREE.MeshLambertMaterial({
@@ -109,6 +110,7 @@ function buildBridge(b: TrailBridge): THREE.Group {
 
   // 3. Timber Pile Columns & Cross-beams in the river channel
   const pileGeos: THREE.BufferGeometry[] = [];
+  if (!isSusp) {
   // Three piers spaced evenly around the middle (24, 29, 34 for the original 25 m bridge)
   if (plan) {
     // sampled bridge: every column stands on the real bed under it; a column the ground already carries is left out
@@ -147,6 +149,7 @@ function buildBridge(b: TrailBridge): THREE.Group {
     pileGeos.push(crossBeam);
   }
 
+  }
   }
 
   // 4. Stone Abutments embedded in dry ground
@@ -208,7 +211,54 @@ function buildBridge(b: TrailBridge): THREE.Group {
     railingGeos.push(midRail);
   }
 
-  const mergedPiles = mergeGeometries(pileGeos, false);
+  // Task 42 (M3): suspension style: a tower on each side at each end, a hanging main cable per side over the deck, and short vertical hangers
+  if (isSusp) {
+    const cableGeos: THREE.BufferGeometry[] = [];
+    const towerTopY = b.deckY + 5.2;
+    const towerX = [b.westX + 1.2, b.eastX - 1.2];
+    for (const side of [-1, 1]) {
+      const tz = b.centerZ + side * (halfW + 0.2);
+      for (const tx of towerX) {
+        const base = heightAt(tx, tz) - 0.6;
+        const tGeo = new THREE.BoxGeometry(0.4, towerTopY - base, 0.4);
+        tGeo.translate(tx, base + (towerTopY - base) / 2, tz);
+        cableGeos.push(tGeo);
+      }
+      const x0 = towerX[0], x1 = towerX[1];
+      const cableAt = (u: number): number => b.deckY + 1.2 + (towerTopY - b.deckY - 1.2) * (2 * u - 1) * (2 * u - 1);
+      const nSeg = 24;
+      for (let i = 0; i < nSeg; i++) {
+        const ua = i / nSeg, ub = (i + 1) / nSeg;
+        const xa = x0 + (x1 - x0) * ua, xb = x0 + (x1 - x0) * ub;
+        const ya = cableAt(ua), yb = cableAt(ub);
+        const dx = xb - xa, dy = yb - ya;
+        const L = Math.hypot(dx, dy);
+        const seg = new THREE.CylinderGeometry(0.05, 0.05, L, 5);
+        seg.rotateZ(Math.atan2(-dx, dy));
+        seg.translate((xa + xb) / 2, (ya + yb) / 2, tz);
+        cableGeos.push(seg);
+      }
+      for (let i = 1; i < 12; i++) {
+        const u = i / 12;
+        const hx = x0 + (x1 - x0) * u;
+        const top = cableAt(u);
+        const hy0 = getDeckYAt(hx) + postHeight;
+        if (top > hy0 + 0.05) {
+          const hg = new THREE.CylinderGeometry(0.02, 0.02, top - hy0, 4);
+          hg.translate(hx, hy0 + (top - hy0) / 2, tz);
+          cableGeos.push(hg);
+        }
+      }
+    }
+    const mergedCables = mergeGeometries(cableGeos, false);
+    if (mergedCables) {
+      const cableMesh = new THREE.Mesh(mergedCables, railingMat);
+      cableMesh.castShadow = true;
+      group.add(cableMesh);
+    }
+  }
+
+  const mergedPiles = pileGeos.length > 0 ? mergeGeometries(pileGeos, false) : null; // a suspension bridge has no piers
   if (mergedPiles) {
     const pilesMesh = new THREE.Mesh(mergedPiles, woodMat);
     pilesMesh.castShadow = true;
