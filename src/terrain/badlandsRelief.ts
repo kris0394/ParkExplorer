@@ -158,6 +158,8 @@ interface PinnedPath {
   /** [x1, z1, y1, x2, z2, y2] */
   segs: number[][];
   halfWidth: number;
+  /** Task 42 (M3): bounding boxes of groups of 8 consecutive segments, [first, last + 1, minX, minZ, maxX, maxZ], so a long trail is searched quickly (same answer). */
+  chunks: number[][];
 }
 
 let pinnedCache: { id: string; paths: PinnedPath[] } | null = null;
@@ -181,7 +183,18 @@ function getPinned(): PinnedPath[] {
       const b = line[i + 1];
       segs.push([a.x, a.z, a.y as number, b.x, b.z, b.y as number]);
     }
-    out.push({ segs, halfWidth: (path.width ?? park.trail.width) / 2 });
+    const chunks: number[][] = [];
+    for (let i = 0; i < segs.length; i += 8) {
+      const j = Math.min(segs.length, i + 8);
+      let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity;
+      for (let k2 = i; k2 < j; k2++) {
+        const q = segs[k2];
+        minX = Math.min(minX, q[0], q[3]); maxX = Math.max(maxX, q[0], q[3]);
+        minZ = Math.min(minZ, q[1], q[4]); maxZ = Math.max(maxZ, q[1], q[4]);
+      }
+      chunks.push([i, j, minX, minZ, maxX, maxZ]);
+    }
+    out.push({ segs, halfWidth: (path.width ?? park.trail.width) / 2, chunks });
   }
   pinnedCache = { id: park.id, paths: out };
   return out;
@@ -302,15 +315,50 @@ export function applyPinnedTrails(hIn: number, wx: number, wz: number, bankSlope
   for (const p of getPinned()) {
     let bestD = Infinity;
     let bestY = 0;
-    for (const [x1, z1, y1, x2, z2, y2] of p.segs) {
-      const dx = x2 - x1;
-      const dz = z2 - z1;
-      const len2 = dx * dx + dz * dz;
-      const t = len2 > 0 ? clamp(((wx - x1) * dx + (wz - z1) * dz) / len2, 0, 1) : 0;
-      const px = x1 + t * dx - wx;
-      const pz = z1 + t * dz - wz;
-      const d2 = px * px + pz * pz;
-      if (d2 < bestD) { bestD = d2; bestY = y1 + (y2 - y1) * t; }
+    // Task 42 (M3): long trails are searched quickly without changing the answer. Step 1: find the group of segments whose box is nearest and take
+    // its true nearest distance as an upper bound. Step 2: the normal search in the normal order, skipping only groups whose box is farther than that bound
+    // (such a group cannot hold the nearest segment, nor a tie with it).
+    let ub = Infinity;
+    const cs = p.chunks;
+    if (cs.length > 1) {
+      let bi = 0, bd = Infinity;
+      for (let c = 0; c < cs.length; c++) {
+        const q = cs[c];
+        const ddx = Math.max(q[2] - wx, 0, wx - q[4]);
+        const ddz = Math.max(q[3] - wz, 0, wz - q[5]);
+        const bb = ddx * ddx + ddz * ddz;
+        if (bb < bd) { bd = bb; bi = c; }
+      }
+      for (let i = cs[bi][0]; i < cs[bi][1]; i++) {
+        const [x1, z1, , x2, z2] = p.segs[i];
+        const dx = x2 - x1;
+        const dz = z2 - z1;
+        const len2 = dx * dx + dz * dz;
+        const t = len2 > 0 ? clamp(((wx - x1) * dx + (wz - z1) * dz) / len2, 0, 1) : 0;
+        const px = x1 + t * dx - wx;
+        const pz = z1 + t * dz - wz;
+        const d2 = px * px + pz * pz;
+        if (d2 < ub) ub = d2;
+      }
+    }
+    for (let c = 0; c < cs.length; c++) {
+      if (cs.length > 1) {
+        const q = cs[c];
+        const ddx = Math.max(q[2] - wx, 0, wx - q[4]);
+        const ddz = Math.max(q[3] - wz, 0, wz - q[5]);
+        if (ddx * ddx + ddz * ddz > ub) continue;
+      }
+      for (let i = cs[c][0]; i < cs[c][1]; i++) {
+        const [x1, z1, y1, x2, z2, y2] = p.segs[i];
+        const dx = x2 - x1;
+        const dz = z2 - z1;
+        const len2 = dx * dx + dz * dz;
+        const t = len2 > 0 ? clamp(((wx - x1) * dx + (wz - z1) * dz) / len2, 0, 1) : 0;
+        const px = x1 + t * dx - wx;
+        const pz = z1 + t * dz - wz;
+        const d2 = px * px + pz * pz;
+        if (d2 < bestD) { bestD = d2; bestY = y1 + (y2 - y1) * t; }
+      }
     }
     const d = Math.sqrt(bestD);
     const w0 = p.halfWidth + 0.9;

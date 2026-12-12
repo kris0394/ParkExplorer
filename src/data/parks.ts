@@ -6556,6 +6556,631 @@ export const BRYCE_CANYON: ParkDefinition = {
 };
 // BRYCE-END
 
+
+// GRAND-CANYON-START
+export const GRAND_CANYON: ParkDefinition = {
+  id: 'grand-canyon',
+  npsParkCode: 'grca',
+  layoutSeed: 83,
+  name: 'Grand Canyon',
+  subtitle: 'South Rim to Phantom Ranch',
+  parkServiceUnit: 'National Park',
+  state: 'Arizona',
+  region: 'Colorado Plateau',
+  description: 'Walk from the South Rim down the Bright Angel and South Kaibab trails into the Grand Canyon, past Cedar Ridge, Skeleton Point and the Tonto Platform, to the Colorado River, its two suspension bridges and Phantom Ranch. The real descent is about 4,460 feet (1,360 m); the game compresses it to a canyon 130 m deep.',
+  elevationRange: { min: 775, max: 2135 }, // derived from NPS: South Rim about 7,000 ft (2,135 m) and a 4,460 ft (1,360 m) drop to the river on the Bright Angel Trail; the game canyon is only 130 m deep
+  spawn: { x: -175.89, y: 0.4, z: -150.0, yaw: -Math.PI / 2 }, // at the Bright Angel Trailhead on the South Rim, facing east into the canyon (yaw -PI/2 = east)
+  terrain: {
+    baseScale: 0.004,
+    heightScale: 0.5, // the rim plateau is nearly flat
+    noiseX: 20,
+    noiseZ: -45,
+    // Yaki Point is the park's \"summit\": the railed deck beside the South Kaibab trailhead (game placement)
+    mountain: { x: -155.14, z: 150, height: 0.6, radius: 18.0, plateauRadius: 6.0, name: 'Yaki Point' },
+    // Task 42 (M2/M3): a deep river canyon. Layer heights follow the NPS elevations of Plateau Point / Havasupai Gardens (about 0.27 of the way up from the river),
+    // Skeleton Point (0.57), Cedar Ridge (0.76) and the Tipoff (0.31). Layer NAMES are labels for the game's rock bands, not a geological survey.
+    canyon: {
+      depth: 130,
+      rimY: 0.4,
+      floorHalfWidth: 34,
+      west: [
+        { name: 'Inner gorge', run: 40, rise: 0.29, color: 0x5a4a52 },
+        { name: 'Tonto Platform', run: 51, rise: 0.02, color: 0xa89a6c },
+        { name: 'Redwall limestone cliff', run: 38, rise: 0.27, color: 0xb5603e },
+        { name: 'Supai slope', run: 36, rise: 0.2, color: 0x9c5a3c },
+        { name: 'Coconino and Kaibab cliffs', run: 30, rise: 0.22, color: 0xdccfae },
+      ],
+      east: [
+        { name: 'Inner gorge', run: 18, rise: 0.29, color: 0x5a4a52 },
+        { name: 'Tonto Platform', run: 42, rise: 0.02, color: 0xa89a6c },
+        { name: 'Redwall limestone cliff', run: 20, rise: 0.27, color: 0xb5603e },
+        { name: 'Supai slope', run: 42, rise: 0.2, color: 0x9c5a3c },
+        { name: 'Coconino and Kaibab cliffs', run: 14, rise: 0.22, color: 0xdccfae },
+      ],
+      ruggedness: 0.5,
+      widthVariation: 0.12,
+      bankSlope: 1.5,
+      bankReach: 14,
+    },
+    groundLook: {
+      patchScale: 0.02,
+      strength: 0.8,
+      patches: [0xb98863, 0xc99a70, 0x9a8a58, 0xa88a5a, 0x6f7a4c, 0xcfa882],
+      speckle: 0.25,
+      soil: { color: 0xc47a50, amount: 0.3 },
+      mulch: 0.35,
+    },
+    colors: {
+      valley: 0xc99a70,
+      meadow: 0xa8985c,
+      dryGrass: 0xc9b078,
+      steepSlope: 0xb5603e,
+      summitRock: 0xdccfae,
+      riverbed: 0x8a7a5a,
+      riverbank: 0x9a8a64,
+    },
+  },
+  water: {
+    hasRiver: true,
+    mode: 'river',
+    name: 'Colorado River',
+    refZ: 0,
+    surfaceY: -130.54999999999998, // rimY - depth - floorAboveWater (the canyon floor is 0.95 m above the water)
+    halfWidth: 6.0,
+    bankWidth: 6.0,
+    valleyWidth: 20.0,
+    gradient: -0.0025, // negative: the water is higher to the south, so it flows north in the game (west in reality)
+    course: { baseX: 90, amp1: 7, freq1: 0.012, amp2: 2.5, freq2: 0.037 },
+    deepColor: 0x3f5a4a,
+    shallowColor: 0x7a8a62,
+    skyReflectColor: 0xa8c6d8,
+  },
+  trail: {
+    name: 'Corridor trails',
+    width: 1.8,
+    surface: { center: 0xcfa87a, mid: 0xb98f64, edge: 0x9a7650 },
+    paths: [
+      {
+        // Game placement: a path along the rim linking the two trailheads. In reality they are about 3 miles apart and linked by the Rim Trail and park shuttles.
+        id: 'rim-trail',
+        name: 'Rim Trail (game placement)',
+        nodes: [
+          { x: -159.89, z: -150 }, { x: -173.83, z: -150 }, { x: -166.28, z: -125 },
+          { x: -157.75, z: -100 }, { x: -155.92, z: -75 }, { x: -155.67, z: -50 },
+          { x: -154.61, z: -25 }, { x: -149.56, z: 0 }, { x: -143.3, z: 25 },
+          { x: -134.53, z: 50 }, { x: -131.66, z: 75 }, { x: -135.1, z: 100 },
+          { x: -147.7, z: 125 }, { x: -155.14, z: 150 }, { x: -141.19, z: 150 },
+        ],
+      },
+      {
+        // NPS: Bright Angel is a switchbacking trail graded for mules; most of its drop is in the upper four miles. Pinned switchbacks generated from the canyon surface at about an 11 percent grade (game scale).
+        id: 'bright-angel-upper',
+        name: 'Bright Angel Trail (rim to Havasupai Gardens)',
+        nodes: [
+          { x: -159.89, z: -150, y: 0.4 }, { x: -158.62, z: -160, y: -0.71 }, { x: -158.77, z: -170, y: -1.81 },
+          { x: -159.7, z: -180, y: -2.92 }, { x: -160.69, z: -190, y: -4.02 }, { x: -160.06, z: -200, y: -5.13 },
+          { x: -159.83, z: -210, y: -6.23 }, { x: -157.19, z: -220, y: -7.34 }, { x: -155.1, z: -230, y: -8.45 },
+          { x: -154.16, z: -240, y: -9.55 }, { x: -150.77, z: -250, y: -10.66 }, { x: -151.39, z: -240, y: -11.76 },
+          { x: -149.79, z: -230, y: -12.87 }, { x: -150.34, z: -220, y: -13.97 }, { x: -151.11, z: -210, y: -15.08 },
+          { x: -149.23, z: -200, y: -16.19 }, { x: -144.86, z: -190, y: -17.29 }, { x: -143.52, z: -180, y: -18.4 },
+          { x: -139.7, z: -170, y: -19.5 }, { x: -135.72, z: -160, y: -20.61 }, { x: -135.38, z: -150, y: -21.72 },
+          { x: -130.38, z: -140, y: -22.82 }, { x: -127.84, z: -130, y: -23.93 }, { x: -122.45, z: -120, y: -25.03 },
+          { x: -117.8, z: -110, y: -26.14 }, { x: -113.96, z: -100, y: -27.24 }, { x: -111.75, z: -90, y: -28.35 },
+          { x: -110.73, z: -80, y: -29.46 }, { x: -109.44, z: -70, y: -30.56 }, { x: -108.24, z: -60, y: -31.67 },
+          { x: -106.57, z: -70, y: -32.77 }, { x: -104.75, z: -80, y: -33.88 }, { x: -102.95, z: -90, y: -34.98 },
+          { x: -102.22, z: -100, y: -36.09 }, { x: -103.26, z: -110, y: -37.2 }, { x: -104.61, z: -120, y: -38.3 },
+          { x: -105.18, z: -130, y: -39.41 }, { x: -107.29, z: -140, y: -40.51 }, { x: -107.58, z: -150, y: -41.62 },
+          { x: -105.7, z: -160, y: -42.72 }, { x: -105.59, z: -170, y: -43.83 }, { x: -104.88, z: -180, y: -44.94 },
+          { x: -105.31, z: -190, y: -46.04 }, { x: -104.28, z: -200, y: -47.15 }, { x: -102.62, z: -210, y: -48.25 },
+          { x: -100.6, z: -220, y: -49.36 }, { x: -99.16, z: -230, y: -50.47 }, { x: -97.01, z: -240, y: -51.57 },
+          { x: -93.21, z: -250, y: -52.68 }, { x: -93.6, z: -240, y: -53.78 }, { x: -92.36, z: -230, y: -54.89 },
+          { x: -91.59, z: -220, y: -55.99 }, { x: -90.56, z: -210, y: -57.1 }, { x: -90.37, z: -200, y: -58.21 },
+          { x: -88.07, z: -190, y: -59.31 }, { x: -86.11, z: -180, y: -60.42 }, { x: -83.65, z: -170, y: -61.52 },
+          { x: -80.23, z: -160, y: -62.63 }, { x: -78.33, z: -150, y: -63.73 }, { x: -74.72, z: -140, y: -64.84 },
+          { x: -70.61, z: -130, y: -65.95 }, { x: -67.68, z: -120, y: -67.05 }, { x: -64.56, z: -110, y: -68.16 },
+          { x: -61.11, z: -100, y: -69.26 }, { x: -59.47, z: -90, y: -70.37 }, { x: -58.11, z: -80, y: -71.47 },
+          { x: -57.02, z: -70, y: -72.58 }, { x: -56.38, z: -60, y: -73.69 }, { x: -54.7, z: -70, y: -74.79 },
+          { x: -53.72, z: -80, y: -75.9 }, { x: -53.03, z: -90, y: -77 }, { x: -51.69, z: -100, y: -78.11 },
+          { x: -51.4, z: -110, y: -79.22 }, { x: -52.97, z: -120, y: -80.32 }, { x: -53.07, z: -130, y: -81.43 },
+          { x: -53.39, z: -140, y: -82.53 }, { x: -54.74, z: -150, y: -83.64 }, { x: -53.23, z: -160, y: -84.74 },
+          { x: -53.81, z: -170, y: -85.85 }, { x: -54.66, z: -180, y: -86.96 }, { x: -52.17, z: -190, y: -88.06 },
+          { x: -51.25, z: -200, y: -89.17 }, { x: -49.22, z: -204.77, y: -89.69 },
+        ],
+      },
+      {
+        // NPS: the trail levels out as it nears Havasupai Gardens, on the Tonto Platform.
+        id: 'bright-angel-platform',
+        name: 'Bright Angel Trail (Havasupai Gardens)',
+        nodes: [
+          { x: -49.22, z: -204.77 }, { x: -34.22, z: -204.77 }, { x: -1.3, z: -204.77 },
+        ],
+      },
+      {
+        // Below the platform the trail drops through the inner gorge to the river (game-scale switchbacks).
+        id: 'bright-angel-lower',
+        name: 'Bright Angel Trail (down to the river)',
+        nodes: [
+          { x: -1.3, z: -204.77, y: -92.28 }, { x: 4.74, z: -194.68, y: -93.4 }, { x: 8.3, z: -184.58, y: -94.51 },
+          { x: 9.8, z: -174.49, y: -95.63 }, { x: 11.73, z: -164.4, y: -96.75 }, { x: 14.25, z: -154.3, y: -97.86 },
+          { x: 15.82, z: -144.21, y: -98.98 }, { x: 17.75, z: -134.12, y: -100.09 }, { x: 19.61, z: -124.02, y: -101.21 },
+          { x: 21.19, z: -113.93, y: -102.33 }, { x: 22.75, z: -103.84, y: -103.44 }, { x: 24.53, z: -93.75, y: -104.56 },
+          { x: 25.36, z: -83.65, y: -105.67 }, { x: 26, z: -73.56, y: -106.79 }, { x: 27.41, z: -63.47, y: -107.91 },
+          { x: 27.28, z: -53.37, y: -109.02 }, { x: 28.54, z: -43.28, y: -110.14 }, { x: 30.28, z: -33.19, y: -111.26 },
+          { x: 34.52, z: -23.09, y: -112.37 }, { x: 35.09, z: -13, y: -113.49 }, { x: 36.72, z: -23, y: -114.59 },
+          { x: 34.97, z: -33, y: -115.7 }, { x: 35.74, z: -43, y: -116.8 }, { x: 37.23, z: -53, y: -117.91 },
+          { x: 38.82, z: -63, y: -119.02 }, { x: 40.25, z: -73, y: -120.12 }, { x: 42.2, z: -83, y: -121.23 },
+          { x: 43.32, z: -93, y: -122.33 }, { x: 44.88, z: -103, y: -123.44 }, { x: 46.2, z: -113, y: -124.54 },
+          { x: 47.38, z: -123, y: -125.65 }, { x: 48.6, z: -113, y: -126.76 }, { x: 49.28, z: -103, y: -127.86 },
+          { x: 50.71, z: -93, y: -128.97 }, { x: 50.57, z: -85.59, y: -129.79 },
+        ],
+      },
+      {
+        // NPS: the South Kaibab Trail follows a ridge line from near Yaki Point; Cedar Ridge, Skeleton Point and the Tipoff are on it. Game-scale switchbacks at about an 11 percent grade.
+        id: 'south-kaibab-upper',
+        name: 'South Kaibab Trail (rim to the Tipoff)',
+        nodes: [
+          { x: -141.19, z: 150, y: 0.4 }, { x: -139.07, z: 160, y: -0.71 }, { x: -136.74, z: 170, y: -1.81 },
+          { x: -133.94, z: 180, y: -2.92 }, { x: -130.62, z: 190, y: -4.02 }, { x: -126.96, z: 200, y: -5.13 },
+          { x: -126.03, z: 210, y: -6.23 }, { x: -126.57, z: 220, y: -7.34 }, { x: -126.79, z: 230, y: -8.45 },
+          { x: -127.12, z: 240, y: -9.55 }, { x: -128.18, z: 250, y: -10.66 }, { x: -124.81, z: 240, y: -11.76 },
+          { x: -122.7, z: 230, y: -12.87 }, { x: -120, z: 220, y: -13.97 }, { x: -117.78, z: 210, y: -15.08 },
+          { x: -116.16, z: 200, y: -16.19 }, { x: -115.52, z: 190, y: -17.29 }, { x: -117.54, z: 180, y: -18.4 },
+          { x: -117.73, z: 170, y: -19.5 }, { x: -117.27, z: 160, y: -20.61 }, { x: -116.24, z: 150, y: -21.72 },
+          { x: -113.84, z: 140, y: -22.82 }, { x: -110.58, z: 130, y: -23.93 }, { x: -104.95, z: 120, y: -25.03 },
+          { x: -99.43, z: 110, y: -26.14 }, { x: -93.86, z: 100, y: -27.24 }, { x: -89.96, z: 90, y: -28.35 },
+          { x: -88.08, z: 80, y: -29.46 }, { x: -87.06, z: 70, y: -30.56 }, { x: -86.7, z: 60, y: -31.67 },
+          { x: -84.03, z: 70, y: -32.77 }, { x: -82.17, z: 80, y: -33.88 }, { x: -81.58, z: 90, y: -34.98 },
+          { x: -82.87, z: 100, y: -36.09 }, { x: -85.12, z: 110, y: -37.2 }, { x: -88.15, z: 120, y: -38.3 },
+          { x: -90.07, z: 130, y: -39.41 }, { x: -91.32, z: 140, y: -40.51 }, { x: -90.94, z: 150, y: -41.62 },
+          { x: -88.8, z: 160, y: -42.72 }, { x: -85.91, z: 170, y: -43.83 }, { x: -82.83, z: 180, y: -44.94 },
+          { x: -79.63, z: 190, y: -46.04 }, { x: -77.36, z: 200, y: -47.15 }, { x: -75.69, z: 210, y: -48.25 },
+          { x: -73.81, z: 220, y: -49.36 }, { x: -74.43, z: 230, y: -50.47 }, { x: -74.42, z: 240, y: -51.57 },
+          { x: -74.27, z: 250, y: -52.68 }, { x: -71.88, z: 240, y: -53.78 }, { x: -69.14, z: 230, y: -54.89 },
+          { x: -65.52, z: 220, y: -55.99 }, { x: -64.35, z: 210, y: -57.1 }, { x: -63.3, z: 200, y: -58.21 },
+          { x: -62.77, z: 190, y: -59.31 }, { x: -62.71, z: 180, y: -60.42 }, { x: -62.6, z: 170, y: -61.52 },
+          { x: -62.43, z: 160, y: -62.63 }, { x: -62.07, z: 150, y: -63.73 }, { x: -59.42, z: 140, y: -64.84 },
+          { x: -56.93, z: 130, y: -65.95 }, { x: -52.82, z: 120, y: -67.05 }, { x: -47.07, z: 110, y: -68.16 },
+          { x: -43.35, z: 100, y: -69.26 }, { x: -41.36, z: 90, y: -70.37 }, { x: -39.91, z: 80, y: -71.47 },
+          { x: -38.36, z: 70, y: -72.58 }, { x: -38.1, z: 60, y: -73.69 }, { x: -35.67, z: 70, y: -74.79 },
+          { x: -34.72, z: 80, y: -75.9 }, { x: -33.01, z: 90, y: -77 }, { x: -33.58, z: 100, y: -78.11 },
+          { x: -35.11, z: 110, y: -79.22 }, { x: -38.18, z: 120, y: -80.32 }, { x: -38.29, z: 130, y: -81.43 },
+          { x: -40.83, z: 140, y: -82.53 }, { x: -39.39, z: 150, y: -83.64 }, { x: -37.71, z: 160, y: -84.74 },
+          { x: -36.5, z: 170, y: -85.85 }, { x: -33.58, z: 180, y: -86.96 }, { x: -29.32, z: 190, y: -88.06 },
+          { x: -27.49, z: 195.5, y: -88.67 },
+        ],
+      },
+      {
+        // The Tipoff lies at the top of the inner gorge, on the edge of the Tonto Platform.
+        id: 'south-kaibab-platform',
+        name: 'South Kaibab Trail (the Tipoff)',
+        nodes: [
+          { x: -27.49, z: 195.5 }, { x: -4.22, z: 195.5 }, { x: 19.05, z: 195.5 },
+        ],
+      },
+      {
+        // Below the Tipoff the trail descends to the river and the Black Bridge (game-scale switchbacks).
+        id: 'south-kaibab-lower',
+        name: 'South Kaibab Trail (down to the river)',
+        nodes: [
+          { x: 19.05, z: 195.5, y: -91.28 }, { x: 21.4, z: 185.58, y: -92.38 }, { x: 22.04, z: 175.66, y: -93.48 },
+          { x: 22.13, z: 165.74, y: -94.57 }, { x: 25.09, z: 155.82, y: -95.67 }, { x: 23.55, z: 145.89, y: -96.77 },
+          { x: 26.94, z: 135.97, y: -97.86 }, { x: 28.79, z: 126.05, y: -98.96 }, { x: 30.78, z: 116.13, y: -100.06 },
+          { x: 33.4, z: 106.21, y: -101.15 }, { x: 35.42, z: 96.29, y: -102.25 }, { x: 37.13, z: 86.37, y: -103.35 },
+          { x: 38.43, z: 76.45, y: -104.45 }, { x: 39.85, z: 66.53, y: -105.54 }, { x: 40.33, z: 56.61, y: -106.64 },
+          { x: 40.34, z: 46.68, y: -107.74 }, { x: 39.51, z: 36.76, y: -108.83 }, { x: 39.28, z: 26.84, y: -109.93 },
+          { x: 38.45, z: 16.92, y: -111.03 }, { x: 37.31, z: 7, y: -112.12 }, { x: 41.17, z: 17, y: -113.23 },
+          { x: 43.94, z: 27, y: -114.34 }, { x: 46.83, z: 37, y: -115.44 }, { x: 49.68, z: 47, y: -116.55 },
+          { x: 51.62, z: 57, y: -117.65 }, { x: 52.56, z: 67, y: -118.76 }, { x: 52.91, z: 77, y: -119.87 },
+          { x: 53.83, z: 87, y: -120.97 }, { x: 55.19, z: 97, y: -122.08 }, { x: 54.8, z: 107, y: -123.18 },
+          { x: 55.06, z: 117, y: -124.29 }, { x: 56.93, z: 107, y: -125.39 }, { x: 59.36, z: 97, y: -126.5 },
+          { x: 60.43, z: 87, y: -127.61 }, { x: 62.77, z: 77, y: -128.71 }, { x: 62.91, z: 70.66, y: -129.41 },
+        ],
+      },
+      {
+        // NPS: the Tonto Trail joins the Bright Angel and South Kaibab trails across the Tonto Platform, about halfway between rim and river.
+        id: 'tonto-trail',
+        name: 'Tonto Trail',
+        nodes: [
+          { x: -34.22, z: -204.77 }, { x: -26.99, z: -174.77 }, { x: -25.24, z: -144.77 },
+          { x: -24.46, z: -114.77000000000001 }, { x: -25.47, z: -84.77000000000001 }, { x: -26.26, z: -54.77000000000001 },
+          { x: -24.3, z: -24.77000000000001 }, { x: -19.58, z: 5.22999999999999 }, { x: -14.9, z: 35.22999999999999 },
+          { x: -13.06, z: 65.22999999999999 }, { x: -14.08, z: 95.22999999999999 }, { x: -15.42, z: 125.22999999999999 },
+          { x: -14.98, z: 155.23 }, { x: -13.53, z: 185.23 }, { x: -19.49, z: 195.5 },
+        ],
+      },
+      {
+        // NPS: a side trail from Havasupai Gardens to Plateau Point, the edge of the Tonto Platform above the river.
+        id: 'plateau-point-spur',
+        name: 'Plateau Point Trail',
+        nodes: [
+          { x: -34.22, z: -204.77 }, { x: -12.3, z: -185 }, { x: 7.88, z: -215 },
+        ],
+      },
+      {
+        // NPS: the River Trail runs beside the Colorado River between the Bright Angel and South Kaibab trails (1.7 miles / 2.7 km in reality; about 130 m here).
+        id: 'river-trail',
+        name: 'River Trail',
+        nodes: [
+          { x: 50.57, z: -85.59 }, { x: 62.83, z: -50 }, { x: 63.28, z: -40 },
+          { x: 65.32, z: -20 }, { x: 68.5, z: 0 }, { x: 71.95, z: 20 },
+          { x: 74.63, z: 40 }, { x: 75.71, z: 55 }, { x: 62.91, z: 70.66 },
+        ],
+      },
+      {
+        // Short path from the River Trail to the west end of the Silver Bridge.
+        id: 'silver-bridge-approach',
+        name: 'Silver Bridge approach',
+        nodes: [
+          { x: 63.28, z: -40 }, { x: 73.28, z: -40 },
+        ],
+      },
+      {
+        // Short path from the River Trail to the west end of the Black Bridge.
+        id: 'black-bridge-approach',
+        name: 'Black Bridge approach',
+        nodes: [
+          { x: 74.63, z: 40 }, { x: 84.63, z: 40 },
+        ],
+      },
+      {
+        // Game placement: the paths from the two bridges on the north side of the river meet at Phantom Ranch.
+        id: 'phantom-ranch-path',
+        name: 'Path to Phantom Ranch',
+        nodes: [
+          { x: 95.28, z: -40 }, { x: 102.56, z: -26 }, { x: 104.49, z: -12 },
+          { x: 106.5, z: 0 }, { x: 108.61, z: 12 }, { x: 110.87, z: 26 },
+          { x: 106.63, z: 40 },
+        ],
+      },
+    ],
+    bridges: [
+      {
+        name: 'Silver Bridge',
+        style: 'suspension',
+        color: 0xb8bcc2,
+        centerZ: -40, westX: 73.28, eastX: 95.28, deckY: -128.75, width: 2.4,
+        placement: 'sampled',
+      },
+      {
+        name: 'Black Bridge',
+        style: 'suspension',
+        color: 0x1f1f22,
+        centerZ: 40, westX: 84.63, eastX: 106.63, deckY: -128.55, width: 2.4,
+        placement: 'sampled',
+      },
+    ],
+  },
+  overlook: {
+    name: 'Yaki Point',
+    elevationLabel: 'Yaki Point Overlook',
+    deckRadius: 4.0,
+    hasBench: false,
+    hasTelescope: false,
+    signHeading: 'YAKI POINT',
+    signSubheading: 'SOUTH KAIBAB TRAILHEAD',
+  },
+  vegetation: {
+    treeCount: 130,
+    shrubCount: 320,
+    speciesWeights: { conifer: 2.0, pine: 3.2, broadleaf: 0.6, oak: 0.0, birch: 0.0, poplar: 0.8, snag: 0.5 },
+    look: {
+      treeScale: 0.95,
+      glades: 0.6,
+      palettes: { conifer: [0x4f6b46, 0x5c7852, 0x466040], pine: [0x5f7a48, 0x52703f, 0x6a8350], poplar: [0x7aa040, 0x8cb04a, 0x6a9238] },
+      groundCover: {
+        clumps: 140,
+        flowerPatches: 14,
+        clumpPalette: [0x8a8a58, 0x7a8a50, 0xa09a68, 0x6e7a48],
+        flowerPalette: [0xe8c83a, 0xc0412e, 0xb06ac0],
+      },
+      shrubPalette: [0x7a8050, 0x6b7448, 0x8c8a5c, 0x5e6a40],
+    },
+  },
+  atmosphere: {
+    fogColor: 0xeedfc8,
+    fogDensity: 0.0012,
+    hemiSky: 0xdbe6f0,
+    hemiGround: 0xc09468,
+    sunColor: 0xfff0d0,
+    sunIntensity: 3.3,
+    skyHorizon: 0xf0e2cc,
+    skyMid: 0x8dbbe2,
+    skyZenith: 0x2f72c0,
+    skySun: 0xffe2b0,
+  },
+  landmarks: [
+    {
+      id: 'spawn',
+      name: 'Bright Angel Trailhead',
+      shortName: 'BA Trailhead',
+      description: 'The Bright Angel Trail starts at the rim in Grand Canyon Village. The NPS puts the South Rim at about 7,000 feet (2,135 m) and the rim-to-river drop on this trail at 4,460 feet (1,360 m); the game compresses that to a 130 m canyon. Mules use the trail, and the NPS says to give them the right of way.',
+      x: -175.89, y: 0.4, z: -150, yaw: -Math.PI / 2,
+    },
+    {
+      id: 'summit',
+      name: 'Yaki Point and the South Kaibab Trailhead',
+      shortName: 'Yaki Point',
+      description: 'The South Kaibab Trail starts near Yaki Point. The NPS says there is no public parking at the trailhead: visitors arrive by shuttle bus, on foot or by bicycle. The trail holds closely to a ridgeline and has no water. The railed deck is a game feature.',
+      x: -155.14, y: 0.6, z: 150, yaw: -Math.PI / 2,
+    },
+    {
+      id: 'cedar-ridge',
+      name: 'Cedar Ridge',
+      shortName: 'Cedar Ridge',
+      description: 'Cedar Ridge is a 3 mile (4.8 km) round trip down the South Kaibab Trail with 1,120 feet (340 m) of elevation change, the NPS says. Here it lies about three quarters of the way up the canyon.',
+      x: -87.06, y: -30.56, z: 70, yaw: -1.57,
+    },
+    {
+      id: 'skeleton-point',
+      name: 'Skeleton Point',
+      shortName: 'Skeleton Pt',
+      description: 'Skeleton Point is a 6 mile (9.6 km) round trip with 2,040 feet (620 m) of elevation change. The NPS says to check with a ranger before attempting it as a day hike, and not to hike below it as a day hike.',
+      x: -65.52, y: -55.98, z: 220, yaw: -1.57,
+    },
+    {
+      id: 'tipoff',
+      name: 'The Tipoff',
+      shortName: 'The Tipoff',
+      description: 'The Tipoff is a 9 mile (14.5 km) round trip with 3,280 feet (1,100 m) of elevation change. The Tonto Trail meets the South Kaibab Trail here, at the edge of the Tonto Platform, and below it the trail drops through the inner gorge to the river.',
+      x: -27.49, y: -88.64, z: 195.5, yaw: -1.57,
+    },
+    {
+      id: 'havasupai-gardens',
+      name: 'Havasupai Gardens',
+      shortName: 'Havasupai',
+      description: 'Havasupai Gardens (formerly Indian Garden) is an oasis 4.5 miles (7.2 km) down the Bright Angel Trail, with 3,040 feet (925 m) of elevation change. The Havasupai people lived here until they were forced to leave when the park was established. The trail levels out as it approaches.',
+      x: -34.22, y: -90.65, z: -204.77, yaw: -1.57,
+    },
+    {
+      id: 'plateau-point',
+      name: 'Plateau Point',
+      shortName: 'Plateau Pt',
+      description: 'Plateau Point is reached by a 3 mile (4.8 km) round trip from Havasupai Gardens that the NPS calls relatively flat but very exposed, good for sunrise or sunset. In the whole round trip from the rim it is 12 miles (19.6 km).',
+      x: 7.88, y: -95.33, z: -215, yaw: -1.57,
+    },
+    {
+      id: 'black-bridge',
+      name: 'Black Bridge',
+      shortName: 'Black Bridge',
+      description: 'The South Kaibab Trail crosses the Colorado on the Black Bridge, a suspension bridge. An older NPS trail sheet says it was built in 1921 and describes a short tunnel before it; an NPS science article says it was nearing completion in 1928. The NPS said on 26 October 2026 that the bridge was closed because of hazardous conditions.',
+      x: 82.63, y: -128.65, z: 40, yaw: -1.57,
+    },
+    {
+      id: 'phantom-ranch',
+      name: 'Phantom Ranch',
+      shortName: 'Phantom Ranch',
+      description: 'Phantom Ranch (1922) lies beside Bright Angel Creek on the north side of the Colorado River and is the only lodging below the rim. Mary Colter designed it with native materials to blend in. The NPS said on 26 October 2026 that all of Phantom Ranch was closed after flash flooding on 29 August, with no estimated reopening.',
+      x: 106.5, y: -129.6, z: 0, yaw: 1.57,
+    },
+  ],
+  wildlife: {
+    // NPS: most visitors see mule deer, elk and squirrels; elk live in the South Rim's pine forests; desert bighorn live in the desert scrub; mountain lions are the largest predators.
+    // Animals sit 28 to 45 m from trails and lots so they can be found (a line-of-sight test was run).
+    spawns: [
+      { species: 'mule-deer', isBuck: true, isFawn: false, x: -208, z: -112, roamRadius: 5 },
+      { species: 'mule-deer', isBuck: false, isFawn: false, x: -210, z: -104, roamRadius: 4 },
+      { species: 'mule-deer', isBuck: false, isFawn: true, x: -206, z: -98, roamRadius: 4 },
+      { species: 'coyote', isBuck: false, isFawn: false, x: -208, z: 95, roamRadius: 6 },
+      { species: 'bighorn-sheep', isBuck: true, isFawn: false, x: 153.9, z: -68, roamRadius: 5 },
+      { species: 'bighorn-sheep', isBuck: false, isFawn: false, x: 153.7, z: -60, roamRadius: 4 },
+      { species: 'bighorn-sheep', isBuck: false, isFawn: false, x: 153.8, z: -52, roamRadius: 4 },
+      { species: 'mountain-lion', isBuck: false, isFawn: false, x: 160.6, z: -120, roamRadius: 3 },
+      { species: 'elk', isBuck: true, isFawn: false, x: -203, z: 40, roamRadius: 5 },
+      { species: 'elk', isBuck: false, isFawn: false, x: -209, z: 48, roamRadius: 5 },
+      { species: 'elk', isBuck: false, isFawn: false, x: -201, z: 53, roamRadius: 5 },
+    ],
+    // NPS Grand Canyon safety page: stay at least 100 feet (30 m) from elk, deer, bighorn sheep, California condors and mountain lions
+    safeDistanceOverrides: { 'mule-deer': 30.5, elk: 30.5, 'bighorn-sheep': 30.5, 'mountain-lion': 30.5, coyote: 23.0 },
+  },
+  features: {
+    roads: [
+      {
+        // game placement: a park road behind the rim; the real trailheads are reached by shuttle bus and the Village area
+        id: 'rim-road',
+        name: 'Rim road (game placement)',
+        kind: 'road',
+        width: 7.0,
+        nodes: [{ x: -247.77, z: -270 }, { x: -245.77, z: -120 }, { x: -247.77, z: 0 }, { x: -245.77, z: 120 }, { x: -247.77, z: 270 }],
+      },
+      {
+        id: 'bright-angel-lot',
+        name: 'Bright Angel Trailhead parking',
+        kind: 'lot',
+        levelFrom: 'rim-road',
+        width: 13.0,
+        nodes: [{ x: -247.77, z: -172 }, { x: -225.77, z: -172 }],
+      },
+      {
+        id: 'south-kaibab-stop',
+        name: 'South Kaibab Trailhead shuttle stop',
+        kind: 'lot',
+        levelFrom: 'rim-road',
+        width: 13.0,
+        nodes: [{ x: -247.77, z: 150 }, { x: -225.77, z: 150 }],
+      },
+    ],
+    cars: [
+      { x: -239.77, z: -175, yaw: Math.PI / 2, color: 0x2f4a6b },
+      { x: -231.77, z: -169, yaw: -Math.PI / 2, color: 0xd9d6cc },
+      { x: -239.77, z: -168, yaw: Math.PI / 2, color: 0x9a2a2a },
+    ],
+    // Phantom Ranch (NPS: 1922, Mary Colter, stone cabins and a canteen beside Bright Angel Creek on the north side of the river). Game placement and shapes.
+    houses: [
+      { x: 110.8, z: -24, yaw: Math.PI / 2, width: 6, depth: 5 },
+      { x: 112.49, z: -12, yaw: Math.PI / 2, width: 6, depth: 5 },
+      { x: 116.61, z: 12, yaw: Math.PI / 2, width: 6, depth: 5 },
+      { x: 118.58, z: 24, yaw: Math.PI / 2, width: 6, depth: 5 },
+      { x: 114.5, z: 0, yaw: Math.PI / 2, width: 9, depth: 6 },
+    ],
+    distantRidges: true,
+  },
+  rules: {
+    zones: [],
+    litter: STANDARD_LITTER.map(l => ({
+      ...l,
+      trail: ({ 'can-1': 'rim-trail', 'bottle-1': 'bright-angel-upper', 'wrapper-1': 'south-kaibab-upper', 'peel-1': 'river-trail', 'bag-1': 'tonto-trail' } as Record<string, string>)[l.id] ?? 'rim-trail',
+    })),
+    cliffEdge: {
+      reach: 10,
+      minDrop: 5,
+      offTrailOnly: true,
+      title: 'Stay back from the rim',
+      text: 'The NPS asks Grand Canyon visitors to stay on designated trails and walkways, to keep a safe distance from the rim (an NPS news release says at least six feet, 2 m) and to stay behind railings and fences at overlooks. Know where the edge is, watch your footing, do not run, jump or perform stunts near the rim, and never throw anything over the edge.',
+      sourceUrl: 'https://www.nps.gov/grca/planyourvisit/safety.htm',
+      sourceLabel: 'nps.gov: Grand Canyon, Safety',
+    },
+  },
+  about: {
+    designNote:
+      'A game-scale map of the corridor from the South Rim to Phantom Ranch. The canyon is 130 m deep instead of the real 4,460 feet (1,360 m), and the layer heights follow the NPS figures: the Tonto Platform, Havasupai Gardens, Plateau Point and the Tipoff lie about a third of the way up from the river, Skeleton Point just over half way and Cedar Ridge three quarters of the way up (from the NPS elevation changes on the Bright Angel and South Kaibab pages). The rock layer names are labels for the game\'s bands, not a geological survey. The game turns the canyon a quarter turn: the river runs north to south (flowing north), the South Rim is on its west side, and Phantom Ranch, which is north of the river in reality, is on its east side, so compass bearings in the game do not match the real ones. The two trailheads, about 3 miles apart in reality, are 300 m apart here, and the trails are generated game-scale switchbacks at about an 11 percent grade, not surveyed routes. The Rim Trail, the River Trail, the Tonto Trail, the Plateau Point trail, the Silver and Black bridges (both shown as suspension bridges; spans and heights are game placements), the stone cabins of Phantom Ranch and the animals are all game placements based on NPS descriptions. When this was written the NPS said that the Black and Silver bridges and all of Phantom Ranch were closed after flash flooding (updated 26 October 2026, no estimated reopening); the game shows them anyway, so check the NPS before planning a real trip. Not modelled: mules, the tunnel before the Black Bridge, the North Kaibab Trail, Bright Angel Creek, Bright Angel Campground, the Havasupai Gardens campground, the rest houses, Boat Beach, condors and other wildlife, flash floods and heat. The elevation range is derived from the NPS South Rim height (about 7,000 ft / 2,135 m) and the NPS 4,460 ft (1,360 m) Bright Angel drop. No water stations are shown: the NPS said on 6 September 2026 that water was turned off at the rest houses and Havasupai Gardens and that hikers should carry all the water they need. No fences were added at natural rim edges.',
+    wildlifeGuidance: {
+      text: 'The NPS asks visitors to stay at least 100 feet (30 m), about two bus lengths, from elk, deer, bighorn sheep, California condors and mountain lions, never to feed wildlife, and to back away if an animal approaches.',
+      caveat: 'The game uses 30.5 m (100 ft) for mule deer, elk, bighorn sheep and mountain lions. The NPS page used lists no distance for coyotes, so the game uses the general national park figure of 75 ft (23 m) for them. California condors, squirrels and mules are not modelled. Always check the park\'s current page and signs.',
+      sourceUrl: 'https://www.nps.gov/grca/planyourvisit/safety.htm',
+      sourceLabel: 'nps.gov: Grand Canyon, Safety',
+    },
+    facts: [
+      {
+        id: 'trails-corridor',
+        title: 'The corridor trails',
+        text: 'The Bright Angel, South Kaibab and North Kaibab trails make up the park\'s corridor trails. Every trail into the canyon is steep and difficult, and the NPS recommends consulting a ranger before you start.',
+        sourceUrl: 'https://www.nps.gov/grca/planyourvisit/trail-distances.htm',
+        sourceLabel: 'nps.gov: Backcountry trail distances',
+      },
+      {
+        id: 'bright-angel',
+        title: 'The Bright Angel Trail',
+        text: 'The most popular trail into the canyon is well maintained and graded for mules. Most of its drop is in the upper four miles, in switchbacks. It runs in a side canyon along a fault. The NPS warns that the climb back up is much harder: plan at least twice as long as the way down.',
+        sourceUrl: 'https://home.nps.gov/places/000/bright-angel-trail.htm',
+        sourceLabel: 'nps.gov: Bright Angel Trail',
+      },
+      {
+        id: 'south-kaibab',
+        title: 'The South Kaibab Trail',
+        text: 'The NPS calls this the only trail in the park that holds so dramatically to a ridgeline. It has little shade and no water. It is described as the quickest way to the bottom, a trail in a hurry to get to the river. There is no public parking at the trailhead; people arrive by shuttle, on foot or by bicycle.',
+        sourceUrl: 'https://www.nps.gov/places/000/south-kaibab-trail.htm',
+        sourceLabel: 'nps.gov: South Kaibab Trail',
+      },
+      {
+        id: 'trail-numbers',
+        title: 'Distances and elevation change',
+        text: 'South Kaibab: Cedar Ridge 3 miles round trip (1,120 ft / 340 m of elevation change), Skeleton Point 6 miles (2,040 ft / 620 m), the Tipoff 9 miles (3,280 ft / 1,100 m), Phantom Ranch 15 miles (4,700 ft / 1,430 m). Bright Angel: Havasupai Gardens 9 miles (3,040 ft / 925 m), Plateau Point 12 miles (3,080 ft / 940 m).',
+        sourceUrl: 'https://www.nps.gov/places/000/south-kaibab-trail.htm',
+        sourceLabel: 'nps.gov: South Kaibab Trail and Bright Angel Trail',
+      },
+      {
+        id: 'havasupai',
+        title: 'Havasupai Gardens',
+        text: 'Havasupai Gardens, 4.5 miles (7.2 km) down the Bright Angel Trail, is an oasis in the canyon that was home to the Havasupai people until they were forced to leave when the park was established. The trail levels out as it nears it, and a flat but very exposed 3 mile round trip leads on to Plateau Point.',
+        sourceUrl: 'https://home.nps.gov/places/000/bright-angel-trail.htm',
+        sourceLabel: 'nps.gov: Bright Angel Trail',
+      },
+      {
+        id: 'river-trail',
+        title: 'The River Trail',
+        text: 'The River Trail follows the Colorado River for 1.7 miles (2.7 km) between the Bright Angel and South Kaibab trails, and the two footbridges give access to the north side of the river.',
+        sourceUrl: 'https://www.nps.gov/grca/planyourvisit/trail-distances.htm',
+        sourceLabel: 'nps.gov: Backcountry trail distances',
+      },
+      {
+        id: 'tonto-trail',
+        title: 'The Tonto Trail',
+        text: 'The Tonto Trail crosses the Tonto Platform between the Tipoff on the South Kaibab Trail and Havasupai Gardens on the Bright Angel Trail. On 26 October 2026 the NPS listed this stretch as open.',
+        sourceUrl: 'https://www.nps.gov/places/000/south-kaibab-trail.htm',
+        sourceLabel: 'nps.gov: South Kaibab Trail',
+      },
+      {
+        id: 'mules',
+        title: 'Mules have the right of way',
+        text: 'Mules use both trails. If you meet them, step off on the uphill side, away from the edge, listen to the wranglers, stand still and quiet, and go back onto the trail only when the last mule is 50 feet (15 m) past you.',
+        sourceUrl: 'https://home.nps.gov/places/000/bright-angel-trail.htm',
+        sourceLabel: 'nps.gov: Bright Angel Trail',
+      },
+      {
+        id: 'closures',
+        title: 'Bridges and Phantom Ranch were closed',
+        text: 'On 26 October 2026 the NPS listed the Black Bridge, the Silver Bridge and all of Phantom Ranch (the campground, canteen and cabins) as closed because of hazardous conditions and repair work, after flash flooding in Bright Angel Canyon on 29 August, with no estimated reopening. The game shows them anyway. Check the NPS before planning a trip.',
+        sourceUrl: 'https://home.nps.gov/places/000/bright-angel-trail.htm',
+        sourceLabel: 'nps.gov: Bright Angel Trail (trail status)',
+      },
+      {
+        id: 'water',
+        title: 'Carry all your water',
+        text: 'On 6 September 2026 the NPS said that water was turned off at the Bright Angel rest houses and at Havasupai Gardens, that day hikers should carry all the water they need, and that all hikers should carry a reliable way to treat water. The South Kaibab Trail has no water at all.',
+        sourceUrl: 'https://home.nps.gov/places/000/bright-angel-trail.htm',
+        sourceLabel: 'nps.gov: Bright Angel Trail',
+      },
+      {
+        id: 'phantom-ranch',
+        title: 'Phantom Ranch',
+        text: 'Phantom Ranch (1922) is an oasis at the bottom of the canyon, beside Bright Angel Creek on the north side of the Colorado River, and the only lodging below the rim. Mary Colter designed it with native materials so that it would blend with the scenery instead of competing with it.',
+        sourceUrl: 'https://www.nps.gov/grca/learn/photosmultimedia/colter_phantom_photos.htm',
+        sourceLabel: 'nps.gov: Mary Colter\'s Phantom Ranch',
+      },
+      {
+        id: 'black-bridge',
+        title: 'The Black Bridge',
+        text: 'The South Kaibab Trail crosses the Colorado on the Black Bridge, which joined the South Kaibab and North Kaibab trails. An NPS science article says it was nearing completion in 1928, while an older NPS trail sheet says it was built in 1921.',
+        sourceUrl: 'https://www.nps.gov/articles/parkscience33-1_74-83_shalla_3861.htm',
+        sourceLabel: 'nps.gov: Park Science, the Grand Canyon trail corridor',
+      },
+      {
+        id: 'edges',
+        title: 'Know where the edge is',
+        text: 'Stay on designated trails and walkways, keep a safe distance from the rim and stay behind railings and fences at overlooks. Know where the edge is, watch your foot placement, do not run, jump or perform stunts near the rim, and never back up without looking where you are going.',
+        sourceUrl: 'https://www.nps.gov/grca/planyourvisit/safety.htm',
+        sourceLabel: 'nps.gov: Grand Canyon, Safety',
+      },
+      {
+        id: 'throwing',
+        title: 'Never throw anything over the edge',
+        text: 'Rocks, coins and trash thrown or knocked over the edge can injure hikers and wildlife below, or start landslides.',
+        sourceUrl: 'https://www.nps.gov/grca/planyourvisit/safety.htm',
+        sourceLabel: 'nps.gov: Grand Canyon, Safety',
+      },
+      {
+        id: 'wildlife-distance',
+        title: '100 feet from wildlife',
+        text: 'Stay at least 100 feet (30 m), about two bus lengths, from elk, deer, bighorn sheep, California condors and mountain lions. Feeding wildlife is prohibited, and fed animals quickly become pests.',
+        sourceUrl: 'https://www.nps.gov/grca/planyourvisit/safety.htm',
+        sourceLabel: 'nps.gov: Grand Canyon, Safety',
+      },
+      {
+        id: 'mammals',
+        title: 'The mammals you will see',
+        text: 'Most visitors see mule deer, elk and squirrels. Many of the park\'s mammals are secretive or active only at night. Desert bighorn sheep thrive in the desert scrub.',
+        sourceUrl: 'https://home.nps.gov/grca/learn/nature/mammals.htm',
+        sourceLabel: 'nps.gov: Mammals',
+      },
+      {
+        id: 'elk',
+        title: 'Elk',
+        text: 'Elk live in the ponderosa pine and pinyon-juniper forests of the South Rim. Bull elk can reach 700 lb (320 kg). Elk look calm but are wild animals and can be dangerous.',
+        sourceUrl: 'https://www.nps.gov/grca/learn/nature/elk.htm',
+        sourceLabel: 'nps.gov: Elk',
+      },
+      {
+        id: 'mule-deer',
+        title: 'Mule deer',
+        text: 'Adult mule deer weigh up to about 200 lb (90 kg) and stand 31 to 42 inches (80 to 106 cm) at the shoulder, under a third of the weight of an adult elk. They are the preferred prey of mountain lions.',
+        sourceUrl: 'https://www.nps.gov/grca/learn/nature/mule-deer.htm',
+        sourceLabel: 'nps.gov: Mule Deer',
+      },
+      {
+        id: 'mountain-lion',
+        title: 'Mountain lions',
+        text: 'Mountain lions are the largest predators in the Grand Canyon. They are ambush predators that feed mainly on mule deer and elk. Biologists have tracked lions on the South Rim since 2003 to see how they move around people.',
+        sourceUrl: 'https://home.nps.gov/grca/learn/nature/mt-lion.htm',
+        sourceLabel: 'nps.gov: Mountain Lion',
+      },
+    ],
+    checkedOn: '2026-12-06',
+  },
+  // NPS (Bright Angel Trail page, September 2026): water at the rest houses and Havasupai Gardens was turned off, and hikers should carry all the water they need
+  waterStations: [],
+};
+// GRAND-CANYON-END
+
 export const AVAILABLE_PARKS: ParkDefinition[] = [
   GREAT_SMOKY_MOUNTAINS,
   SHENANDOAH,
@@ -6569,6 +7194,7 @@ export const AVAILABLE_PARKS: ParkDefinition[] = [
   ROCKY_MOUNTAIN,
   CAPITOL_REEF,
   BRYCE_CANYON,
+  GRAND_CANYON,
   PROTOTYPE_PARK,
 ];
 

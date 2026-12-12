@@ -42,7 +42,7 @@ async function worker(parkId: string): Promise<void> {
 
   const THREE = await import('three');
   const { AVAILABLE_PARKS, setActivePark } = await import('../src/data/parks.ts');
-  const { heightAt, resetHeightGrid, getWalkableHeight } = await import('../src/terrain/riverTerrain.ts');
+  const { heightAt, resetHeightGrid, getWalkableHeight, getRiverWaterY } = await import('../src/terrain/riverTerrain.ts');
   const { getBridges } = await import('../src/data/parkStructure.ts');
   const { createParkFeaturesGroup } = await import('../src/entities/parkFeatures.ts');
   const { createBridgeGroup } = await import('../src/entities/bridge.ts');
@@ -212,15 +212,20 @@ async function worker(parkId: string): Promise<void> {
     const mine: any = bridgeGroup.children[i];
     if (!mine) { missing.push(`${p.id}/${id}: configured but not built`); return; }
     const boxes = meshBoxes(mine);
-    for (const [end, x, ramp] of [['west', b.westX, 0.95], ['east', b.eastX, 1.05]] as [string, number, number][]) {
+    // Task 42 (M3): a 'sampled' bridge (M1) has no hard-coded ramp heights: its deck ends are westY / eastY, or the water level at the bridge plus 1.8 / 1.85 m
+    const sampledBridge = b.placement === 'sampled';
+    const rampW = sampledBridge ? (typeof b.westY === 'number' ? b.westY : getRiverWaterY(b.centerZ) + 1.8) : 0.95;
+    const rampE = sampledBridge ? (typeof b.eastY === 'number' ? b.eastY : getRiverWaterY(b.centerZ) + 1.85) : 1.05;
+    for (const [end, x, ramp] of [['west', b.westX, rampW], ['east', b.eastX, rampE]] as [string, number, number][]) {
       const out = end === 'west' ? x - 0.6 : x + 0.6; // just off the deck, on dry land
       const gOut = heightAt(out, b.centerZ);
       contact.push({ key: `${p.id}/bridgeEnd/${id}-${end}-walk`, park: p.id, kind: 'bridgeEnd', id: `${id}-${end}-walk`, groundY: gOut, bottomGap: getWalkableHeight(out, b.centerZ) - gOut, topGap: null, absBottom: getWalkableHeight(out, b.centerZ), note: 'walking height just off the deck minus ground (a step here means a jump or a hole)' });
-      contact.push({ key: `${p.id}/bridgeEnd/${id}-${end}-ramp`, park: p.id, kind: 'bridgeEnd', id: `${id}-${end}-ramp`, groundY: heightAt(x, b.centerZ), bottomGap: ramp - heightAt(x, b.centerZ), topGap: null, absBottom: ramp, note: `absolute: the hard-coded ${ramp} m ramp height in bridge.ts minus ground at the deck end` });
+      contact.push({ key: `${p.id}/bridgeEnd/${id}-${end}-ramp`, park: p.id, kind: 'bridgeEnd', id: `${id}-${end}-ramp`, groundY: heightAt(x, b.centerZ), bottomGap: ramp - heightAt(x, b.centerZ), topGap: null, absBottom: ramp, note: sampledBridge ? `absolute: the sampled deck end height (${ramp.toFixed(2)} m) minus ground at the deck end` : `absolute: the hard-coded ${ramp} m ramp height in bridge.ts minus ground at the deck end` });
       probe(boxes, 'bridgeEnd', `${id}-${end}-planks`, end === 'west' ? x + 0.3 : x - 0.3, b.centerZ, 0.3, 'built deck planks at the end');
     }
     const len = b.eastX - b.westX, cx = (b.westX + b.eastX) / 2, gap = Math.min(Math.max(len * 0.2, 2.5), 5);
-    [cx - gap, cx, cx + gap].forEach((px, k) => { for (const sg of [-1, 1]) probeVerts(mine, 'bridgePier', `${id}-pier${k}${sg > 0 ? 'N' : 'S'}`, px, b.centerZ + sg * (b.width / 2 - 0.3), 0.8); });
+    // a suspension bridge (M3) has no piers in the river
+    if (b.style !== 'suspension') [cx - gap, cx, cx + gap].forEach((px, k) => { for (const sg of [-1, 1]) probeVerts(mine, 'bridgePier', `${id}-pier${k}${sg > 0 ? 'N' : 'S'}`, px, b.centerZ + sg * (b.width / 2 - 0.3), 0.8); });
   });
 
   // JSON turns NaN into null, so non-finite measurements are reported here and replaced by a loud sentinel

@@ -95,4 +95,7 @@ tsc clean; check:parks 0 errors (2 existing warnings); check:grounding PASSED (b
 - The validator now rejects NaN, Infinity, wrong types and out-of-range values for `rimBlend` (0 to 50; 0 is allowed), `rimRound` (0 to 20), `floorAboveWater` (0 to 5), `outerSlope` (above 0 to 4), `widthWavelength` (10 to 2000), `bankSlope` (above 0 to 3), `bankReach` (above 0 to 200), `rimY`, `bare` and every layer colour, besides the earlier checks on depth, floor width, layer run and rise, ruggedness, widthVariation and strataStrength.
 - `check:canyon` grew from 51 to 125 checks (bug reproduced, smin unit tests, zero-rimBlend terrain with no NaN, difference to rimBlend 5 at most 1.25 m, validator accept and reject cases). The new tests fail against the unfixed code. All earlier checks and all fingerprints are unchanged.
 
-## M3: Grand Canyon park data from nps.gov - not started
+## M3: Grand Canyon park data (Task 42) - delivered, awaiting merge and playtest
+Details, sources, decisions and findings: `M3_NOTES.md`. Includes the two M2 follow-up corrections as separate commits (merged `smin` and numeric validation; per-layer `bare` Boolean validation, `check:canyon` 125 to 206 checks).
+- New park `grand-canyon` (South Rim to Phantom Ranch), `style: 'suspension'` bridges, an exact faster pinned-trail lookup, grounding audit support for sampled / suspension bridges, `scripts/check-grand-canyon.ts` (`npm run check:grand-canyon`, 41 checks), contact baseline +54 items, `docs/grand-canyon/m3-diagnostics/layout-map.png`.
+- VISUAL validation OUTSTANDING. Still open: climb limit, shadows, closed-or-open decision for the bridges and Phantom Ranch.

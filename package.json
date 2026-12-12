@@ -15,7 +15,8 @@
     "fetch:nps": "tsx scripts/fetch-nps.ts",
     "fetch:terrain": "tsx scripts/fetch-terrain.ts",
     "check:canyon": "tsx scripts/check-canyon.ts",
-    "diag:canyon": "tsx scripts/diag-canyon.ts"
+    "diag:canyon": "tsx scripts/diag-canyon.ts",
+    "check:grand-canyon": "tsx scripts/check-grand-canyon.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

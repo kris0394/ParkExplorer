@@ -1824,6 +1824,276 @@
   null,
   -0.37
  ],
+ "grand-canyon/house/house0-corner0": [
+  -0.01,
+  5.19,
+  -129.65
+ ],
+ "grand-canyon/house/house0-corner1": [
+  0.01,
+  5.21,
+  -129.67
+ ],
+ "grand-canyon/house/house0-corner2": [
+  0.01,
+  5.21,
+  -129.67
+ ],
+ "grand-canyon/house/house0-corner3": [
+  -0.01,
+  5.19,
+  -129.65
+ ],
+ "grand-canyon/house/house1-corner0": [
+  -0.01,
+  5.19,
+  -129.62
+ ],
+ "grand-canyon/house/house1-corner1": [
+  0.01,
+  5.21,
+  -129.64
+ ],
+ "grand-canyon/house/house1-corner2": [
+  0.01,
+  5.21,
+  -129.64
+ ],
+ "grand-canyon/house/house1-corner3": [
+  -0.01,
+  5.19,
+  -129.62
+ ],
+ "grand-canyon/house/house2-corner0": [
+  -0.01,
+  5.19,
+  -129.56
+ ],
+ "grand-canyon/house/house2-corner1": [
+  0.01,
+  5.21,
+  -129.58
+ ],
+ "grand-canyon/house/house2-corner2": [
+  0.01,
+  5.21,
+  -129.58
+ ],
+ "grand-canyon/house/house2-corner3": [
+  -0.01,
+  5.19,
+  -129.56
+ ],
+ "grand-canyon/house/house3-corner0": [
+  -0.01,
+  5.19,
+  -129.53
+ ],
+ "grand-canyon/house/house3-corner1": [
+  0.01,
+  5.21,
+  -129.55
+ ],
+ "grand-canyon/house/house3-corner2": [
+  0.01,
+  5.21,
+  -129.55
+ ],
+ "grand-canyon/house/house3-corner3": [
+  -0.01,
+  5.19,
+  -129.53
+ ],
+ "grand-canyon/house/house4-corner0": [
+  -0.01,
+  5.19,
+  -129.59
+ ],
+ "grand-canyon/house/house4-corner1": [
+  0.01,
+  5.21,
+  -129.61
+ ],
+ "grand-canyon/house/house4-corner2": [
+  0.01,
+  5.21,
+  -129.61
+ ],
+ "grand-canyon/house/house4-corner3": [
+  -0.01,
+  5.19,
+  -129.59
+ ],
+ "grand-canyon/car/car0-wheel0": [
+  0,
+  1.69,
+  0.74
+ ],
+ "grand-canyon/car/car0-wheel1": [
+  0,
+  1.69,
+  0.74
+ ],
+ "grand-canyon/car/car0-wheel2": [
+  0,
+  1.09,
+  0.74
+ ],
+ "grand-canyon/car/car0-wheel3": [
+  0,
+  1.09,
+  0.74
+ ],
+ "grand-canyon/car/car1-wheel0": [
+  0,
+  1.69,
+  0.74
+ ],
+ "grand-canyon/car/car1-wheel1": [
+  0,
+  1.69,
+  0.74
+ ],
+ "grand-canyon/car/car1-wheel2": [
+  0,
+  1.09,
+  0.74
+ ],
+ "grand-canyon/car/car1-wheel3": [
+  0,
+  1.09,
+  0.74
+ ],
+ "grand-canyon/car/car2-wheel0": [
+  0,
+  1.69,
+  0.74
+ ],
+ "grand-canyon/car/car2-wheel1": [
+  0,
+  1.69,
+  0.74
+ ],
+ "grand-canyon/car/car2-wheel2": [
+  0,
+  1.09,
+  0.74
+ ],
+ "grand-canyon/car/car2-wheel3": [
+  0,
+  1.09,
+  0.74
+ ],
+ "grand-canyon/summitDeck/ring0": [
+  0,
+  1.21,
+  0.6
+ ],
+ "grand-canyon/summitDeck/ring1": [
+  0,
+  1.21,
+  0.6
+ ],
+ "grand-canyon/summitDeck/ring2": [
+  0,
+  1.21,
+  0.6
+ ],
+ "grand-canyon/summitDeck/ring3": [
+  0,
+  1.21,
+  0.6
+ ],
+ "grand-canyon/summitDeck/ring4": [
+  0,
+  1.21,
+  0.6
+ ],
+ "grand-canyon/summitDeck/ring5": [
+  0,
+  1.21,
+  0.6
+ ],
+ "grand-canyon/summitDeck/ring6": [
+  0,
+  1.21,
+  0.6
+ ],
+ "grand-canyon/summitDeck/ring7": [
+  0,
+  1.21,
+  0.6
+ ],
+ "grand-canyon/spawn/spawn": [
+  0,
+  null,
+  0.4
+ ],
+ "grand-canyon/absolute/deckWalkHeight": [
+  0.15,
+  null,
+  0.6
+ ],
+ "grand-canyon/bridgeEnd/bridge0-west-walk": [
+  0,
+  null,
+  -128.85
+ ],
+ "grand-canyon/bridgeEnd/bridge0-west-ramp": [
+  0,
+  null,
+  -128.85
+ ],
+ "grand-canyon/bridgeEnd/bridge0-west-planks": [
+  -1.2,
+  1.23,
+  -128.85
+ ],
+ "grand-canyon/bridgeEnd/bridge0-east-walk": [
+  0,
+  null,
+  -128.8
+ ],
+ "grand-canyon/bridgeEnd/bridge0-east-ramp": [
+  0,
+  null,
+  -128.8
+ ],
+ "grand-canyon/bridgeEnd/bridge0-east-planks": [
+  -1.25,
+  1.18,
+  -128.8
+ ],
+ "grand-canyon/bridgeEnd/bridge1-west-walk": [
+  0,
+  null,
+  -128.65
+ ],
+ "grand-canyon/bridgeEnd/bridge1-west-ramp": [
+  0,
+  null,
+  -128.65
+ ],
+ "grand-canyon/bridgeEnd/bridge1-west-planks": [
+  -1.2,
+  1.23,
+  -128.65
+ ],
+ "grand-canyon/bridgeEnd/bridge1-east-walk": [
+  0,
+  null,
+  -128.6
+ ],
+ "grand-canyon/bridgeEnd/bridge1-east-ramp": [
+  0,
+  null,
+  -128.6
+ ],
+ "grand-canyon/bridgeEnd/bridge1-east-planks": [
+  -1.25,
+  1.18,
+  -128.6
+ ],
  "whispering-valley/summitDeck/ring0": [
   0,
   1.21,

@@ -36,8 +36,10 @@ export interface TrailPath {
 }
 
 export interface TrailBridge {
-  /** 'timber' (default) or 'stone' (granite arch-style bridge with stone parapets). */
-  style?: 'timber' | 'stone';
+  /** 'timber' (default), 'stone' (granite arch-style bridge with stone parapets) or 'suspension' (Task 42 M3: a footbridge hung from two cables between towers at the ends, no piers in the river; `color` paints the cables, towers and rails). */
+  style?: 'timber' | 'stone' | 'suspension';
+  /** Only for style 'suspension': colour (hex) of the towers, cables and rails (default dark steel grey). */
+  color?: number;
   name: string;
   westX: number;
   eastX: number;
