@@ -1553,7 +1553,12 @@ export const NatureWorld: React.FC<NatureWorldProps> = ({ park, onSelectPark, on
     // 20. Main Animation Frame Loop
     const animate = (now: number) => {
       animationFrameId = requestAnimationFrame(animate);
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      // requestAnimationFrame's timestamp is when the browser started the frame, not when
+      // this callback runs. The world build is one long synchronous task, so the first
+      // callback can be delivered long after its frame was stamped, with a timestamp older
+      // than lastTime (read at the end of the build). dt is then negative and
+      // exp(-14 * dt) explodes. Never let dt go below 0.
+      const dt = Math.max(0, Math.min(0.05, (now - lastTime) / 1000));
       lastTime = now;
       const t = now / 1000;
 
